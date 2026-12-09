@@ -80,7 +80,11 @@ h_plot_simulation_trajectory <- function(
   )
 
   for (i in seq_along(sim_doses)) {
-    positions <- if (is.null(sim_positions)) seq_along(sim_doses[[i]]) else sim_positions[[i]]
+    positions <- if (is.null(sim_positions)) {
+      seq_along(sim_doses[[i]])
+    } else {
+      sim_positions[[i]]
+    }
     sim_doses_mat[i, positions] <- sim_doses[[i]]
   }
 
@@ -135,55 +139,63 @@ h_plot_simulation_trajectory <- function(
   plot <- if (identical(trajectory_style, "intervals")) {
     ggplot(ribbon_df, aes(x = .data$patient)) +
       geom_linerange(
-        aes(ymin = .data$minimum, ymax = .data$maximum,
-            colour = "Minimum-maximum range"),
+        aes(
+          ymin = .data$minimum,
+          ymax = .data$maximum,
+          colour = "Minimum-maximum range"
+        ),
         linewidth = 0.7
       ) +
       geom_linerange(
-        aes(ymin = .data$lower_quartile, ymax = .data$upper_quartile,
-            colour = "Interquartile range"),
+        aes(
+          ymin = .data$lower_quartile,
+          ymax = .data$upper_quartile,
+          colour = "Interquartile range"
+        ),
         linewidth = 3
       ) +
       geom_point(aes(y = .data$median, colour = "Median"), size = 2)
   } else {
     ggplot() +
-    geom_ribbon(
-      aes(
-        x = .data$patient,
-        ymin = .data$minimum,
-        ymax = .data$maximum,
-        fill = "Minimum-maximum range"
-      ),
-      data = ribbon_df
-    ) +
-    geom_ribbon(
-      aes(
-        x = .data$patient,
-        ymin = .data$lower_quartile,
-        ymax = .data$upper_quartile,
-        fill = "Interquartile range"
-      ),
-      data = ribbon_df
-    ) +
-    geom_line(
-      aes(
-        x = .data$patient,
-        y = .data$median,
-        colour = "Median"
-      ),
-      linewidth = 1.2,
-      data = ribbon_df
-    )
+      geom_ribbon(
+        aes(
+          x = .data$patient,
+          ymin = .data$minimum,
+          ymax = .data$maximum,
+          fill = "Minimum-maximum range"
+        ),
+        data = ribbon_df
+      ) +
+      geom_ribbon(
+        aes(
+          x = .data$patient,
+          ymin = .data$lower_quartile,
+          ymax = .data$upper_quartile,
+          fill = "Interquartile range"
+        ),
+        data = ribbon_df
+      ) +
+      geom_line(
+        aes(
+          x = .data$patient,
+          y = .data$median,
+          colour = "Median"
+        ),
+        linewidth = 1.2,
+        data = ribbon_df
+      )
   }
   plot <- plot +
-    (if (!identical(trajectory_style, "intervals")) scale_fill_manual(
-      name = NULL,
-      values = c(
-        "Minimum-maximum range" = "#C6DBEF",
-        "Interquartile range" = "#6BAED6"
-      ),
-      guide = guide_legend(order = 1L)
-    )) +
+    (if (!identical(trajectory_style, "intervals")) {
+      scale_fill_manual(
+        name = NULL,
+        values = c(
+          "Minimum-maximum range" = "#C6DBEF",
+          "Interquartile range" = "#6BAED6"
+        ),
+        guide = guide_legend(order = 1L)
+      )
+    }) +
     scale_colour_manual(
       name = NULL,
       values = if (identical(trajectory_style, "intervals")) {
@@ -514,7 +526,11 @@ h_plot_combo_evolution <- function(sim_data) {
 #' @param dashed_backfill (`flag`)\cr whether backfill curves use dashed lines.
 #' @return A `ggplot` with a patient-group legend.
 #' @keywords internal
-h_overlay_backfill_plots <- function(plots, doses = FALSE, dashed_backfill = FALSE) {
+h_overlay_backfill_plots <- function(
+  plots,
+  doses = FALSE,
+  dashed_backfill = FALSE
+) {
   labels <- c("Non-backfill", "Backfill")
   label_data <- function(data, group) {
     data$patient_group <- factor(rep(group, nrow(data)), levels = labels)
@@ -522,19 +538,26 @@ h_overlay_backfill_plots <- function(plots, doses = FALSE, dashed_backfill = FAL
   }
   result <- plots[[1L]]
   if (is.data.frame(result$data)) {
-    result$data <- do.call(rbind, Map(label_data, lapply(plots, `[[`, "data"), labels))
+    result$data <- do.call(
+      rbind,
+      Map(label_data, lapply(plots, `[[`, "data"), labels)
+    )
   }
   for (i in seq_along(result$layers)) {
     layer <- result$layers[[i]]
     if (is.data.frame(layer$data)) {
-      layer$data <- do.call(rbind, Map(label_data,
-        lapply(plots, function(p) p$layers[[i]]$data), labels))
+      layer$data <- do.call(
+        rbind,
+        Map(label_data, lapply(plots, function(p) p$layers[[i]]$data), labels)
+      )
     }
     layer$mapping$group <- ggplot2::aes(group = .data$patient_group)$group
     layer$mapping$colour <- ggplot2::aes(colour = .data$patient_group)$colour
     layer$aes_params$colour <- NULL
     if (dashed_backfill && !doses && inherits(layer$geom, "GeomPath")) {
-      layer$mapping$linetype <- ggplot2::aes(linetype = .data$patient_group)$linetype
+      layer$mapping$linetype <- ggplot2::aes(
+        linetype = .data$patient_group
+      )$linetype
       layer$aes_params$linetype <- NULL
     }
     if (any(c("fill") %in% layer$geom$aesthetics())) {
@@ -549,12 +572,20 @@ h_overlay_backfill_plots <- function(plots, doses = FALSE, dashed_backfill = FAL
     # Shift dose marks symmetrically in axis space, keeping log bars valid.
     if (doses) {
       scale <- result$scales$get_scales("x")
-      trans <- if (is.null(scale)) list(transform = identity, inverse = identity) else scale$trans
+      trans <- if (is.null(scale)) {
+        list(transform = identity, inverse = identity)
+      } else {
+        scale$trans
+      }
       data <- layer$data
       if ("Dose" %in% names(data)) {
         positions <- sort(unique(trans$transform(data$Dose)))
         width <- if (length(positions) > 1L) min(diff(positions)) / 4 else 0.25
-        offset <- ifelse(data$patient_group == labels[1L], -width / 2, width / 2)
+        offset <- ifelse(
+          data$patient_group == labels[1L],
+          -width / 2,
+          width / 2
+        )
         data$Dose <- trans$inverse(trans$transform(data$Dose) + offset)
         if (!is.null(layer$geom_params$width)) layer$geom_params$width <- width
       } else if (all(c("xmin", "xmax") %in% names(data))) {
@@ -568,11 +599,20 @@ h_overlay_backfill_plots <- function(plots, doses = FALSE, dashed_backfill = FAL
     result$layers[[i]] <- layer
   }
   # Replace the statistical colour scales with a consistent group legend.
-  result$scales$scales <- Filter(function(s) {
-    !any(s$aesthetics %in% c("colour", "fill"))
-  }, result$scales$scales)
+  result$scales$scales <- Filter(
+    function(s) {
+      !any(s$aesthetics %in% c("colour", "fill"))
+    },
+    result$scales$scales
+  )
   x_scales <- lapply(plots, function(p) p$scales$get_scales("x"))
-  if (all(vapply(x_scales, function(s) !is.null(s) && is.numeric(s$breaks), logical(1)))) {
+  if (
+    all(vapply(
+      x_scales,
+      function(s) !is.null(s) && is.numeric(s$breaks),
+      logical(1)
+    ))
+  ) {
     x_scale <- result$scales$get_scales("x")
     x_scale$breaks <- sort(unique(unlist(lapply(x_scales, `[[`, "breaks"))))
     limits <- unlist(lapply(x_scales, `[[`, "limits"))
@@ -580,12 +620,23 @@ h_overlay_backfill_plots <- function(plots, doses = FALSE, dashed_backfill = FAL
   }
   colours <- c("Non-backfill" = "#08519C", "Backfill" = "#D95F02")
   result +
-    ggplot2::scale_colour_manual(name = "Patients", values = colours, drop = FALSE) +
-    ggplot2::scale_fill_manual(name = "Patients", values = colours, drop = FALSE) +
-    (if (dashed_backfill && !doses) ggplot2::scale_linetype_manual(
-      name = "Patients", values = c("Non-backfill" = "solid", "Backfill" = "dashed"),
+    ggplot2::scale_colour_manual(
+      name = "Patients",
+      values = colours,
       drop = FALSE
-    ))
+    ) +
+    ggplot2::scale_fill_manual(
+      name = "Patients",
+      values = colours,
+      drop = FALSE
+    ) +
+    (if (dashed_backfill && !doses) {
+      ggplot2::scale_linetype_manual(
+        name = "Patients",
+        values = c("Non-backfill" = "solid", "Backfill" = "dashed"),
+        drop = FALSE
+      )
+    })
 }
 
 # plot-GeneralSimulations ----
@@ -719,6 +770,29 @@ setMethod(
     separate_groups <- include_backfill %in% c("separate", "separate-number")
     groups <- if (separate_groups) c("no", "backfill") else include_backfill
     supplied_patient_scale <- patient_scale
+    # Supplied positions share one range across the overlaid groups.
+    if (include_backfill == "separate-number" && !is.null(patient_scale)) {
+      combined_max_patients <- max(
+        1L,
+        vapply(
+          x@data,
+          function(d) {
+            active <- if (d@placebo) {
+              d@x != d@doseGrid[1L]
+            } else {
+              rep(TRUE, length(d@x))
+            }
+            backfilled <- if (methods::.hasSlot(d, "backfilled")) {
+              d@backfilled
+            } else {
+              rep(FALSE, length(d@x))
+            }
+            max(sum(active & backfilled), sum(active & !backfilled))
+          },
+          numeric(1)
+        )
+      )
+    }
     grouped_plots <- lapply(groups, function(group) {
       patient_scale <- supplied_patient_scale
       selected <- lapply(x@data, function(d) {
@@ -727,7 +801,8 @@ setMethod(
         } else {
           rep(FALSE, length(d@x))
         }
-        switch(group,
+        switch(
+          group,
           pooled = rep(TRUE, length(d@x)),
           no = !backfilled,
           backfill = backfilled
@@ -745,12 +820,16 @@ setMethod(
           sim_doses <- Map(
             function(y, keep) {
               y@x[keep & y@x != pl]
-            }, x@data, selected
+            },
+            x@data,
+            selected
           )
           sim_cohorts <- Map(
             function(y, keep) {
               y@cohort[keep & y@x != pl]
-            }, x@data, selected
+            },
+            x@data,
+            selected
           )
         } else {
           sim_doses <- Map(function(d, keep) d@x[keep], x@data, selected)
@@ -759,19 +838,39 @@ setMethod(
 
         sim_positions <- NULL
         if (include_backfill == "separate") {
-          sim_positions <- Map(function(d, keep) {
-            active <- if (d@placebo) d@x != d@doseGrid[1L] else rep(TRUE, length(d@x))
-            d@ID[keep & active]
-          }, x@data, selected)
+          sim_positions <- Map(
+            function(d, keep) {
+              active <- if (d@placebo) {
+                d@x != d@doseGrid[1L]
+              } else {
+                rep(TRUE, length(d@x))
+              }
+              d@ID[keep & active]
+            },
+            x@data,
+            selected
+          )
           all_positions <- lapply(x@data, function(d) {
-            active <- if (d@placebo) d@x != d@doseGrid[1L] else rep(TRUE, length(d@x))
+            active <- if (d@placebo) {
+              d@x != d@doseGrid[1L]
+            } else {
+              rep(TRUE, length(d@x))
+            }
             d@ID[active]
           })
-          assert_integerish(unlist(all_positions), lower = 1, any.missing = FALSE)
+          assert_integerish(
+            unlist(all_positions),
+            lower = 1,
+            any.missing = FALSE
+          )
           if (is.null(patient_scale)) {
-            patient_scale <- sort(unique(unlist(Map(function(ids, cohorts) {
-              ids[cumsum(rle(cohorts)$lengths)]
-            }, sim_positions, sim_cohorts))))
+            patient_scale <- sort(unique(unlist(Map(
+              function(ids, cohorts) {
+                ids[cumsum(rle(cohorts)$lengths)]
+              },
+              sim_positions,
+              sim_cohorts
+            ))))
           }
         }
 
@@ -788,6 +887,11 @@ setMethod(
 
         max_patients <- if (include_backfill == "separate") {
           max(1L, unlist(all_positions))
+        } else if (
+          include_backfill == "separate-number" &&
+            !is.null(supplied_patient_scale)
+        ) {
+          combined_max_patients
         } else {
           max(1L, lengths(sim_doses))
         }
@@ -797,7 +901,9 @@ setMethod(
           x@data[[1]]@doseGrid
         }
 
-        if (length(patient_scale) == 0L) patient_scale <- max_patients
+        if (length(patient_scale) == 0L) {
+          patient_scale <- max_patients
+        }
 
         assert_integerish(
           patient_scale,
@@ -860,12 +966,22 @@ setMethod(
         )
         plot_list[[plot_index <- plot_index + 1L]] <-
           ggplot(survival_df, aes(x = .data$patient, y = .data$proportion)) +
-          geom_step(direction = if (separate_groups) "hv" else "vh",
-                    colour = "#08519C", linewidth = 1.2) +
-          (if (separate_groups) geom_point(
-            data = survival_df[seq_len(nrow(survival_df)) %in% c(1L, nrow(survival_df)), , drop = FALSE],
-            colour = "#08519C", size = 1.8
-          )) +
+          geom_step(
+            direction = if (separate_groups) "hv" else "vh",
+            colour = "#08519C",
+            linewidth = 1.2
+          ) +
+          (if (separate_groups) {
+            geom_point(
+              data = survival_df[
+                seq_len(nrow(survival_df)) %in% c(1L, nrow(survival_df)),
+                ,
+                drop = FALSE
+              ],
+              colour = "#08519C",
+              size = 1.8
+            )
+          }) +
           scale_x_continuous(
             limits = c(1, max_patients),
             breaks = patient_scale
@@ -875,15 +991,24 @@ setMethod(
             breaks = seq(0, 1, by = 0.25),
             labels = function(z) paste0(100 * z, "%")
           ) +
-          xlab(if (x@data[[1]]@placebo) {
-            "Patient (placebo were excluded)"
-          } else {
-            "Patient"
-          }) +
-          ylab(if (separate_groups) {
-            if (include_backfill == "separate") "Trials enrolling group and reaching patient ID"
-            else "Trials enrolling group and reaching patient number"
-          } else "Simulated trials reaching patient") +
+          xlab(
+            if (x@data[[1]]@placebo) {
+              "Patient (placebo were excluded)"
+            } else {
+              "Patient"
+            }
+          ) +
+          ylab(
+            if (separate_groups) {
+              if (include_backfill == "separate") {
+                "Trials enrolling group and reaching patient ID"
+              } else {
+                "Trials enrolling group and reaching patient number"
+              }
+            } else {
+              "Simulated trials reaching patient"
+            }
+          ) +
           theme(panel.grid.minor = element_blank())
       }
 
@@ -903,29 +1028,46 @@ setMethod(
           )
       }
 
-      attr(plot_list, "max_patients") <- if (any(c("trajectory", "trialsurvival") %in% type)) max_patients else NULL
+      attr(plot_list, "max_patients") <- if (
+        any(c("trajectory", "trialsurvival") %in% type)
+      ) {
+        max_patients
+      } else {
+        NULL
+      }
       plot_list
     })
     plot_list <- grouped_plots[[1L]]
     if (separate_groups) {
       plot_list <- lapply(seq_along(plot_list), function(i) {
         component <- c("trajectory", "trialsurvival", "dosesTried")[
-          c("trajectory", "trialsurvival", "dosesTried") %in% type][i]
-        plot <- h_overlay_backfill_plots(lapply(grouped_plots, `[[`, i),
+          c("trajectory", "trialsurvival", "dosesTried") %in% type
+        ][i]
+        plot <- h_overlay_backfill_plots(
+          lapply(grouped_plots, `[[`, i),
           doses = component == "dosesTried",
-          dashed_backfill = include_backfill == "separate-number")
+          dashed_backfill = include_backfill == "separate-number"
+        )
         if (component != "dosesTried") {
-          plot <- plot + xlab(if (include_backfill == "separate") {
-            "Patient ID"
-          } else {
-            "Patient number within group"
-          })
+          plot <- plot +
+            xlab(
+              if (include_backfill == "separate") {
+                "Patient ID"
+              } else {
+                "Patient number within group"
+              }
+            )
         }
         plot
       })
     }
     if (any(c("trajectory", "trialsurvival") %in% type)) {
-      max_patients <- max(vapply(grouped_plots, attr, numeric(1), "max_patients"))
+      max_patients <- max(vapply(
+        grouped_plots,
+        attr,
+        numeric(1),
+        "max_patients"
+      ))
     }
 
     # Return plot(s).
@@ -2594,7 +2736,9 @@ setMethod(
       "Fitted toxicity rate at dose most often selected"
     )
 
-    if (length(object@overdose_prob) > 0L && !all(is.na(object@overdose_prob))) {
+    if (
+      length(object@overdose_prob) > 0L && !all(is.na(object@overdose_prob))
+    ) {
       r$report(
         "overdose_prob",
         "Overdose probability at selected dose"

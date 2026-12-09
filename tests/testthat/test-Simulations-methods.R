@@ -83,9 +83,20 @@ test_that("plot-GeneralSimulations works correctly", {
 test_that("trial survival counts trials reaching each patient", {
   sims <- GeneralSimulations(
     data = list(
-      Data(x = c(1, 1), y = c(0, 0), ID = 1:2, cohort = c(1, 1), doseGrid = 1:2),
-      Data(x = c(1, 1, 2, 2), y = rep(0, 4), ID = 1:4,
-           cohort = c(1, 1, 2, 2), doseGrid = 1:2)
+      Data(
+        x = c(1, 1),
+        y = c(0, 0),
+        ID = 1:2,
+        cohort = c(1, 1),
+        doseGrid = 1:2
+      ),
+      Data(
+        x = c(1, 1, 2, 2),
+        y = rep(0, 4),
+        ID = 1:4,
+        cohort = c(1, 1, 2, 2),
+        doseGrid = 1:2
+      )
     ),
     doses = c(1, 2),
     seed = 123L
@@ -95,23 +106,32 @@ test_that("trial survival counts trials reaching each patient", {
   expect_equal(survival$data$patient, 1:4)
   expect_equal(survival$data$proportion, c(1, 1, 0.5, 0.5))
   expect_equal(survival$scales$get_scales("y")$limits, c(0, 1))
-  expect_equal(survival$scales$get_scales("y")$labels(c(0, 0.5, 1)),
-               c("0%", "50%", "100%"))
+  expect_equal(
+    survival$scales$get_scales("y")$labels(c(0, 0.5, 1)),
+    c("0%", "50%", "100%")
+  )
   expect_equal(survival$scales$get_scales("x")$breaks, c(2L, 4L))
   expect_equal(survival$layers[[1L]]$geom_params$direction, "vh")
 
   single_trial <- GeneralSimulations(
-    data = sims@data[1L], doses = sims@doses[1L], seed = sims@seed
+    data = sims@data[1L],
+    doses = sims@doses[1L],
+    seed = sims@seed
   )
-  expect_equal(plot(single_trial, type = "trialsurvival")$data$proportion,
-               c(1, 1))
+  expect_equal(
+    plot(single_trial, type = "trialsurvival")$data$proportion,
+    c(1, 1)
+  )
 
   interval <- plot(sims, type = "trialsurvival", patient_scale = 3L)
   positions <- plot(sims, type = "trialsurvival", patient_scale = c(4L, 2L, 8L))
   expect_equal(interval$scales$get_scales("x")$breaks, 3L)
   expect_equal(positions$scales$get_scales("x")$breaks, c(2L, 4L))
-  expect_error(plot(sims, type = "trialsurvival", patient_scale = 0), "not >= 1",
-               fixed = TRUE)
+  expect_error(
+    plot(sims, type = "trialsurvival", patient_scale = 0),
+    "not >= 1",
+    fixed = TRUE
+  )
 
   stacked <- plot(sims, type = c("trialsurvival", "trajectory"))
   expect_equal(dim(stacked), c(2, 1))
@@ -123,10 +143,22 @@ test_that("trial survival counts trials reaching each patient", {
 test_that("trial survival excludes placebo patients", {
   sims <- GeneralSimulations(
     data = list(
-      Data(x = c(0, 1, 1), y = rep(0, 3), ID = 1:3,
-           cohort = c(1, 1, 1), doseGrid = 0:2, placebo = TRUE),
-      Data(x = c(0, 1, 1, 0, 2, 2), y = rep(0, 6), ID = 1:6,
-           cohort = c(1, 1, 1, 2, 2, 2), doseGrid = 0:2, placebo = TRUE)
+      Data(
+        x = c(0, 1, 1),
+        y = rep(0, 3),
+        ID = 1:3,
+        cohort = c(1, 1, 1),
+        doseGrid = 0:2,
+        placebo = TRUE
+      ),
+      Data(
+        x = c(0, 1, 1, 0, 2, 2),
+        y = rep(0, 6),
+        ID = 1:6,
+        cohort = c(1, 1, 1, 2, 2, 2),
+        doseGrid = 0:2,
+        placebo = TRUE
+      )
     ),
     doses = c(1, 2),
     seed = 123L
@@ -304,10 +336,20 @@ test_that("stepped trajectories preserve patient statistics at both ribbon edges
 test_that("trajectory intervals use cohort boundaries and correct quantiles", {
   sims <- GeneralSimulations(
     data = list(
-      Data(x = rep(c(2, 4), each = 3), y = rep(0, 6), ID = 1:6,
-           cohort = rep(1:2, each = 3), doseGrid = c(1, 2, 4)),
-      Data(x = rep(c(1, 2, 4), each = 3), y = rep(0, 9), ID = 1:9,
-           cohort = rep(1:3, each = 3), doseGrid = c(1, 2, 4))
+      Data(
+        x = rep(c(2, 4), each = 3),
+        y = rep(0, 6),
+        ID = 1:6,
+        cohort = rep(1:2, each = 3),
+        doseGrid = c(1, 2, 4)
+      ),
+      Data(
+        x = rep(c(1, 2, 4), each = 3),
+        y = rep(0, 9),
+        ID = 1:9,
+        cohort = rep(1:3, each = 3),
+        doseGrid = c(1, 2, 4)
+      )
     ),
     doses = c(4, 4),
     seed = 123L
@@ -326,11 +368,19 @@ test_that("trajectory intervals use cohort boundaries and correct quantiles", {
   expect_equal(layers[[2L]]$ymax, c(1.75, 3.5, 4))
   expect_equal(layers[[3L]]$y, c(1.5, 3, 4))
 
-  positions <- plot(sims, type = "trajectory", trajectory_style = "intervals",
-                    patient_scale = c(3L, 9L))
+  positions <- plot(
+    sims,
+    type = "trajectory",
+    trajectory_style = "intervals",
+    patient_scale = c(3L, 9L)
+  )
   expect_equal(positions$data$patient, c(3L, 9L))
-  interval <- plot(sims, type = "trajectory", trajectory_style = "intervals",
-                   patient_scale = 6L)
+  interval <- plot(
+    sims,
+    type = "trajectory",
+    trajectory_style = "intervals",
+    patient_scale = 6L
+  )
   expect_equal(interval$data$patient, 6L)
   expect_error(plot(sims, trajectory_style = "unknown"), "should be one of")
 
@@ -344,8 +394,12 @@ test_that("trajectory intervals use cohort boundaries and correct quantiles", {
 test_that("trajectory intervals use active-treatment cohort boundaries with placebo", {
   sims <- GeneralSimulations(
     data = list(Data(
-      x = c(0, 1, 1, 1, 0, 2, 2, 2), y = rep(0, 8), ID = 1:8,
-      cohort = rep(1:2, each = 4), doseGrid = 0:2, placebo = TRUE
+      x = c(0, 1, 1, 1, 0, 2, 2, 2),
+      y = rep(0, 8),
+      ID = 1:8,
+      cohort = rep(1:2, each = 4),
+      doseGrid = 0:2,
+      placebo = TRUE
     )),
     doses = 2,
     seed = 123L
@@ -579,11 +633,16 @@ test_that("summary-GeneralSimulations produces expected values", {
 
 test_that("scalar targets use the highest dose strictly below the target", {
   trial <- Data(
-    x = c(1, 2, 3, 4), y = c(0L, 0L, 1L, 1L),
-    doseGrid = c(1, 2, 3, 4), ID = 1L:4L, cohort = 1L:4L
+    x = c(1, 2, 3, 4),
+    y = c(0L, 0L, 1L, 1L),
+    doseGrid = c(1, 2, 3, 4),
+    ID = 1L:4L,
+    cohort = 1L:4L
   )
   sims <- GeneralSimulations(
-    data = rep(list(trial), 4), doses = c(2, 3, NA, 1), seed = 1L
+    data = rep(list(trial), 4),
+    doses = c(2, 3, NA, 1),
+    seed = 1L
   )
   truth <- approxfun(c(1, 2, 3, 4), c(0.1, 0.2, 0.27, 0.4))
   result <- summary(sims, truth = truth, target = 0.26)
@@ -2012,10 +2071,18 @@ test_that("plot-PseudoDualSimulationsSummary handles edge cases", {
 test_that("backfill overlays preserve IDs and use conditional group survival", {
   sims <- GeneralSimulations(
     data = list(
-      Data(x = c(1, 2, 1), y = rep(0, 3), ID = c(1L, 3L, 7L), cohort = 1:3,
-           backfilled = c(FALSE, FALSE, TRUE), doseGrid = 1:2),
+      Data(
+        x = c(1, 2, 1),
+        y = rep(0, 3),
+        ID = c(1L, 3L, 7L),
+        cohort = 1:3,
+        backfilled = c(FALSE, FALSE, TRUE),
+        doseGrid = 1:2
+      ),
       Data(x = 1, y = 0, ID = 1L, cohort = 1L, doseGrid = 1:2)
-    ), doses = c(2, 1), seed = 1L
+    ),
+    doses = c(2, 1),
+    seed = 1L
   )
   pooled <- plot(sims, type = "trialsurvival", include_backfill = "pooled")
   expect_equal(pooled$data$proportion, c(1, 0.5, 0.5))
@@ -2024,14 +2091,23 @@ test_that("backfill overlays preserve IDs and use conditional group survival", {
   separate <- plot(sims, type = "trialsurvival", include_backfill = "separate")
   expect_equal(separate$data$patient, c(1L, 2L, 3L, 7L))
   expect_equal(separate$data$proportion, c(1, 0.5, 0.5, 1))
-  expect_equal(as.character(separate$data$patient_group),
-               c(rep("Non-backfill", 3), "Backfill"))
+  expect_equal(
+    as.character(separate$data$patient_group),
+    c(rep("Non-backfill", 3), "Backfill")
+  )
   expect_equal(nrow(ggplot2::ggplot_build(separate)$layout$layout), 1L)
-  trajectory <- plot(sims, type = "trajectory", include_backfill = "separate",
-                     trajectory_style = "intervals", patient_scale = 1)
+  trajectory <- plot(
+    sims,
+    type = "trajectory",
+    include_backfill = "separate",
+    trajectory_style = "intervals",
+    patient_scale = 1
+  )
   expect_equal(trajectory$data$patient, c(1L, 3L, 7L))
-  expect_equal(as.character(trajectory$data$patient_group),
-               c("Non-backfill", "Non-backfill", "Backfill"))
+  expect_equal(
+    as.character(trajectory$data$patient_group),
+    c("Non-backfill", "Non-backfill", "Backfill")
+  )
   expect_equal(trajectory$data$median, c(1, 2, 1))
   doses <- plot(sims, type = "dosesTried", include_backfill = "separate")
   expect_equal(nrow(ggplot2::ggplot_build(doses)$layout$layout), 1L)
@@ -2043,18 +2119,35 @@ test_that("backfill overlays preserve IDs and use conditional group survival", {
 
 test_that("backfill overlays retain placebo ID gaps and handle empty groups", {
   sims <- GeneralSimulations(
-    data = list(Data(x = c(0, 1, 2), y = c(0, 0, 0), ID = 1:3,
-                     cohort = 1:3, backfilled = c(FALSE, FALSE, TRUE),
-                     placebo = TRUE, doseGrid = 0:2)),
-    doses = 2, seed = 1L
+    data = list(Data(
+      x = c(0, 1, 2),
+      y = c(0, 0, 0),
+      ID = 1:3,
+      cohort = 1:3,
+      backfilled = c(FALSE, FALSE, TRUE),
+      placebo = TRUE,
+      doseGrid = 0:2
+    )),
+    doses = 2,
+    seed = 1L
   )
-  p <- plot(sims, type = "trajectory", include_backfill = "separate",
-            trajectory_style = "intervals", patient_scale = 1)
+  p <- plot(
+    sims,
+    type = "trajectory",
+    include_backfill = "separate",
+    trajectory_style = "intervals",
+    patient_scale = 1
+  )
   expect_equal(p$data$patient, c(2L, 3L))
   for (backfill in c(FALSE, TRUE)) {
     sims@data[[1L]]@backfilled[] <- backfill
-    p <- plot(sims, type = "trajectory", include_backfill = "separate",
-              trajectory_style = "intervals", patient_scale = 1)
+    p <- plot(
+      sims,
+      type = "trajectory",
+      include_backfill = "separate",
+      trajectory_style = "intervals",
+      patient_scale = 1
+    )
     expect_equal(p$data$patient, c(2L, 3L))
     expect_equal(length(unique(p$data$patient_group)), 1L)
     expect_s3_class(ggplot2::ggplotGrob(p), "gtable")
@@ -2064,12 +2157,26 @@ test_that("backfill overlays retain placebo ID gaps and handle empty groups", {
 test_that("group survival starts at 100 percent and conditions on enrollment", {
   sims <- GeneralSimulations(
     data = list(
-      Data(x = c(1, 1, 1), y = rep(0, 3), ID = c(1L, 5L, 6L),
-           cohort = 1:3, backfilled = c(FALSE, TRUE, TRUE), doseGrid = 1:2),
-      Data(x = c(1, 1, 1), y = rep(0, 3), ID = c(1L, 9L, 10L),
-           cohort = 1:3, backfilled = c(FALSE, TRUE, TRUE), doseGrid = 1:2),
+      Data(
+        x = c(1, 1, 1),
+        y = rep(0, 3),
+        ID = c(1L, 5L, 6L),
+        cohort = 1:3,
+        backfilled = c(FALSE, TRUE, TRUE),
+        doseGrid = 1:2
+      ),
+      Data(
+        x = c(1, 1, 1),
+        y = rep(0, 3),
+        ID = c(1L, 9L, 10L),
+        cohort = 1:3,
+        backfilled = c(FALSE, TRUE, TRUE),
+        doseGrid = 1:2
+      ),
       Data(x = 1, y = 0, ID = 1L, cohort = 1L, doseGrid = 1:2)
-    ), doses = rep(1, 3), seed = 1L
+    ),
+    doses = rep(1, 3),
+    seed = 1L
   )
   p <- plot(sims, type = "trialsurvival", include_backfill = "separate")
   backfill <- p$data[p$data$patient_group == "Backfill", ]
@@ -2077,29 +2184,92 @@ test_that("group survival starts at 100 percent and conditions on enrollment", {
   expect_equal(backfill$patient, 5:10)
   expect_equal(backfill$proportion, c(1, 1, rep(0.5, 4)))
   # A group that never enrolled has no curve (rather than NaNs or a zero line).
-  sims@data <- lapply(sims@data, function(d) { d@backfilled[] <- FALSE; d })
+  sims@data <- lapply(sims@data, function(d) {
+    d@backfilled[] <- FALSE
+    d
+  })
   p <- plot(sims, type = "trialsurvival", include_backfill = "separate")
   expect_false(any(p$data$patient_group == "Backfill"))
   expect_s3_class(ggplot2::ggplotGrob(p), "gtable")
 })
 
+test_that("separate-number preserves supplied positions across unequal groups", {
+  sims <- GeneralSimulations(
+    data = list(Data(
+      x = rep(1, 8),
+      y = rep(0, 8),
+      cohort = seq_len(8),
+      backfilled = c(rep(FALSE, 2), rep(TRUE, 6)),
+      doseGrid = 1:2
+    )),
+    doses = 1,
+    seed = 1L
+  )
+  for (positions in list(c(3L, 6L), 3L)) {
+    trajectory <- plot(
+      sims,
+      type = "trajectory",
+      include_backfill = "separate-number",
+      trajectory_style = "intervals",
+      patient_scale = positions
+    )
+    expect_equal(trajectory$data$patient, c(3L, 6L))
+    expect_true(all(trajectory$data$patient_group == "Backfill"))
+    for (type in c("trajectory", "trialsurvival")) {
+      p <- plot(
+        sims,
+        type = type,
+        include_backfill = "separate-number",
+        patient_scale = positions
+      )
+      expect_equal(p$scales$get_scales("x")$breaks, c(3L, 6L))
+    }
+  }
+})
+
 test_that("separate-number counts patients within each group", {
   sims <- GeneralSimulations(
     data = list(
-      Data(x = c(0, 1, 2, 2, 2), y = rep(0, 5), ID = c(1L, 3L, 7L, 9L, 11L),
-           cohort = 1:5, backfilled = c(FALSE, FALSE, TRUE, TRUE, TRUE),
-           placebo = TRUE, doseGrid = 0:2),
-      Data(x = c(0, 1, 2), y = c(0, 0, 0), ID = c(1L, 2L, 12L), cohort = 1:3,
-           backfilled = c(FALSE, FALSE, TRUE), placebo = TRUE, doseGrid = 0:2)
-    ), doses = c(2, 1), seed = 1L
+      Data(
+        x = c(0, 1, 2, 2, 2),
+        y = rep(0, 5),
+        ID = c(1L, 3L, 7L, 9L, 11L),
+        cohort = 1:5,
+        backfilled = c(FALSE, FALSE, TRUE, TRUE, TRUE),
+        placebo = TRUE,
+        doseGrid = 0:2
+      ),
+      Data(
+        x = c(0, 1, 2),
+        y = c(0, 0, 0),
+        ID = c(1L, 2L, 12L),
+        cohort = 1:3,
+        backfilled = c(FALSE, FALSE, TRUE),
+        placebo = TRUE,
+        doseGrid = 0:2
+      )
+    ),
+    doses = c(2, 1),
+    seed = 1L
   )
-  trajectory <- plot(sims, type = "trajectory", include_backfill = "separate-number",
-                     trajectory_style = "intervals", patient_scale = 1)
+  trajectory <- plot(
+    sims,
+    type = "trajectory",
+    include_backfill = "separate-number",
+    trajectory_style = "intervals",
+    patient_scale = 1
+  )
   expect_equal(trajectory$data$patient, c(1L, 1L, 2L, 3L))
   expect_equal(trajectory$data$median, c(1, 2, 2, 2))
-  expect_equal(as.character(trajectory$data$patient_group),
-               c("Non-backfill", rep("Backfill", 3)))
-  survival <- plot(sims, type = "trialsurvival", include_backfill = "separate-number")
+  expect_equal(
+    as.character(trajectory$data$patient_group),
+    c("Non-backfill", rep("Backfill", 3))
+  )
+  survival <- plot(
+    sims,
+    type = "trialsurvival",
+    include_backfill = "separate-number"
+  )
   expect_equal(survival$data$patient, c(1L, 1L, 2L, 3L))
   expect_equal(survival$data$proportion, c(1, 1, 0.5, 0.5))
   # A larger backfill group must not be clipped by the non-backfill group's limit.
@@ -2108,10 +2278,20 @@ test_that("separate-number counts patients within each group", {
   dose_plots <- lapply(c("separate", "separate-number"), function(mode) {
     plot(sims, type = "dosesTried", include_backfill = mode)
   })
-  expect_equal(dose_plots[[1L]]$layers[[1L]]$data, dose_plots[[2L]]$layers[[1L]]$data)
+  expect_equal(
+    dose_plots[[1L]]$layers[[1L]]$data,
+    dose_plots[[2L]]$layers[[1L]]$data
+  )
   expect_equal(sims@data[[1L]]@ID, c(1L, 3L, 7L, 9L, 11L))
-  sims@data <- lapply(sims@data, function(d) { d@backfilled[] <- FALSE; d })
-  survival <- plot(sims, type = "trialsurvival", include_backfill = "separate-number")
+  sims@data <- lapply(sims@data, function(d) {
+    d@backfilled[] <- FALSE
+    d
+  })
+  survival <- plot(
+    sims,
+    type = "trialsurvival",
+    include_backfill = "separate-number"
+  )
   expect_false(any(survival$data$patient_group == "Backfill"))
 })
 
@@ -2119,8 +2299,16 @@ test_that("backfill options preserve defaults and reject invalid values", {
   sims <- .DefaultSimulations()
   for (component in c("trajectory", "trialsurvival", "dosesTried")) {
     default <- ggplot_build(plot(sims, type = component))$data
-    pooled <- ggplot_build(plot(sims, type = component, include_backfill = "pooled"))$data
-    excluded <- ggplot_build(plot(sims, type = component, include_backfill = "no"))$data
+    pooled <- ggplot_build(plot(
+      sims,
+      type = component,
+      include_backfill = "pooled"
+    ))$data
+    excluded <- ggplot_build(plot(
+      sims,
+      type = component,
+      include_backfill = "no"
+    ))$data
     expect_equal(default, pooled)
     expect_equal(default, excluded)
   }
@@ -2130,15 +2318,34 @@ test_that("backfill options preserve defaults and reject invalid values", {
 test_that("group trajectory quantiles use only matching patient positions", {
   sims <- GeneralSimulations(
     data = list(
-      Data(x = c(1, 2, 4, 2), y = rep(0, 4), ID = c(1L, 3L, 5L, 7L),
-           cohort = 1:4, backfilled = c(FALSE, FALSE, TRUE, TRUE), doseGrid = 1:4),
-      Data(x = c(1, 3, 2, 4), y = rep(0, 4), ID = c(1L, 3L, 5L, 7L),
-           cohort = 1:4, backfilled = c(FALSE, FALSE, TRUE, TRUE), doseGrid = 1:4)
-    ), doses = c(2, 4), seed = 1L
+      Data(
+        x = c(1, 2, 4, 2),
+        y = rep(0, 4),
+        ID = c(1L, 3L, 5L, 7L),
+        cohort = 1:4,
+        backfilled = c(FALSE, FALSE, TRUE, TRUE),
+        doseGrid = 1:4
+      ),
+      Data(
+        x = c(1, 3, 2, 4),
+        y = rep(0, 4),
+        ID = c(1L, 3L, 5L, 7L),
+        cohort = 1:4,
+        backfilled = c(FALSE, FALSE, TRUE, TRUE),
+        doseGrid = 1:4
+      )
+    ),
+    doses = c(2, 4),
+    seed = 1L
   )
   for (mode in c("separate", "separate-number")) {
-    p <- plot(sims, type = "trajectory", include_backfill = mode,
-              trajectory_style = "intervals", patient_scale = 1)
+    p <- plot(
+      sims,
+      type = "trajectory",
+      include_backfill = mode,
+      trajectory_style = "intervals",
+      patient_scale = 1
+    )
     backfill <- p$data[p$data$patient_group == "Backfill", ]
     expect_equal(backfill$patient, if (mode == "separate") c(5L, 7L) else 1:2)
     expect_equal(backfill$minimum, c(2, 2))
@@ -2146,36 +2353,65 @@ test_that("group trajectory quantiles use only matching patient positions", {
     expect_equal(backfill$median, c(3, 3))
     expect_equal(backfill$upper_quartile, c(3.5, 3.5))
     expect_equal(backfill$maximum, c(4, 4))
-    subset <- plot(sims, type = "trajectory", include_backfill = mode,
-                   trajectory_style = "intervals", patient_scale = c(1, 5))
+    subset <- plot(
+      sims,
+      type = "trajectory",
+      include_backfill = mode,
+      trajectory_style = "intervals",
+      patient_scale = c(1, 5)
+    )
     expect_true(all(subset$data$patient %in% c(1, 5)))
     # Tick selection must not change the underlying trial-survival values.
     survival <- plot(sims, type = "trialsurvival", include_backfill = mode)
-    ticks <- plot(sims, type = "trialsurvival", include_backfill = mode, patient_scale = 3)
+    ticks <- plot(
+      sims,
+      type = "trialsurvival",
+      include_backfill = mode,
+      patient_scale = 3
+    )
     expect_equal(survival$data, ticks$data)
     for (style in c("diagonal", "step")) {
-      p <- plot(sims, type = "trajectory", include_backfill = mode,
-                trajectory_style = style, patient_scale = 1)
+      p <- plot(
+        sims,
+        type = "trajectory",
+        include_backfill = mode,
+        trajectory_style = style,
+        patient_scale = 1
+      )
       built <- ggplot_build(p)$data[[3L]]
-      expect_equal(unique(built$linetype[built$group == 1]),
-                   if (mode == "separate-number") "solid" else 1)
-      expect_equal(unique(built$linetype[built$group == 2]),
-                   if (mode == "separate-number") "dashed" else 1)
+      expect_equal(
+        unique(built$linetype[built$group == 1]),
+        if (mode == "separate-number") "solid" else 1
+      )
+      expect_equal(
+        unique(built$linetype[built$group == 2]),
+        if (mode == "separate-number") "dashed" else 1
+      )
     }
     p <- plot(sims, type = "trialsurvival", include_backfill = mode)
     built <- ggplot_build(p)$data[[1L]]
-    expect_equal(unique(built$linetype[built$group == 2]),
-                 if (mode == "separate-number") "dashed" else 1)
+    expect_equal(
+      unique(built$linetype[built$group == 2]),
+      if (mode == "separate-number") "dashed" else 1
+    )
   }
 })
 
 test_that("backfill filtering and grouped dose plots use patient proportions", {
   sims <- GeneralSimulations(
     data = list(
-      Data(x = c(1, 2, 2, 2), y = rep(0, 4), ID = 1:4, cohort = 1:4,
-           backfilled = c(FALSE, TRUE, TRUE, TRUE), doseGrid = 1:2),
+      Data(
+        x = c(1, 2, 2, 2),
+        y = rep(0, 4),
+        ID = 1:4,
+        cohort = 1:4,
+        backfilled = c(FALSE, TRUE, TRUE, TRUE),
+        doseGrid = 1:2
+      ),
       Data(x = c(1, 1), y = c(0, 0), ID = 1:2, cohort = 1:2, doseGrid = 1:2)
-    ), doses = c(2, 1), seed = 1L
+    ),
+    doses = c(2, 1),
+    seed = 1L
   )
   pooled <- plot(sims, type = "dosesTried", include_backfill = "pooled")
   excluded <- plot(sims, type = "dosesTried", include_backfill = "no")
@@ -2185,10 +2421,22 @@ test_that("backfill filtering and grouped dose plots use patient proportions", {
     for (geometry in c("lollipop", "bar")) {
       for (scale in c("linear", "log")) {
         for (ticks in c("dosegrid", "regular")) {
-          p <- plot(sims, type = "dosesTried", include_backfill = mode,
-                    prob_plot_type = geometry, dose_scale = scale, axis_ticks = ticks)
+          p <- plot(
+            sims,
+            type = "dosesTried",
+            include_backfill = mode,
+            prob_plot_type = geometry,
+            dose_scale = scale,
+            axis_ticks = ticks
+          )
           built <- ggplot_build(p)$data[[1L]]
-          proportions <- if (geometry == "lollipop") built$yend else if ("y" %in% names(built)) built$y else built$ymax
+          proportions <- if (geometry == "lollipop") {
+            built$yend
+          } else if ("y" %in% names(built)) {
+            built$y
+          } else {
+            built$ymax
+          }
           expect_equal(proportions, c(100, 0, 0, 100))
           expect_equal(length(unique(built$colour)), 2L)
         }
