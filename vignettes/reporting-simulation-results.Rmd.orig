@@ -474,6 +474,93 @@ plot(oc, type = "nPatients", plot_type = "boxplot", ncol = 2)
 plot(oc, type = "nPatients", plot_type = "violin", ncol = 2)
 ```
 
+## Reporting combined stopping rules
+
+A user-defined combination of existing crmPack rules uses the same reporting
+interface as a single rule. This separate example uses a dose grid containing
+10 and 80; it does not change the study simulated elsewhere in this document.
+Give each `StoppingSpecificDose` wrapper a meaningful `report_label`: the wrapper
+supplies the reported label, replacing the wrapped rule's label.
+
+```{r reporting-combined-rules}
+# Stop if highest dose 80 is safe.
+highest_dose_safe <- StoppingSpecificDose(
+  rule = StoppingTargetProb(target = c(0, 0.3), prob = 0.8),
+  dose = 80,
+  report_label = "Highest dose safe"
+)
+# Stop if lowest dose 10 is toxic.
+lowest_dose_toxic <- StoppingSpecificDose(
+  rule = StoppingTargetProb(target = c(0.3, 1), prob = 0.8),
+  dose = 10,
+  report_label = "Lowest dose toxic"
+)
+# The | operator constructs StoppingAny; & constructs StoppingAll.
+boundary_stop <- highest_dose_safe | lowest_dose_toxic
+boundary_stop@report_label <- "Either boundary condition"
+# Use an explicit list to retain the boundary composite as a nested rule.
+combined_stop <- StoppingAny(list(
+  boundary_stop,
+  StoppingMissingDose(report_label = "No admissible dose"),
+  StoppingMinPatients(nPatients = 18, report_label = "Maximum sample size")
+))
+combined_design <- design
+combined_design@data <- Data(doseGrid = c(10, 20, 40, 80))
+combined_design@startingDose <- 10
+combined_design@model <- LogisticLogNormal(
+  mean = c(-0.85, 1),
+  cov = matrix(c(1, -0.5, -0.5, 1), nrow = 2),
+  ref_dose = 40
+)
+combined_design@stopping <- combined_stop
+combined_sims <- simulate(
+  combined_design,
+  truth = function(dose) rep(0.5, length(dose)),
+  nsim = 10L,
+  seed = 980,
+  mcmcOptions = mcmc_options,
+  parallel = FALSE
+)
+# Show each labelled composite and component separately.
+report_stop_reasons(combined_sims, stop_categories = list())
+```
+
+Here "safe" means the posterior probability that the DLT probability at 80
+lies in [0, 0.3] is at least 0.8; "toxic" uses [0.3, 1] at dose 10.
+Neither rule requires patients to have been treated at that dose.
+The simulations above use an illustrative uniformly toxic truth. A missing-dose
+rule also stops the trial if the next-dose rule finds no admissible dose; the
+maximum sample size limits trial length.
+
+The stop report retains the labelled composite and its component activations
+at termination. `StoppingAny` is true when any child is true; `StoppingAll`
+is true only when all children are true. A child of an AND rule can therefore
+be reported as active even when that composite is false. These percentages
+are not mutually exclusive termination causes and need not sum to 100%.
+
+The default `report_stop_reasons()` categories put `StoppingSpecificDose` and
+composite rules in "Other": their classes alone cannot identify toxicity.
+Map the labels explicitly to distinguish the two boundary conditions:
+
+```{r reporting-combined-categories}
+combined_categories <- list(
+  Toxicity = "Lowest dose toxic",
+  `Highest dose safe` = "Highest dose safe",
+  `Max patients` = "Maximum sample size"
+)
+report_stop_reasons(combined_sims, stop_categories = combined_categories)
+```
+
+Unmapped labelled composites remain as additional rows. A category containing
+several labels counts trials where **any** mapped rule fired, once per trial;
+it does not implement an AND condition. To report an AND condition, label the
+`StoppingAll` composite and map that composite's label instead.
+For operating-characteristics tables, pass the same mapping to
+`SimulationsSummaryList(list(combined_sims), target = c(0.2, 0.3),
+stop_categories = combined_categories)` and use `prop_stop_by_label` in
+`report_oc_overview()`. The `prop_stop_tox` statistic uses the "Toxicity"
+category, so map only the toxic boundary condition there.
+
 ## Inspect, paginate, and export
 
 The default reporting return values are tibbles. OC cells retain their numeric
