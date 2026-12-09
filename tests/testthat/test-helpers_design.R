@@ -31,6 +31,19 @@ test_that("set_seed returns correct value if seed is NULL", {
   RNGkind("default")
 })
 
+test_that("set_seed leaves the RNG state advanced after returning", {
+  simulate <- function() {
+    set_seed(123)
+    runif(2)
+  }
+
+  set.seed(123)
+  expected <- runif(3)
+  set.seed(456)
+  expect_equal(simulate(), expected[1:2])
+  expect_equal(runif(1), expected[3])
+})
+
 # get_result_list ----
 
 test_that("get_result_list returns correct value", {

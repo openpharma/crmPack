@@ -9,7 +9,8 @@
 #' integer that will be used in a call to [set.seed()] before
 #' simulating the response vectors. If set, the value is saved as the
 #' `seed` slot of the returned object. The default, `NULL` will
-#' not change the random generator state.
+#' not reseed the random number generator. The RNG state advances as random
+#' numbers are generated and is not restored after simulation.
 #' @return The integer vector containing the random number generate state will
 #' be returned, in order to call this function with this input to reproduce
 #' the obtained simulation results.
@@ -26,16 +27,7 @@ set_seed <- function(seed = NULL) {
     get(".Random.seed", envir = .GlobalEnv)
   } else {
     seed <- as.integer(seed)
-    r_seed <- get(".Random.seed", envir = .GlobalEnv)
-    # Make sure r_seed exists in parent frame.
-    assign(".r_seed", r_seed, envir = parent.frame())
     set.seed(seed)
-    # Here we need the r_seed in the parent.frame!
-    do.call(
-      "on.exit",
-      list(quote(assign(".Random.seed", .r_seed, envir = .GlobalEnv))), # nolint
-      envir = parent.frame()
-    )
     structure(seed, kind = as.list(RNGkind()))
   }
 }
@@ -205,7 +197,10 @@ h_unpack_stopit <- function(stopit_tree, stopping = NULL) {
   entries <- h_stop_report_entries(stopit_tree, stopping)
   report <- stats::setNames(entries$stopped, entries$label)
   if (!is.null(stopping)) {
-    attr(report, "stopping_classes") <- stats::setNames(entries$rule_class, entries$label)
+    attr(report, "stopping_classes") <- stats::setNames(
+      entries$rule_class,
+      entries$label
+    )
   }
   report
 }

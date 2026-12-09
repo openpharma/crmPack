@@ -80,17 +80,16 @@ test_that("plot options use requested central statistic, interval and target", {
   expect_error(plot(samples, model, data, target = c(0.5, 0.2)), "increasing")
 })
 
-test_that("random curves preserve joint draws and seeded RNG state", {
+test_that("random curves preserve joint draws and are reproducible with set.seed", {
   samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 2, 3)))
   model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
   data <- Data(doseGrid = c(1, 2))
-  set.seed(42)
-  state <- .Random.seed
-  plotted <- plot_prior_draws(samples, model, data, n = 2, seed = 5)
-  expect_identical(.Random.seed, state)
+  set.seed(5)
+  plotted <- plot_prior_draws(samples, model, data, n = 2)
+  set.seed(5)
   expect_identical(
     plotted$data,
-    plot_prior_draws(samples, model, data, n = 2, seed = 5)$data
+    plot_prior_draws(samples, model, data, n = 2)$data
   )
   expect_equal(length(unique(plotted$data$draw)), 2L)
   for (draw in 1:2) {
@@ -197,7 +196,7 @@ test_that("probability plots share dose axes and mark actual grid values", {
   truths <- ToxicityScenarios(list(a = function(dose) dose / 20), grid)
   plots <- list(
     function(...) plot(samples, model, data, ...),
-    function(...) plot_prior_draws(samples, model, data, n = 2, seed = 5, ...),
+    function(...) plot_prior_draws(samples, model, data, n = 2, ...),
     function(...) plot(truths, ...)
   )
   for (make_plot in plots) {

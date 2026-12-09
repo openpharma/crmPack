@@ -12,7 +12,8 @@ should be initialized ("seeded"). Either \code{NULL} (default) or an
 integer that will be used in a call to \code{\link[=set.seed]{set.seed()}} before
 simulating the response vectors. If set, the value is saved as the
 \code{seed} slot of the returned object. The default, \code{NULL} will
-not change the random generator state.}
+not reseed the random number generator. The RNG state advances as random
+numbers are generated and is not restored after simulation.}
 }
 \value{
 The integer vector containing the random number generate state will

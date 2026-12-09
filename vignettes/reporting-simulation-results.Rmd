@@ -628,7 +628,8 @@ plot(
 
 
 ``` r
-plot_prior_draws(prior_samples, model, empty_data, n = 100, seed = 967)
+set.seed(967)
+plot_prior_draws(prior_samples, model, empty_data, n = 100)
 ```
 
 ![](reporting-simulation-results-figures/reporting-prior-draws-1.svg)<!-- -->

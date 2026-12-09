@@ -15,7 +15,7 @@ test_that("overview pages retain configured order, cells and headings", {
   )
   # Only stored data can be used; no simulation collection is passed to pagination.
   x$formatted <- paste(x$scenario, x$stat)
-  pages <- report_paginate(x[nrow(x):1, ], max_cols = 3)
+  pages <- report_paginate(x[rev(seq_len(nrow(x))), ], max_cols = 3)
   expect_s3_class(pages, "report_tables")
   expect_length(pages, 3)
   expect_equal(
@@ -61,7 +61,7 @@ test_that("detail pagination retains row groups and special column meaning", {
     column_labels = c(SUM = "Total"),
     scenario_labels = c(A = "First")
   )
-  pages <- report_paginate(x[nrow(x):1, ], max_cols = 4)
+  pages <- report_paginate(x[rev(seq_len(nrow(x))), ], max_cols = 4)
   expect_equal(
     lapply(pages, attr, "columns"),
     list(c("1", "2"), c("4", "SUM"), c("STOP", "MAX"))

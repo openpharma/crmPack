@@ -1,4 +1,4 @@
-# Version 2.3.0
+# Version 2.3.0.9000
 
 ### New Features
 
@@ -38,6 +38,16 @@
   `report_patients_per_dose()`, `report_dlts_per_dose()`,
   `report_stop_reasons()`, `report_sample_size()`, and
   `report_mtd_classification()`.
+
+### Miscelleaneous
+
+* Simulation calls no longer restore the caller's random number generator state.
+
+# Version 2.3.0
+
+### New Features
+
+
 
 * Added `StoppingDoseStabilized`, a stopping rule that stops when the current
   next best dose has been administered to a prespecified number of consecutive

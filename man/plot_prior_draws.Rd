@@ -9,7 +9,6 @@ plot_prior_draws(
   model,
   data,
   n = 100,
-  seed = NULL,
   dose_scale = c("auto", "linear", "log"),
   axis_ticks = c("regular", "dosegrid")
 )
@@ -23,8 +22,6 @@ plot_prior_draws(
 
 \item{n}{Number of curves, no greater than the number of available samples.}
 
-\item{seed}{Optional random seed; when supplied the caller's RNG state is preserved.}
-
 \item{dose_scale}{Dose-axis scale: \code{"auto"} (linear), \code{"linear"}, or \code{"log"}.
 Log scaling requires strictly positive doses.}
 
@@ -37,4 +34,5 @@ A \code{ggplot} object; probabilities are displayed on a percentage scale.
 \description{
 Each curve uses the same sampled parameter vector at every dose. Sampling
 is without replacement on a fine grid spanning the supplied dose grid.
+Use \code{\link[=set.seed]{set.seed()}} before calling to reproduce the sampled curves.
 }

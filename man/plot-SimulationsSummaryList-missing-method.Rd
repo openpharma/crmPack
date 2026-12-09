@@ -45,7 +45,8 @@ Distribution plots also identify each trial in a \code{trial} column.
 }
 \description{
 Plot per-dose selection percentages, mean patient counts, or per-trial
-patient-count distributions, with a panel for each scenario. Counts include placebo and unvisited doses (zero patients).
+patient-count distributions, with a panel for each scenario. Counts include placebo
+and unvisited doses (zero patients).
 Selection percentages use all trials as their denominator, including trials
 without a recommendation, which appear as \code{None}. No summaries or MCMC are
 recomputed. Existing single-simulation plotting methods are unaffected.

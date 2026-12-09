@@ -149,11 +149,11 @@ report_prob_summary <- function(
 #'
 #' Each curve uses the same sampled parameter vector at every dose. Sampling
 #' is without replacement on a fine grid spanning the supplied dose grid.
+#' Use [set.seed()] before calling to reproduce the sampled curves.
 #'
 #' @inheritParams report_prob_summary
 #' @inheritParams h_prob_dose_axis
 #' @param n Number of curves, no greater than the number of available samples.
-#' @param seed Optional random seed; when supplied the caller's RNG state is preserved.
 #' @return A `ggplot` object; probabilities are displayed on a percentage scale.
 #' @export
 plot_prior_draws <- function(
@@ -161,33 +161,12 @@ plot_prior_draws <- function(
   model,
   data,
   n = 100,
-  seed = NULL,
   dose_scale = c("auto", "linear", "log"),
   axis_ticks = c("regular", "dosegrid")
 ) {
   assert_class(data, "Data")
   dose_axis <- h_prob_dose_axis(data@doseGrid, dose_scale, axis_ticks)
   assert_count(n, positive = TRUE)
-  if (!is.null(seed)) {
-    assert_count(seed)
-    had_seed <- exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
-    if (had_seed) {
-      old_seed <- get(".Random.seed", envir = .GlobalEnv)
-    }
-    on.exit(
-      {
-        if (had_seed) {
-          assign(".Random.seed", old_seed, envir = .GlobalEnv) # nolint
-        } else if (
-          exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
-        ) {
-          rm(".Random.seed", envir = .GlobalEnv)
-        }
-      },
-      add = TRUE
-    )
-    set.seed(seed)
-  }
   points <- sort(unique(c(
     data@doseGrid,
     seq(min(data@doseGrid), max(data@doseGrid), length.out = 101)
