@@ -480,6 +480,27 @@ test_that("simulation dose plots reject nonpositive doses on log axes", {
   )
 })
 
+test_that("specialized simulation plots reject trial survival explicitly", {
+  simulations <- list(
+    .DefaultDualSimulations(),
+    .DefaultPseudoDualSimulations(),
+    .DefaultPseudoDualFlexiSimulations()
+  )
+  for (sims in simulations) {
+    message <- paste0(
+      "Plot type 'trialsurvival' is not implemented yet for ",
+      class(sims)[1L],
+      "."
+    )
+    expect_error(plot(sims, type = "trialsurvival"), message, fixed = TRUE)
+    expect_error(
+      plot(sims, type = c("trajectory", "trialsurvival")),
+      message,
+      fixed = TRUE
+    )
+  }
+})
+
 ## plot-DualSimulations ----
 
 test_that("plot-DualSimulations works correctly", {

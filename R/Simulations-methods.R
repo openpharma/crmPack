@@ -1234,6 +1234,7 @@ setMethod(
 #' @param x (`DualSimulations`)\cr the object we want to plot from.
 #' @param y (`missing`)\cr not used.
 #' @param type (`character`)\cr the type of plots you want to obtain.
+#'   `"trialsurvival"` is not implemented yet for this class.
 #' @param prob_plot_type (`string`)\cr for the doses tried plot, use a
 #'   `"lollipop"` (default) or `"bar"` geometry.
 #' @param dose_scale (`string`)\cr for dose axes, use `"auto"` (default),
@@ -1267,6 +1268,9 @@ setMethod(
     ...
   ) {
     # Validate arguments.
+    if ("trialsurvival" %in% type) {
+      stop("Plot type 'trialsurvival' is not implemented yet for DualSimulations.")
+    }
     type <- match.arg(type, several.ok = TRUE)
     prob_plot_type <- match.arg(prob_plot_type)
     dose_scale <- match.arg(dose_scale)
@@ -4304,6 +4308,7 @@ setMethod(
 #' @param x (`PseudoDualSimulations`)\cr the object we want to plot from.
 #' @param y (`missing`)\cr missing object, not used.
 #' @param type (`character`)\cr the type of plots you want to obtain.
+#'   `"trialsurvival"` is not implemented yet for this class.
 #' @param prob_plot_type (`string`)\cr for the doses tried plot, use a
 #'   `"lollipop"` (default) or `"bar"` geometry.
 #' @param dose_scale (`string`)\cr for dose axes, use `"auto"` (default),
@@ -4341,6 +4346,9 @@ setMethod(
     ...
   ) {
     # Validate arguments.
+    if ("trialsurvival" %in% type) {
+      stop("Plot type 'trialsurvival' is not implemented yet for PseudoDualSimulations.")
+    }
     type <- match.arg(type, several.ok = TRUE)
     prob_plot_type <- match.arg(prob_plot_type)
     dose_scale <- match.arg(dose_scale)
@@ -4429,6 +4437,7 @@ setMethod(
 #' @param x (`PseudoDualFlexiSimulations`)\cr the object we want to plot from.
 #' @param y (`missing`)\cr missing object, not used.
 #' @param type (`character`)\cr the type of plots you want to obtain.
+#'   `"trialsurvival"` is not implemented yet for this class.
 #' @param prob_plot_type (`string`)\cr for the doses tried plot, use a
 #'   `"lollipop"` (default) or `"bar"` geometry.
 #' @param dose_scale (`string`)\cr for dose axes, use `"auto"` (default),
@@ -4467,6 +4476,9 @@ setMethod(
     ...
   ) {
     # Validate arguments.
+    if ("trialsurvival" %in% type) {
+      stop("Plot type 'trialsurvival' is not implemented yet for PseudoDualFlexiSimulations.")
+    }
     type <- match.arg(type, several.ok = TRUE)
     prob_plot_type <- match.arg(prob_plot_type)
     dose_scale <- match.arg(dose_scale)
