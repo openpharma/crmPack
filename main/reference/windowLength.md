@@ -44,7 +44,7 @@ windowLength(safetyWindow, size, ...)
 The `windowLength` as a list of safety window parameters (`gap`,
 `follow`, `follow_min`).
 
-## Functions
+## Methods (by class)
 
 - `windowLength(SafetyWindowSize)`: Determine safety window length based
   on the cohort size.

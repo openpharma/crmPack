@@ -14,7 +14,9 @@ h_plot_simulation_trajectory(
   has_placebo,
   dose_scale = c("auto", "linear", "log"),
   axis_ticks = c("dosegrid", "regular"),
-  patient_scale = NULL
+  patient_breaks = NULL,
+  trajectory_style = c("diagonal", "step", "intervals"),
+  sim_positions = NULL
 )
 ```
 
@@ -54,13 +56,28 @@ h_plot_simulation_trajectory(
   the default) or at regular positions selected by `ggplot2`
   (`"regular"`).
 
-- patient_scale:
+- patient_breaks:
 
   (`numeric` or `NULL`)\
-  patient positions for x-axis ticks. A single value is treated as an
-  equally spaced interval; for example, `3` gives ticks at 3, 6, 9, and
-  so on. If `NULL` (the default), tick positions are selected by
-  `ggplot2`.
+  exact patient positions for x-axis ticks and the statistics displayed
+  by diagonal ribbons or intervals. A single value selects just that
+  position. If `NULL` (the default), all patient positions are
+  summarized and `ggplot2` selects the ticks.
+
+- trajectory_style:
+
+  (`string`)\
+  trajectory geometry: `"diagonal"` (default) joins the selected patient
+  statistics with straight ribbons, `"step"` uses stepped ribbons at
+  every patient number, and `"intervals"` shows full-range and
+  interquartile-range lines with median points at the selected patient
+  positions.
+
+- sim_positions:
+
+  (`list` or `NULL`)\
+  original patient IDs for each trial's doses. When supplied, summaries
+  retain these positions.
 
 ## Value
 

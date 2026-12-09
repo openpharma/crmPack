@@ -32,7 +32,7 @@ efficacyFunction(model, ...)
 A [`efficacy()`](https://docs.crmpack.org/reference/efficacy.md)
 function that computes expected efficacy.
 
-## Functions
+## Methods (by class)
 
 - `efficacyFunction(ModelEff)`: Return an efficacy function for a
   `ModelEff`.

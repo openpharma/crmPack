@@ -157,6 +157,7 @@ par(mfrow = c(1, 2))
 curve(true_tox(x), from = 0, to = 80)
 curve(true_biomarker(x), from = 0, to = 80)
 
+
 # Run the simulation on the desired design.
 # We only generate 1 trial outcome here for illustration, for the actual study.
 # For illustration purpose we will use 5 burn-ins to generate 20 samples,

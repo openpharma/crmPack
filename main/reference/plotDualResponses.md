@@ -81,7 +81,7 @@ This returns the
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html) object
 with the dose-toxicity and dose-efficacy model fits
 
-## Functions
+## Methods (by class)
 
 - `plotDualResponses( DLEmodel = ModelTox, DLEsamples = Samples, Effmodel = ModelEff, Effsamples = Samples )`:
   function still to be documented
@@ -143,6 +143,7 @@ plotDualResponses(
   Effsamples = Effsamples,
   data = data
 )
+
 
 # nolint end
 # nolint start

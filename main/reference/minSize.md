@@ -26,7 +26,7 @@ minSize(...)
 The combination as an object of class
 [`CohortSizeMin`](https://docs.crmpack.org/reference/CohortSizeMin-class.md).
 
-## Functions
+## Methods (by class)
 
 - `minSize(CohortSize)`: The method combining cohort size rules by
   taking minimum.

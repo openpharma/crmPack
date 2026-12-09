@@ -141,8 +141,8 @@ my_model
 #>         y[i] ~ dbern(p[i])
 #>       }
 #>     }
-#> <bytecode: 0x5f8e811f9d20>
-#> <environment: 0x5f8e8b158440>
+#> <bytecode: 0x6519f337c5a0>
+#> <environment: 0x6519fc2f76d8>
 #> 
 #> Slot "priormodel":
 #> function() {
@@ -150,8 +150,8 @@ my_model
 #>       alpha0 <- theta[1]
 #>       alpha1 <- exp(theta[2])
 #>     }
-#> <bytecode: 0x5f8e83503288>
-#> <environment: 0x5f8e8b158670>
+#> <bytecode: 0x6519f3a3ce68>
+#> <environment: 0x6519fc2f7908>
 #> 
 #> Slot "modelspecs":
 #> function(from_prior) {
@@ -161,15 +161,15 @@ my_model
 #>       }
 #>       ms
 #>     }
-#> <bytecode: 0x5f8e7e259ab8>
-#> <environment: 0x5f8e8b158670>
+#> <bytecode: 0x6519f182e338>
+#> <environment: 0x6519fc2f7908>
 #> 
 #> Slot "init":
 #> function() {
 #>       list(theta = c(0, 1))
 #>     }
-#> <bytecode: 0x5f8e7df8bf90>
-#> <environment: 0x5f8e8b158670>
+#> <bytecode: 0x6519f1505bb8>
+#> <environment: 0x6519fc2f7908>
 #> 
 #> Slot "datanames":
 #> [1] "nObs" "y"    "x"   
@@ -210,8 +210,8 @@ my_model
 #>         y[i] ~ dbern(p[i])
 #>       }
 #>     }
-#> <bytecode: 0x5f8e811f9d20>
-#> <environment: 0x5f8e886e3ba8>
+#> <bytecode: 0x6519f337c5a0>
+#> <environment: 0x6519fbf67e38>
 #> 
 #> Slot "priormodel":
 #> function() {
@@ -219,8 +219,8 @@ my_model
 #>       alpha0 <- theta[1]
 #>       alpha1 <- exp(theta[2])
 #>     }
-#> <bytecode: 0x5f8e83503288>
-#> <environment: 0x5f8e886de088>
+#> <bytecode: 0x6519f3a3ce68>
+#> <environment: 0x6519fbf64238>
 #> 
 #> Slot "modelspecs":
 #> function(from_prior) {
@@ -230,15 +230,15 @@ my_model
 #>       }
 #>       ms
 #>     }
-#> <bytecode: 0x5f8e7e259ab8>
-#> <environment: 0x5f8e886de088>
+#> <bytecode: 0x6519f182e338>
+#> <environment: 0x6519fbf64238>
 #> 
 #> Slot "init":
 #> function() {
 #>       list(theta = c(0, 1))
 #>     }
-#> <bytecode: 0x5f8e7df8bf90>
-#> <environment: 0x5f8e886de088>
+#> <bytecode: 0x6519f1505bb8>
+#> <environment: 0x6519fbf64238>
 #> 
 #> Slot "datanames":
 #> [1] "nObs" "y"    "x"   
@@ -294,7 +294,7 @@ my_model
 #>         y[i] ~ dbern(p[i])
 #>     }
 #> }
-#> <environment: 0x5f8e939bf298>
+#> <environment: 0x6519fb93a258>
 #> 
 #> Slot "priormodel":
 #> function () 
@@ -311,7 +311,7 @@ my_model
 #>     alpha1[2L] <- alpha1_drug2
 #>     eta ~ dnorm(eta_gamma, eta_tau)
 #> }
-#> <environment: 0x5f8e8b158670>
+#> <environment: 0x6519fc2f7908>
 #> 
 #> Slot "modelspecs":
 #> function(from_prior) {
@@ -322,8 +322,8 @@ my_model
 #>       )
 #>       ms
 #>     }
-#> <bytecode: 0x5f8e8879c850>
-#> <environment: 0x5f8e8b1572c0>
+#> <bytecode: 0x6519fb6f8708>
+#> <environment: 0x6519fc2f9ac8>
 #> 
 #> Slot "init":
 #> function() {
@@ -332,8 +332,8 @@ my_model
 #>           list(eta = gamma)
 #>         )
 #>       }
-#> <bytecode: 0x5f8e891780e8>
-#> <environment: 0x5f8e8b1572c0>
+#> <bytecode: 0x6519fb35fa10>
+#> <environment: 0x6519fc2f9ac8>
 #> 
 #> Slot "datanames":
 #> [1] "nObs" "y"    "x"   

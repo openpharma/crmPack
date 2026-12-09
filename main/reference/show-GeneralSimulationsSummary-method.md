@@ -2,7 +2,9 @@
 
 **\[stable\]**
 
-Display a summary of general simulation results.
+Display a summary of general simulation results. Means and quantiles
+exclude missing values, such as undefined true toxicity when no dose was
+selected.
 
 ## Usage
 

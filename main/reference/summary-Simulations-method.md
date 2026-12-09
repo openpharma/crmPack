@@ -27,8 +27,11 @@ summary(object, truth, target = c(0.2, 0.35), ...)
 - target:
 
   (`numeric`)\
-  the target toxicity interval (default: 20-35%) used for the
-  computations.
+  the target toxicity interval (default: 20-35%) or a single target
+  toxicity rate. For a single rate, the true MTD is the highest dose on
+  the dose grid with true toxicity strictly below the target; if no dose
+  qualifies, there is no true MTD. Selection success is the proportion
+  of all trials selecting that dose.
 
 - ...:
 
@@ -144,10 +147,10 @@ summary(mySims, truth = myTruth)
 #> Dose most often selected as MTD: 20 
 #> Observed toxicity rate at dose most often selected: 14 %
 #> Fitted toxicity rate at dose most often selected : mean 27 % (27 %, 27 %) 
-#> Overdose probability at selected dose : mean 18 % (18 %, 18 %) 
-#> max_mtd : 106.66 
-#> mean_mtd : 22.05 
-#> median_mtd : 21.16 
+#> Overdose probability at selected dose : mean 20 % (20 %, 20 %) 
+#> max_mtd : 68.94 
+#> mean_mtd : 22.04 
+#> median_mtd : 21.07 
 #> Stop reason triggered:
 #>  ≥ 3 cohorts dosed :  100 %
 #>  P(0.2 ≤ prob(DLE | NBD) ≤ 0.35) ≥ 0.5 :  100 %

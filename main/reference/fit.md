@@ -122,7 +122,7 @@ fit(
 
 the data frame with required information (see method details)
 
-## Functions
+## Methods (by class)
 
 - `fit(object = Samples, model = GeneralModel, data = Data)`: This
   method returns a data frame with dose, middle, lower and upper

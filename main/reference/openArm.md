@@ -57,7 +57,7 @@ openArm(condition, data, ...)
 
 `TRUE` if this arm can be opened, `FALSE` otherwise.
 
-## Functions
+## Methods (by class)
 
 - `openArm(NoArmCondition)`: method for `NoArmCondition` class, which
   always opens the arm.

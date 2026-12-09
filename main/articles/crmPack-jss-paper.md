@@ -654,8 +654,9 @@ simulated trial:
 
 Furthermore, we can plot the `Simulations` object by calling the `plot`
 method on it, see Figure @ref(fig:sim-plot). You can select the plots by
-changing the `type` argument of `plot`, which by default is
-`type = c("trajectory", "dosesTried")`.
+changing the `type` argument of `plot`, using
+`type = c("trajectory", "dosesTried")` for the components in this
+figure.
 
 ![A graphical representation of the simulation
 results.](jss-figures/sim-plot-1.png)

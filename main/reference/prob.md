@@ -135,7 +135,7 @@ multivariate model parameters, then assume that your model specific
 `prob()` method receives a samples matrix where the rows correspond to
 the sampling index, i.e. the layout is then `nSamples x dimParameter`.
 
-## Functions
+## Methods (by class)
 
 - `prob(dose = numeric, model = LogisticNormal, samples = Samples)`:
   Calculate toxicity probabilities for a `LogisticNormal` model.
@@ -251,9 +251,9 @@ my_samples <- mcmc(data = my_data, model = my_model, options = my_options)
 
 # Posterior for Prob(DLT | dose = 50).
 prob(dose = 50, model = my_model, samples = my_samples)
-#>  [1] 0.4377776 0.4377776 0.4377776 0.4377776 0.4377776 0.3792689 0.3792689
-#>  [8] 0.4774264 0.4111785 0.4111785 0.2497296 0.2497296 0.6704462 0.4712149
-#> [15] 0.5483384 0.5483384 0.5483384 0.5483384 0.5540065 0.4004122
+#>  [1] 0.8561096 0.7194719 0.5839551 0.5701705 0.5092046 0.1803471 0.1803471
+#>  [8] 0.4612960 0.4612960 0.4612960 0.4612960 0.5513227 0.5513227 0.5513227
+#> [15] 0.5513227 0.4145404 0.4145404 0.3164314 0.6586636 0.6586636
 
 # Create data from the 'DataDual' class.
 data_dual <- DataDual(

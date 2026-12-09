@@ -27,8 +27,11 @@ summary(object, truth, target = c(0.2, 0.35), ...)
 - target:
 
   (`numeric`)\
-  the target toxicity interval (default: 20-35%) used for the
-  computations.
+  the target toxicity interval (default: 20-35%) or a single target
+  toxicity rate. For a single rate, the true MTD is the highest dose on
+  the dose grid with true toxicity strictly below the target; if no dose
+  qualifies, there is no true MTD. Selection success is the proportion
+  of all trials selecting that dose.
 
 - ...:
 

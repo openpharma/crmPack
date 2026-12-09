@@ -63,7 +63,7 @@ fitPEM(
 
   additional arguments for methods
 
-## Functions
+## Methods (by class)
 
 - `fitPEM(object = Samples, model = DALogisticLogNormal, data = DataDA)`:
   This method works for the

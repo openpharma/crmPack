@@ -78,8 +78,8 @@ LogisticLogNormalOrdinal(
 #>         }
 #>       }
 #>     }
-#> <bytecode: 0x5f8e8a3aa518>
-#> <environment: 0x5f8e8ad28c28>
+#> <bytecode: 0x6519f9efbac0>
+#> <environment: 0x6519fa959048>
 #> 
 #> Slot "priormodel":
 #> function() {
@@ -90,8 +90,8 @@ LogisticLogNormalOrdinal(
 #>       gamma ~ dnorm(mean[k], prec[k, k])
 #>       beta <- exp(gamma)
 #>     }
-#> <bytecode: 0x5f8e8a9974b0>
-#> <environment: 0x5f8e8ad28c28>
+#> <bytecode: 0x6519fa637a68>
+#> <environment: 0x6519fa959048>
 #> 
 #> Slot "modelspecs":
 #> function(y, from_prior) {
@@ -111,8 +111,8 @@ LogisticLogNormalOrdinal(
 #>       }
 #>       ms
 #>     }
-#> <bytecode: 0x5f8e89dbaa70>
-#> <environment: 0x5f8e8ad28c28>
+#> <bytecode: 0x6519f8b03080>
+#> <environment: 0x6519fa959048>
 #> 
 #> Slot "init":
 #> function() {
@@ -121,8 +121,8 @@ LogisticLogNormalOrdinal(
 #>         gamma = 1
 #>       )
 #>     }
-#> <bytecode: 0x5f8e89b997f0>
-#> <environment: 0x5f8e8ad28c28>
+#> <bytecode: 0x6519f7e6fe08>
+#> <environment: 0x6519fa959048>
 #> 
 #> Slot "datanames":
 #> [1] "nObs" "x"   

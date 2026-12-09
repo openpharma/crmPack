@@ -66,7 +66,7 @@ openCohort(opening, cohort, data, dose, ...)
 `TRUE` if this backfill cohort can be opened / recruited into, `FALSE`
 otherwise.
 
-## Functions
+## Methods (by class)
 
 - `openCohort(OpeningMinDose)`: method for `OpeningMinDose` class.
 

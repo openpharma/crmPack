@@ -66,7 +66,7 @@ size(object, ...)
 
 A size of a given object.
 
-## Functions
+## Methods (by class)
 
 - `size(McmcOptions)`: compute the number of MCMC samples based on
   `McmcOptions` object.

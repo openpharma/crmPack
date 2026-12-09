@@ -72,7 +72,7 @@ a `list` containing the approximation model and, if requested, a
 `ggplot2` object containing a graphical representation of the fitted
 model
 
-## Functions
+## Methods (by class)
 
 - `approximate(Samples)`: Here the ... argument can transport additional
   arguments for
@@ -131,11 +131,11 @@ approximation <- approximate(
     maxit = 1
   )
 )
-#> Have got accurate energy 0.09997899625 <= 0.1 in smooth search
-#> Emini is: 0.09997899625
+#> Have got accurate energy 0.0946690741 <= 0.1 in smooth search
+#> Emini is: 0.0946690741
 #> xmini are:
-#> -0.08949831279 0.04526806605 0.7413975567 0.4994401091 0.09861475795 
-#> Totally it used 5.9e-05 secs
+#> -0.08952970933 0.05311054729 0.7222030188 0.4696484595 0.1045290643 
+#> Totally it used 6.8e-05 secs
 #> No. of function call is: 1
 
 posterior <- approximation$model

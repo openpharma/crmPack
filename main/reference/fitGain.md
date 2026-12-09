@@ -73,7 +73,7 @@ fitGain(
   the function for computing the middle point. Default:
   [`mean`](https://rdrr.io/r/base/mean.html)
 
-## Functions
+## Methods (by class)
 
 - `fitGain( DLEmodel = ModelTox, DLEsamples = Samples, Effmodel = ModelEff, Effsamples = Samples, data = DataDual )`:
   This method returns a data frame with dose, middle, lower, upper

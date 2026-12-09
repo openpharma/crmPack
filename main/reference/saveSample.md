@@ -35,7 +35,7 @@ saveSample(object, iteration, ...)
 
 `TRUE` if this sample should be saved.
 
-## Functions
+## Methods (by class)
 
 - `saveSample(McmcOptions)`: determine if a sample should be saved.
 

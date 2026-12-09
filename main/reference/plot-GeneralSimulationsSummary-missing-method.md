@@ -74,7 +74,9 @@ The following plot types are available:
   The distribution of the final selected dose (MTD) across trials. A
   selected dose of zero indicates that the trial stopped because all
   doses in the dose grid appeared too toxic. Red triangles mark
-  dose-grid levels whose true toxicity is within the target interval.
+  dose-grid levels whose true toxicity is within the target interval, or
+  the highest dose with true toxicity strictly below a single target
+  rate.
 
 - `"propDLTs"`:
 
@@ -85,8 +87,8 @@ The following plot types are available:
 - `"nAboveTarget"`:
 
   The distribution of the number of patients treated at doses above the
-  target toxicity interval, as determined by the `truth` and `target`
-  arguments supplied to
+  target toxicity interval or single rate, as determined by the `truth`
+  and `target` arguments supplied to
   [`summary,GeneralSimulations-method`](https://docs.crmpack.org/reference/summary-GeneralSimulations-method.md).
 
 Any subset of these plot types can be requested with `type`.

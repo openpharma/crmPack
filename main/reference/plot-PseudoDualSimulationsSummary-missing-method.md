@@ -151,6 +151,7 @@ my_sum <- summary(
 
 # Plot the summary of the simulations.
 print(plot(my_sum))
+
 # }
 
 # Example where DLE and efficacy samples are involved.
@@ -207,6 +208,7 @@ my_sum <- summary(
 
 # Plot the summary of the simulations.
 print(plot(my_sum))
+
 # }
 
 # Example where the 'EffFlexi' class is used for the efficacy model.

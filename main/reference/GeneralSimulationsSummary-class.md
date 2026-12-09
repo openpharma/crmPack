@@ -17,18 +17,20 @@ function is provided for this class.
 - `target`:
 
   (`numeric`)\
-  target toxicity interval
+  target toxicity interval or single rate
 
 - `target_dose_interval`:
 
   (`numeric`)\
-  corresponding target dose interval
+  corresponding target dose interval or continuous dose at a single
+  target rate (not necessarily on the dose grid)
 
 - `true_mtd`:
 
   (`numeric`)\
   dose-grid level(s) whose true toxicity lies in the target interval, or
-  is closest to a scalar target
+  the highest dose with true toxicity strictly below a scalar target
+  (empty if no dose qualifies)
 
 - `nsim`:
 

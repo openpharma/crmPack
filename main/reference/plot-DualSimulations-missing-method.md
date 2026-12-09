@@ -47,7 +47,8 @@ plot(
 - type:
 
   (`character`)\
-  the type of plots you want to obtain.
+  the type of plots you want to obtain. `"trialsurvival"` is not
+  implemented yet for this class.
 
 - prob_plot_type:
 
@@ -271,6 +272,7 @@ true_tox <- function(dose) {
 par(mfrow = c(1, 2))
 curve(true_tox(x), from = 0, to = 80)
 curve(true_biomarker(x), from = 0, to = 80)
+
 
 # Run the simulation on the desired design.
 # We only generate 1 trial outcome here for illustration, for the actual study.

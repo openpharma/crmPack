@@ -91,8 +91,8 @@ my_model
 #>         y[i] ~ dbern(p[i])
 #>       }
 #>     }
-#> <bytecode: 0x5f8e811f9d20>
-#> <environment: 0x5f8e8a7acf28>
+#> <bytecode: 0x6519f337c5a0>
+#> <environment: 0x6519fd185fd8>
 #> 
 #> Slot "priormodel":
 #> function() {
@@ -100,8 +100,8 @@ my_model
 #>       alpha0 <- theta[1]
 #>       alpha1 <- exp(theta[2])
 #>     }
-#> <bytecode: 0x5f8e83503288>
-#> <environment: 0x5f8e8a7ad158>
+#> <bytecode: 0x6519f3a3ce68>
+#> <environment: 0x6519fd186240>
 #> 
 #> Slot "modelspecs":
 #> function(from_prior) {
@@ -111,15 +111,15 @@ my_model
 #>       }
 #>       ms
 #>     }
-#> <bytecode: 0x5f8e7e259ab8>
-#> <environment: 0x5f8e8a7ad158>
+#> <bytecode: 0x6519f182e338>
+#> <environment: 0x6519fd186240>
 #> 
 #> Slot "init":
 #> function() {
 #>       list(theta = c(0, 1))
 #>     }
-#> <bytecode: 0x5f8e7df8bf90>
-#> <environment: 0x5f8e8a7ad158>
+#> <bytecode: 0x6519f1505bb8>
+#> <environment: 0x6519fd186240>
 #> 
 #> Slot "datanames":
 #> [1] "nObs" "y"    "x"   

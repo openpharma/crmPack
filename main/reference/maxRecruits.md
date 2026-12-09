@@ -37,7 +37,7 @@ maxRecruits(object, active_cohort_size, ...)
 
 The maximum number of backfill patients as an `integer`.
 
-## Functions
+## Methods (by class)
 
 - `maxRecruits(RecruitmentUnlimited)`: method for `RecruitmentUnlimited`
   class. Returns a very large number (practically unlimited).

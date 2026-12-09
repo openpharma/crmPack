@@ -1570,7 +1570,7 @@ Furthermore, with this object, we can apply two methods. First, we can
 plot it, i.e. we can apply the plot method:
 
 \
-[`print`](https://rdrr.io/r/base/print.html)`(`[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mySims``)``)`
+[`print`](https://rdrr.io/r/base/print.html)`(`[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mySims``, type ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"trajectory"``, ``"dosesTried"``)``)``)`
 
 ![two plots in a single column. The first shows patient number on the x
 axis and dose administered on the y axis. Lines in various styles
@@ -1583,11 +1583,27 @@ simulations.](example-figures/sim-plot-1.png)
 
 plot of chunk sim-plot
 
-The resulting plot shows on the top panel a summary of the trial
-trajectories. On the bottom, the proportions of doses tried, averaged
-over the simulated trials, are shown. Note that you can select the plots
-by changing the `type` argument of `plot`, which by default is
-`type = c("trajectory", "dosesTried")`.
+The historical figure above shows on the top panel a summary of the
+trial trajectories. On the bottom, the proportions of doses tried,
+pooled over the simulated patients, are shown. Note that you can select
+the plots by changing the `type` argument of `plot`. The figure shows
+the explicitly selected `c("trajectory", "dosesTried")` components. The
+default is now `type = c("trajectory", "dosesTried", "trialsurvival")`:
+trial survival shows the percentage of simulated trials reaching at
+least each patient number on a 0–100% axis, below the aligned
+trajectory, with doses tried on the right.
+
+Use `trajectory_style = "diagonal"` (the default) for straight ribbons,
+`"step"` for stepped ribbons, or `"intervals"` for thin full-range
+lines, thick interquartile-range lines, and median points. Intervals
+appear at the observed cumulative active-treatment cohort sizes by
+default, so cohorts of three yield positions 3, 6, 9, and so on.
+`patient_scale` also controls the positions displayed by diagonal
+ribbons and intervals. The step style uses statistics at every patient
+number regardless of the tick positions.
+
+\
+[`print`](https://rdrr.io/r/base/print.html)`(`[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mySims``, type ``=`` ``"trajectory"``, trajectory_style ``=`` ``"intervals"``)``)`
 
 Second, we can summarize the simulation results. Here again we have to
 supply a true dose-toxicity function. We take the same (`myTruth`) as

@@ -25,7 +25,7 @@ h_overdose_threshold(next_best)
 
 A single toxicity probability threshold.
 
-## Functions
+## Methods (by class)
 
 - `h_overdose_threshold(NextBest)`: use the upper toxicity target
   boundary.

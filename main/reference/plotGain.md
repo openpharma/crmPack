@@ -74,7 +74,7 @@ This returns the
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html) object
 for the plot
 
-## Functions
+## Methods (by class)
 
 - `plotGain( DLEmodel = ModelTox, DLEsamples = Samples, Effmodel = ModelEff, Effsamples = Samples )`:
   Standard method

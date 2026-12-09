@@ -53,7 +53,8 @@ plot(
 - type:
 
   (`character`)\
-  the type of plots you want to obtain.
+  the type of plots you want to obtain. `"trialsurvival"` is not
+  implemented yet for this class.
 
 - prob_plot_type:
 
@@ -161,6 +162,7 @@ my_sim <- simulate(
 
 # Plot the simulation results.
 print(plot(my_sim))
+
 
 # Example if DLE and efficacy samples are involved.
 # The escalation rule using the 'NextBestMaxGainSamples' class.

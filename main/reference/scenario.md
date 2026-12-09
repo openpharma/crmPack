@@ -78,7 +78,7 @@ A named list containing:
 
 - `stop_reason`: stopping-rule message.
 
-## Functions
+## Methods (by class)
 
 - `scenario(object = Design, data = Data, mcmcOptions = McmcOptions)`:
   Evaluate a hypothetical scenario for a CRM design.

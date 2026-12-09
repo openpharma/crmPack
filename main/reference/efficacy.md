@@ -66,7 +66,7 @@ multivariate model parameters, then assume that your model specific
 to the sampling index, i.e. the layout is then
 `nSamples x dimParameter`.
 
-## Functions
+## Methods (by class)
 
 - `efficacy(dose = numeric, model = Effloglog, samples = Samples)`:
   compute the expected efficacy at a specified dose level, based on the

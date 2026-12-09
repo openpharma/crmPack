@@ -57,7 +57,8 @@ plot(
 - type:
 
   (`character`)\
-  the type of plots you want to obtain.
+  the type of plots you want to obtain. `"trialsurvival"` is not
+  implemented yet for this class.
 
 - prob_plot_type:
 

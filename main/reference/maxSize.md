@@ -26,7 +26,7 @@ maxSize(...)
 The combination as an object of class
 [`CohortSizeMax`](https://docs.crmpack.org/reference/CohortSizeMax-class.md).
 
-## Functions
+## Methods (by class)
 
 - `maxSize(CohortSize)`: The method combining cohort size rules by
   taking maximum.

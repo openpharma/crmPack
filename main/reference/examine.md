@@ -96,7 +96,7 @@ studying solely the operating characteristics in "many trials". The
 cohort sizes are also taken from the design, assuming no DLTs occur
 until the dose listed.
 
-## Functions
+## Methods (by class)
 
 - `examine(Design)`: Examine a model-based CRM.
 
