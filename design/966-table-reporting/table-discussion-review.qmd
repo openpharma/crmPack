@@ -641,3 +641,95 @@ for (i in seq_along(parts)) {
     gt::gtsave(parts[[i]], sprintf("overview-%d.docx", i))
 }
 ```
+
+## Export reporting tables to Excel
+
+Excel export requires no changes to crmPack. After running the examples above,
+use `report_table(..., format = "data.frame")` to obtain flat tables with the
+configured layout, labels and formatted cell contents. The optional
+[writexl package](https://docs.ropensci.org/writexl/reference/write_xlsx.html)
+writes a named list of data frames as separate worksheets in one workbook.
+Install it separately with `install.packages("writexl")` if needed. The export
+chunks below are not evaluated automatically because they write files.
+
+```{r reporting-excel-display, eval=FALSE}
+writexl::write_xlsx(
+  list(
+    Scenarios = report_table(truths, format = "data.frame", digits = 3),
+    Prior = report_table(prior_table, format = "data.frame", digits = 3),
+    Trial_realizations = report_table(
+      data_table,
+      format = "data.frame",
+      digits = 3,
+      probability_labels = c(
+        underdosing = "P(UDS)",
+        target = "P(TDS)",
+        overdose = "P(ODS)"
+      )
+    ),
+    Bayer_OC = report_table(bayer, format = "data.frame"),
+    BI_OC = report_table(bi, format = "data.frame"),
+    PMDA_OC = report_table(pmda, format = "data.frame"),
+    Merck_detail = report_table(merck, format = "data.frame")
+  ),
+  path = "reporting-tables.xlsx"
+)
+```
+
+This is a reading-oriented export: numeric display values are rounded strings,
+including combined cells such as mean (SD) and min–max. Row and column groups
+are flattened into identifiers or labels; workbook writers do not automatically
+translate the reporting metadata into merged spanners, titles or footnotes.
+HTML borders, colors and other gt styling are also absent from this flat export.
+
+For calculations in Excel, export the unrounded source data instead. Prior
+summaries and `tidy(truths)` already have ordinary numeric columns. OC tables
+store numeric components in a `value` list column, which must be expanded before
+writing with writexl. `tidyr::unnest_longer()` puts each component in its own row;
+`component` records component names or positions. This also handles multi-value
+cells such as mean/SD and ranges without parsing their formatted strings.
+
+```{r reporting-excel-numeric, eval=FALSE}
+writexl::write_xlsx(
+  list(
+    Prior_numeric = as.data.frame(prior_table),
+    Scenarios_numeric = as.data.frame(tidy(truths)),
+    Overview_numeric = tidyr::unnest_longer(
+      as.data.frame(pmda),
+      col = value,
+      indices_to = "component"
+    ),
+    Detail_numeric = tidyr::unnest_longer(
+      as.data.frame(merck),
+      col = value,
+      indices_to = "component"
+    )
+  ),
+  path = "reporting-values.xlsx"
+)
+```
+
+### Styled Excel export with gtxlsx
+
+`gt::gtsave()` does not provide a built-in `.xlsx` export. The request is tracked
+in the open [gt issue #240: Export table as excel](https://github.com/rstudio/gt/issues/240).
+An alternative is [gtxlsx](https://github.com/JanMarvin/gtxlsx), which writes gt
+tables into `openxlsx2` workbooks. Its documented support includes titles,
+spanners, row groups, footnotes and styling. It can be used directly with
+`report_table(..., format = "gt")`, without changing crmPack. Install the optional
+packages separately with `install.packages(c("gt", "gtxlsx", "openxlsx2"))`.
+
+```{r reporting-excel-styled, eval=FALSE}
+excel_table <- report_table(bayer, format = "gt")
+excel_table <- gt::tab_options(excel_table, row_group.as_column = TRUE)
+workbook <- openxlsx2::wb_workbook()$add_worksheet("Bayer OC")
+workbook <- gtxlsx::wb_add_gt(workbook, excel_table, dims = "A1")
+openxlsx2::wb_save(workbook, file = "reporting-styled.xlsx", overwrite = TRUE)
+```
+
+Check the resulting workbook against the HTML for the particular layouts used.
+gtxlsx can preserve numeric cells and their Excel number formats when the gt
+source is numeric, but it cannot recover the separate numeric components of
+crmPack's preformatted OC strings such as mean (SD). Use the numeric export
+above when those components are needed for calculations. Features drawn as
+pictures, such as gt images and nanoplots, are not preserved as ordinary cells.
