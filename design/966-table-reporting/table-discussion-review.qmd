@@ -9,6 +9,8 @@ execute:
   error: false
 ---
 
+# Intro
+
 This review companion follows the headings in **Table discussion.pdf** (seven
 pages, supplied November 10, 2026).
 These examples reproduce the available reporting layouts with newly simulated
@@ -602,12 +604,16 @@ unrounded cell inspection,
 automatic column pagination, markdown rendering, and optional gt/Word export.
 See the package vignette for export prerequisites.
 
+## Transpose tables
+
 Transpose the previously constructed prior table to exchange its row and
 column layout, then render it without recomputing the prior summaries.
 
 ```{r reporting-transpose}
 report_table(report_transpose(prior_table), format = report_format)
 ```
+
+## Inspect raw table data
 
 Inspect the first three rows of the PMDA overview as a data frame. Display
 the scenario, statistic identifier, unrounded value and formatted text side
@@ -616,6 +622,8 @@ by side to see how numerical results relate to the displayed cells.
 ```{r reporting-raw}
 as.data.frame(pmda)[1:3, c("scenario", "stat", "value", "formatted")]
 ```
+
+## Paginate tables
 
 Split wide tables into column-sized parts for display. Limit the overview
 to four columns per part and the detail table to six, retaining `label` and
@@ -628,6 +636,8 @@ report_table(
     format = report_format
 )
 ```
+
+## Export tables to Word and HTML
 
 Export the overview to Word and the detailed table to HTML using `gt` and
 `gt::gtsave()`. The loop exports each paginated overview part to its own Word
