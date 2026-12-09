@@ -59,7 +59,7 @@ user-supplied hypothetical data scenario. It runs the model, summarizes the
 posterior fit, calculates the next dose recommendation, and evaluates the
 stopping rule for the supplied \code{data}.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{scenario(object = Design, data = Data, mcmcOptions = McmcOptions)}: Evaluate a hypothetical scenario for a CRM design.
 

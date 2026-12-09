@@ -57,7 +57,7 @@ specific \code{efficacy()} method receives a samples matrix where the rows
 correspond to the sampling index, i.e. the layout is then
 \verb{nSamples x dimParameter}.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{efficacy(dose = numeric, model = Effloglog, samples = Samples)}: compute the expected efficacy at a specified dose level,
 based on the samples of \code{\link{Effloglog}} model parameters.

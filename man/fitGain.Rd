@@ -50,7 +50,7 @@ a given pseudo DLE model, DLE sample, a pseudo efficacy model, a Efficacy sample
 and data. This method returns a data frame with dose, middle, lower and upper quantiles
 of the gain value samples
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{fitGain(
   DLEmodel = ModelTox,

@@ -50,7 +50,7 @@ Get the fitted DLT free survival (piecewise exponential model).
 This function returns a data frame with dose, middle, lower and upper
 quantiles for the \code{PEM} curve. If hazard=TRUE,
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{fitPEM(object = Samples, model = DALogisticLogNormal, data = DataDA)}: This method works for the \link{DALogisticLogNormal}
 model class.
