@@ -177,7 +177,7 @@ plot_prior_draws <- function(
     on.exit(
       {
         if (had_seed) {
-          assign(".Random.seed", old_seed, envir = .GlobalEnv)
+          assign(".Random.seed", old_seed, envir = .GlobalEnv) # nolint
         } else if (
           exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
         ) {

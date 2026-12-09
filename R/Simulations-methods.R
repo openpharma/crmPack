@@ -228,7 +228,11 @@ h_plot_doses_tried <- function(
   # Derive the proportion of patients at each dose across all simulations.
   counts <- h_report_dose_counts(sim_doses, dose_grid)
   total <- sum(counts)
-  average_dose_dist <- if (total > 0L) rowSums(counts) / total else rep(0, length(dose_grid))
+  average_dose_dist <- if (total > 0L) {
+    rowSums(counts) / total
+  } else {
+    rep(0, length(dose_grid))
+  }
 
   if (identical(dose_scale, "auto")) {
     dose_scale <- "linear"
@@ -889,7 +893,12 @@ setMethod(
 setMethod(
   f = "summary",
   signature = signature(object = "GeneralSimulations"),
-  def = function(object, truth = get_simulation_truth(object), target = c(0.2, 0.35), ...) {
+  def = function(
+    object,
+    truth = get_simulation_truth(object),
+    target = c(0.2, 0.35),
+    ...
+  ) {
     # Validate arguments.
     assert_function(truth)
     assert_numeric(target, min.len = 1, max.len = 2, lower = 0, upper = 1)
@@ -1175,7 +1184,12 @@ h_eval_combo_truth <- function(truth, dose_pair, ...) {
 setMethod(
   f = "summary",
   signature = signature(object = "ComboSimulations"),
-  def = function(object, truth = get_simulation_truth(object), target = c(0.2, 0.35), ...) {
+  def = function(
+    object,
+    truth = get_simulation_truth(object),
+    target = c(0.2, 0.35),
+    ...
+  ) {
     assert_function(truth)
     assert_numeric(target, min.len = 1, max.len = 2, lower = 0, upper = 1)
     if (length(target) == 2L) {
@@ -1315,7 +1329,12 @@ setMethod(
 setMethod(
   f = "summary",
   signature = signature(object = "Simulations"),
-  def = function(object, truth = get_simulation_truth(object), target = c(0.2, 0.35), ...) {
+  def = function(
+    object,
+    truth = get_simulation_truth(object),
+    target = c(0.2, 0.35),
+    ...
+  ) {
     # Call the parent method.
     start <- callNextMethod(
       object = object,
@@ -1580,7 +1599,12 @@ get_arm_simulations <- function(object, arm_name) {
 setMethod(
   f = "summary",
   signature = signature(object = "HierarchicalSimulations"),
-  def = function(object, truth = get_simulation_truth(object), target = c(0.2, 0.35), ...) {
+  def = function(
+    object,
+    truth = get_simulation_truth(object),
+    target = c(0.2, 0.35),
+    ...
+  ) {
     arm_names <- names(object@data[[1L]]@arms)
     arm_summaries <- stats::setNames(
       vector("list", length(arm_names)),
@@ -1633,7 +1657,13 @@ setMethod(
 setMethod(
   f = "summary",
   signature = signature(object = "DualSimulations"),
-  def = function(object, trueTox = get_simulation_truth(object), trueBiomarker, target = c(0.2, 0.35), ...) {
+  def = function(
+    object,
+    trueTox = get_simulation_truth(object),
+    trueBiomarker,
+    target = c(0.2, 0.35),
+    ...
+  ) {
     # Call the parent method.
     start <- callNextMethod(
       object = object,
@@ -2225,7 +2255,9 @@ setMethod(
       "Fitted toxicity rate at dose most often selected"
     )
 
-    if (length(object@overdose_prob) > 0L && !all(is.na(object@overdose_prob))) {
+    if (
+      length(object@overdose_prob) > 0L && !all(is.na(object@overdose_prob))
+    ) {
       r$report(
         "overdose_prob",
         "Overdose probability at selected dose"
@@ -2416,6 +2448,13 @@ setMethod(
           x_is_discrete = TRUE,
           discrete_levels = sort(unique(c(x@dose_selected, x@true_mtd))),
           axis_text_angle = axis_text_angle
+        ) +
+        scale_y_continuous(
+          limits = c(0, 100),
+          breaks = seq(0, 100, 25),
+          labels = function(x) paste0(x, "%"),
+          expand = expansion(mult = c(0, 0.05)),
+          oob = function(x, range) x
         )
 
       if (length(x@true_mtd) > 0L && all(is.finite(x@true_mtd))) {
@@ -2445,8 +2484,7 @@ setMethod(
             fill = "red",
             show.legend = true_mtd_legend
           ) +
-          scale_shape_manual(values = c("True MTD" = 25), name = NULL) +
-          scale_y_continuous(expand = expansion(mult = c(0.05, 0.2)))
+          scale_shape_manual(values = c("True MTD" = 25), name = NULL)
       }
 
       plot_list[[plot_index <- plot_index + 1L]] <- dose_selected_plot

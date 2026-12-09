@@ -95,7 +95,16 @@ setMethod(
         ncol = ncol,
         labeller = labeller(scenario = as_labeller(headers))
       ) +
-      scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+      scale_y_continuous(
+        limits = if (type == "doseSelected") c(0, 100),
+        breaks = if (type == "doseSelected") seq(0, 100, 25) else waiver(),
+        labels = if (type == "doseSelected") {
+          function(x) paste0(x, "%")
+        } else {
+          waiver()
+        },
+        expand = expansion(mult = c(0, 0.05))
+      ) +
       labs(
         x = "Dose",
         y = if (type == "doseSelected") {

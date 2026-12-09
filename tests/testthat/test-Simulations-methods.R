@@ -1101,6 +1101,15 @@ test_that("plot-SimulationsSummary shows representative MTD selections", {
 
   mtd_plot <- plot(sim_summary, type = "doseSelected")
 
+  axis <- mtd_plot$scales$get_scales("y")
+  expect_equal(axis$limits, c(0, 100))
+  expect_equal(axis$get_labels(c(0, 10, 100)), c("0%", "10%", "100%"))
+  sim_summary@dose_selected <- rep(1, 10)
+  sim_summary@true_mtd <- 1
+  marked <- ggplot_build(plot(sim_summary, type = "doseSelected"))
+  expect_equal(marked$data[[1]]$y, 100)
+  expect_equal(marked$data[[2]]$y, 105)
+
   expect_true(mtd_plot$scales$get_scales("x")$is_discrete())
   expect_equal(mtd_plot$theme$axis.text.x$angle, 45)
   expect_doppel(

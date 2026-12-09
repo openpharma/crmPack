@@ -3,9 +3,11 @@
 #' @keywords internal
 toxicity_test_scenarios <- function(target = c(0.2, 0.35)) {
   ToxicityScenarios(
-    list("Z low" = function(dose) dose / 100,
-         "A high" = function(dose) dose / 50),
-    dose_grid = c(5, 10, 20), target = target
+    list("Z low" = function(dose) dose / 100, "A high" = function(dose) {
+      dose / 50
+    }),
+    dose_grid = c(5, 10, 20),
+    target = target
   )
 }
 
@@ -33,14 +35,32 @@ test_that("toxicity scenario validation rejects malformed inputs and curves", {
   for (target in list(.2, c(.3, .2), c(.2, .2), c(0, 2), c(NA, .3))) {
     expect_error(ToxicityScenarios(list(a = fun), 1:3, target), "target")
   }
-  for (value in list(0.2, c(.1, NA, .2), c(.1, Inf, .2), c(-.1, .2, .3),
-                     c(.1, .2, 1.1), letters[1:3], matrix(.2, 3))) {
-    bad <- local({ result <- value; function(dose) result })
-    expect_error(ToxicityScenarios(list(bad = bad), 1:3), "Scenario 'bad'.*probability")
+  for (value in list(
+    0.2,
+    c(.1, NA, .2),
+    c(.1, Inf, .2),
+    c(-.1, .2, .3),
+    c(.1, .2, 1.1),
+    letters[1:3],
+    matrix(.2, 3)
+  )) {
+    bad <- local({
+      result <- value
+      function(dose) result
+    })
+    expect_error(
+      ToxicityScenarios(list(bad = bad), 1:3),
+      "Scenario 'bad'.*probability"
+    )
   }
-  expect_error(ToxicityScenarios(list(bad = function(dose) stop("broken")), 1:3),
-               "Scenario 'bad' failed: broken")
-  expect_true(validObject(ToxicityScenarios(list(a = function(dose) c(0, 1)), c(0, 1))))
+  expect_error(
+    ToxicityScenarios(list(bad = function(dose) stop("broken")), 1:3),
+    "Scenario 'bad' failed: broken"
+  )
+  expect_true(validObject(ToxicityScenarios(
+    list(a = function(dose) c(0, 1)),
+    c(0, 1)
+  )))
   x <- toxicity_test_scenarios()
   x@scenarios[[1]] <- function(dose) rep(2, length(dose))
   expect_error(tidy(x), "probability")
@@ -72,13 +92,20 @@ test_that("toxicity plots show the curves and optional target interval", {
   x <- toxicity_test_scenarios()
   p <- plot(x)
   built <- ggplot_build(p)
+  axis <- p$scales$get_scales("y")
+  expect_equal(axis$limits, c(0, 1))
+  expect_equal(axis$get_labels(c(0, .1, 1)), c("0%", "10%", "100%"))
+  expect_equal(p$labels$y, "Probability of DLT [%]")
   expect_equal(built$data[[1]]$ymin, .2)
   expect_equal(built$data[[1]]$ymax, .35)
   expect_equal(built$data[[2]]$y, tidy(x)$prob)
   expect_equal(built$data[[3]]$x, rep(c(5, 10, 20), 2))
   expect_equal(levels(p$data$scenario), names(x@scenarios))
   expect_length(plot(toxicity_test_scenarios(NULL))$layers, 2)
-  expect_s3_class(plot(ToxicityScenarios(list(a = function(dose) .2), 1)), "ggplot")
+  expect_s3_class(
+    plot(ToxicityScenarios(list(a = function(dose) .2), 1)),
+    "ggplot"
+  )
   vdiffr::expect_doppelganger("toxicity scenarios with target interval", p)
 })
 
@@ -91,12 +118,19 @@ test_that("model-derived truths work without wrappers", {
 })
 
 test_that("toxicity markdown table output is stable", {
-  expect_snapshot(cat(paste(report_table(toxicity_test_scenarios(), digits = 2),
-                            collapse = "\n")))
+  expect_snapshot(cat(paste(
+    report_table(toxicity_test_scenarios(), digits = 2),
+    collapse = "\n"
+  )))
 })
 
 test_that("gt rendering gives an actionable missing-dependency error", {
-  local_mocked_bindings(requireNamespace = function(...) FALSE, .package = "base")
-  expect_error(report_table(toxicity_test_scenarios(), format = "gt"),
-               "Package 'gt' is required")
+  local_mocked_bindings(
+    requireNamespace = function(...) FALSE,
+    .package = "base"
+  )
+  expect_error(
+    report_table(toxicity_test_scenarios(), format = "gt"),
+    "Package 'gt' is required"
+  )
 })

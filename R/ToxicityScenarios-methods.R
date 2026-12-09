@@ -74,7 +74,11 @@ setMethod(
       geom_line() +
       geom_point() +
       dose_axis +
-      scale_y_continuous(limits = c(0, 1)) +
-      labs(x = "Dose", y = "DLT probability", colour = "Scenario")
+      scale_y_continuous(
+        limits = c(0, 1),
+        breaks = seq(0, 1, 0.25),
+        labels = function(x) paste0(100 * x, "%")
+      ) +
+      labs(x = "Dose", y = "Probability of DLT [%]", colour = "Scenario")
   }
 )
