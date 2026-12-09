@@ -990,7 +990,7 @@ setMethod(
           scale_y_continuous(
             limits = c(0, 1),
             breaks = seq(0, 1, by = 0.25),
-            labels = function(z) paste0(100 * z, "%")
+            labels = function(z) 100 * z
           ) +
           xlab(
             if (x@data[[1]]@placebo) {
@@ -1002,12 +1002,12 @@ setMethod(
           ylab(
             if (separate_groups) {
               if (include_backfill == "separate") {
-                "Trials enrolling group and reaching patient ID"
+                "Trials enrolling group and reaching patient ID [%]"
               } else {
-                "Trials enrolling group and reaching patient number"
+                "Trials enrolling group and reaching patient number [%]"
               }
             } else {
-              "Simulated trials reaching patient"
+              "Simulated trials reaching patient [%]"
             }
           ) +
           theme(panel.grid.minor = element_blank())
@@ -2968,7 +2968,6 @@ setMethod(
         scale_y_continuous(
           limits = c(0, 100),
           breaks = seq(0, 100, 25),
-          labels = function(x) paste0(x, "%"),
           expand = expansion(mult = c(0, 0.05)),
           oob = function(x, range) x
         )

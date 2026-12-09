@@ -94,7 +94,7 @@ test_that("toxicity plots show the curves and optional target interval", {
   built <- ggplot_build(p)
   axis <- p$scales$get_scales("y")
   expect_equal(axis$limits, c(0, 1))
-  expect_equal(axis$get_labels(c(0, .1, 1)), c("0%", "10%", "100%"))
+  expect_equal(axis$get_labels(c(0, .1, 1)), c(0, 10, 100))
   expect_equal(p$labels$y, "Probability of DLT [%]")
   expect_equal(built$data[[1]]$ymin, .2)
   expect_equal(built$data[[1]]$ymax, .35)

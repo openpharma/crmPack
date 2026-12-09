@@ -11,7 +11,7 @@ test_that("faceted selection plots include unused doses and absent recommendatio
   expect_s3_class(p, "ggplot")
   axis <- p$scales$get_scales("y")
   expect_equal(axis$limits, c(0, 100))
-  expect_equal(axis$get_labels(c(0, 10, 100)), c("0%", "10%", "100%"))
+  expect_equal(axis$get_labels(c(0, 10, 100)), c("0", "10", "100"))
   expect_equal(levels(p$data$scenario), c("Z first", "A second"))
   expect_equal(levels(p$data$dose_label), c("1", "2", "4", "None"))
   expect_equal(p$data$value, c(100 / 3, 100 / 3, 0, 100 / 3, 0, 0, 100, 0))

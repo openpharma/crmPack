@@ -108,7 +108,7 @@ test_that("trial survival counts trials reaching each patient", {
   expect_equal(survival$scales$get_scales("y")$limits, c(0, 1))
   expect_equal(
     survival$scales$get_scales("y")$labels(c(0, 0.5, 1)),
-    c("0%", "50%", "100%")
+    c(0, 50, 100)
   )
   expect_equal(survival$scales$get_scales("x")$breaks, c(2L, 4L))
   expect_equal(survival$layers[[1L]]$geom_params$direction, "vh")
@@ -1360,7 +1360,7 @@ test_that("plot-SimulationsSummary shows representative MTD selections", {
 
   axis <- mtd_plot$scales$get_scales("y")
   expect_equal(axis$limits, c(0, 100))
-  expect_equal(axis$get_labels(c(0, 10, 100)), c("0%", "10%", "100%"))
+  expect_equal(axis$get_labels(c(0, 10, 100)), c("0", "10", "100"))
   sim_summary@dose_selected <- rep(1, 10)
   sim_summary@true_mtd <- 1
   marked <- ggplot_build(plot(sim_summary, type = "doseSelected"))

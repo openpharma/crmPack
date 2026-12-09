@@ -24,21 +24,21 @@ Tables use `gt` when it is installed and the output is HTML; otherwise they use
 ```{r reporting-setup}
 library(crmPack)
 knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  message = FALSE,
-  error = FALSE,
-  dev = "svg",
-  fig.width = 7,
-  fig.height = 5,
-  fig.path = "reporting-simulation-results-figures/"
+    collapse = TRUE,
+    comment = "#>",
+    message = FALSE,
+    error = FALSE,
+    dev = "svg",
+    fig.width = 7,
+    fig.height = 5,
+    fig.path = "reporting-simulation-results-figures/"
 )
 report_format <- if (
-  requireNamespace("gt", quietly = TRUE) && knitr::is_html_output()
+    requireNamespace("gt", quietly = TRUE) && knitr::is_html_output()
 ) {
-  "gt"
+    "gt"
 } else {
-  "kable"
+    "kable"
 }
 ```
 
@@ -226,9 +226,10 @@ plausible relationships before observing patients. The plotting seed fixes
 which curves are selected from the existing prior samples.
 
 ```{r reporting-prior-draws}
+set.seed(123)
 plot_prior_draws(
     prior_samples, model, empty_data,
-    n = 100, seed = 967,
+    n = 100,
     dose_scale = "auto", axis_ticks = "dosegrid"
 )
 ```
