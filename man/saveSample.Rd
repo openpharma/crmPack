@@ -28,7 +28,7 @@ A method that determines if a sample from a given \code{iteration} should be
 saved. The sample should be saved if and only if:
 it is not in burn-in period and it matches the \code{step}.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{saveSample(McmcOptions)}: determine if a sample should be saved.
 

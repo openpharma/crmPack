@@ -52,7 +52,7 @@ a DLE sample, an efficacy pseudo model and a given efficacy sample
 Plot of the dose-DLE and dose-efficacy curve side by side given a DLE pseudo model
 and a given pseudo efficacy model without DLE and efficacy samples
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{plotDualResponses(
   DLEmodel = ModelTox,

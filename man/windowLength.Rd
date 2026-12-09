@@ -33,7 +33,7 @@ The \code{windowLength} as a list of safety window parameters
 
 This function determines the safety window length of the next cohort.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{windowLength(SafetyWindowSize)}: Determine safety window length based on the cohort
 size.

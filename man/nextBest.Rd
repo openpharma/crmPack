@@ -223,7 +223,7 @@ A function that computes the recommended next best dose based on the
 corresponding rule \code{nextBest}, the posterior \code{samples} from the \code{model} and
 the underlying \code{data}.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{nextBest(
   nextBest = NextBestEWOC,
