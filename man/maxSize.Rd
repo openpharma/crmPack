@@ -21,7 +21,7 @@ The combination as an object of class \code{\link{CohortSizeMax}}.
 
 This function combines cohort size rules by taking the maximum of all sizes.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{maxSize(CohortSize)}: The method combining cohort size rules by taking maximum.
 

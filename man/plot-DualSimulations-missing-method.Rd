@@ -20,7 +20,8 @@
 
 \item{y}{(\code{missing})\cr not used.}
 
-\item{type}{(\code{character})\cr the type of plots you want to obtain.}
+\item{type}{(\code{character})\cr the type of plots you want to obtain.
+\code{"trialsurvival"} is not implemented yet for this class.}
 
 \item{prob_plot_type}{(\code{string})\cr for the doses tried plot, use a
 \code{"lollipop"} (default) or \code{"bar"} geometry.}

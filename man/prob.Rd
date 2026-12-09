@@ -132,7 +132,7 @@ specific \code{prob()} method receives a samples matrix where the rows
 correspond to the sampling index, i.e. the layout is then
 \verb{nSamples x dimParameter}.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{prob(dose = numeric, model = LogisticNormal, samples = Samples)}: Calculate toxicity probabilities for a \code{LogisticNormal} model.
 

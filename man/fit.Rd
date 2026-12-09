@@ -104,7 +104,7 @@ Note this new generic function is necessary because the \code{\link{fitted}}
 function only allows the first argument \code{object} to appear in the
 signature. But we need also other arguments in the signature.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{fit(object = Samples, model = GeneralModel, data = Data)}: This method returns a data frame with dose, middle, lower
 and upper quantiles for the dose-toxicity curve

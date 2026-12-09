@@ -32,7 +32,7 @@ This function simply returns a specific columns (with the indices equal
 to \code{xLevel}) of the biomarker samples matrix, which is included in the the
 \code{samples} object.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{biomarker(xLevel = integer, model = DualEndpoint, samples = Samples)}: Extract biomarker values for a \code{DualEndpoint} model.
 

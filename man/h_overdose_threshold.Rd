@@ -21,7 +21,7 @@ A single toxicity probability threshold.
 \description{
 Obtain the Toxicity Threshold Used for Simulation Overdose Reporting
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{h_overdose_threshold(NextBest)}: use the upper toxicity target boundary.
 

@@ -36,7 +36,7 @@ A function that returns a \code{\link[=dose]{dose()}} method that computes the d
 specific target value of a given independent variable, based on the model
 specific parameters.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{doseFunction(GeneralModel)}: Return a dose function for a \code{GeneralModel}.
 
