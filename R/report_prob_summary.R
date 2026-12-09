@@ -1,3 +1,31 @@
+#' Construct a Consistent Dose Axis for Probability Curves
+#'
+#' @param dose_grid Numeric dose-grid values.
+#' @param dose_scale Dose-axis scale: `"auto"` (linear), `"linear"`, or `"log"`.
+#'   Log scaling requires strictly positive doses.
+#' @param axis_ticks Use `"regular"` positions selected by ggplot2 (default)
+#'   or place ticks and grid lines at `"dosegrid"` values.
+#' @return A continuous ggplot2 x-axis scale.
+#' @keywords internal
+h_prob_dose_axis <- function(
+  dose_grid,
+  dose_scale = c("auto", "linear", "log"),
+  axis_ticks = c("regular", "dosegrid")
+) {
+  dose_scale <- match.arg(dose_scale)
+  axis_ticks <- match.arg(axis_ticks)
+  if (dose_scale == "log" && any(dose_grid <= 0)) {
+    stop('`dose_scale = "log"` requires all doses to be strictly positive.')
+  }
+  breaks <- if (axis_ticks == "dosegrid") dose_grid else waiver()
+  minor_breaks <- if (axis_ticks == "dosegrid") NULL else waiver()
+  if (dose_scale == "log") {
+    scale_x_log10(breaks = breaks, minor_breaks = minor_breaks)
+  } else {
+    scale_x_continuous(breaks = breaks, minor_breaks = minor_breaks)
+  }
+}
+
 #' Evaluate Dose-toxicity Probability Samples
 #'
 #' @param samples A `Samples` object.
@@ -123,12 +151,22 @@ report_prob_summary <- function(
 #' is without replacement on a fine grid spanning the supplied dose grid.
 #'
 #' @inheritParams report_prob_summary
+#' @inheritParams h_prob_dose_axis
 #' @param n Number of curves, no greater than the number of available samples.
 #' @param seed Optional random seed; when supplied the caller's RNG state is preserved.
 #' @return A `ggplot` object; probabilities are displayed on a percentage scale.
 #' @export
-plot_prior_draws <- function(samples, model, data, n = 100, seed = NULL) {
+plot_prior_draws <- function(
+  samples,
+  model,
+  data,
+  n = 100,
+  seed = NULL,
+  dose_scale = c("auto", "linear", "log"),
+  axis_ticks = c("regular", "dosegrid")
+) {
   assert_class(data, "Data")
+  dose_axis <- h_prob_dose_axis(data@doseGrid, dose_scale, axis_ticks)
   assert_count(n, positive = TRUE)
   if (!is.null(seed)) {
     assert_count(seed)
@@ -169,6 +207,8 @@ plot_prior_draws <- function(samples, model, data, n = 100, seed = NULL) {
     aes(x = .data$dose, y = .data$probability, group = .data$draw)
   ) +
     geom_line(alpha = 0.2) +
+    geom_point(data = curves[curves$dose %in% data@doseGrid, ], alpha = 0.2) +
+    dose_axis +
     coord_cartesian(ylim = c(0, 100)) +
     labs(x = "Dose level", y = "Probability of DLT [%]")
 }

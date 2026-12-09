@@ -639,6 +639,7 @@ setMethod(
 #' @param xlab the x axis label
 #' @param ylab the y axis label
 #' @param showLegend should the legend be shown? (default)
+#' @inheritParams h_prob_dose_axis
 #' @param statistic Central estimate: mean (default) or median.
 #' @param level Credible interval probability, strictly between zero and one.
 #' @param target Optional target probability or increasing pair of probabilities.
@@ -664,8 +665,11 @@ setMethod(
     showLegend = TRUE,
     statistic = c("mean", "median"),
     level = 0.95,
-    target = NULL
+    target = NULL,
+    dose_scale = c("auto", "linear", "log"),
+    axis_ticks = c("regular", "dosegrid")
   ) {
+    dose_axis <- h_prob_dose_axis(data@doseGrid, dose_scale, axis_ticks)
     ## check args
     assert_logical(showLegend)
     statistic <- match.arg(statistic)
@@ -739,6 +743,12 @@ setMethod(
         ),
         colour = I("red"),
       ) +
+      geom_point(
+        data = gdata[gdata$x %in% data@doseGrid, ],
+        aes(x = x, y = y, group = group),
+        colour = I("red")
+      ) +
+      dose_axis +
       coord_cartesian(ylim = c(0, 100)) +
       labs(
         x = xlab,

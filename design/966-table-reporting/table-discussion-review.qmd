@@ -203,11 +203,18 @@ plot(
     empty_data,
     statistic = "mean",
     level = 0.95,
-    target = target
+    target = target,
+    dose_scale = "auto",
+    axis_ticks = "dosegrid"
 )
 ```
 
-*Question:* Is this ok as is or do we want the option to highlight the specific doses on the dose grid / the points that belong to them?
+Points mark the actual dose-grid values on each curve. 
+
+All three definition plots use the following dose-axis options: 
+
+- `dose_scale = "auto"` (linear), `"linear"`, or `"log"`;
+- `axis_ticks = "dosegrid"` (ticks and grid lines only at actual doses) or `"regular"` (automatic positions). Log scaling requires strictly positive doses.
 
 ## Prior random draws plot
 
@@ -218,7 +225,11 @@ plausible relationships before observing patients. The plotting seed fixes
 which curves are selected from the existing prior samples.
 
 ```{r reporting-prior-draws}
-plot_prior_draws(prior_samples, model, empty_data, n = 100, seed = 967)
+plot_prior_draws(
+    prior_samples, model, empty_data,
+    n = 100, seed = 967,
+    dose_scale = "auto", axis_ticks = "dosegrid"
+)
 ```
 
 ## Scenario definition table
@@ -241,7 +252,7 @@ reference. This makes it easier to compare where each scenario lies relative
 to the desired toxicity range. This works because `truths` is a `ToxicityScenarios` object, which the plotting function can interpret correctly.
 
 ```{r reporting-truth-plot}
-plot(truths)
+plot(truths, dose_scale = "auto", axis_ticks = "dosegrid")
 ```
 
 ## Operating characteristics table

@@ -14,7 +14,9 @@
   showLegend = TRUE,
   statistic = c("mean", "median"),
   level = 0.95,
-  target = NULL
+  target = NULL,
+  dose_scale = c("auto", "linear", "log"),
+  axis_ticks = c("regular", "dosegrid")
 )
 }
 \arguments{
@@ -37,6 +39,12 @@
 \item{level}{Credible interval probability, strictly between zero and one.}
 
 \item{target}{Optional target probability or increasing pair of probabilities.}
+
+\item{dose_scale}{Dose-axis scale: \code{"auto"} (linear), \code{"linear"}, or \code{"log"}.
+Log scaling requires strictly positive doses.}
+
+\item{axis_ticks}{Use \code{"regular"} positions selected by ggplot2 (default)
+or place ticks and grid lines at \code{"dosegrid"} values.}
 }
 \value{
 This returns the \code{\link[ggplot2]{ggplot}}

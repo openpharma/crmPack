@@ -74,8 +74,8 @@ test_that("plot options use requested central statistic, interval and target", {
     c(expected$middle, expected$lower, expected$upper) * 100
   )
   expect_true("80% Credible Interval" %in% levels(plotted$data$Type))
-  expect_equal(length(plotted$layers), 2L)
-  expect_equal(length(plot(samples, model, data, target = 0.3)$layers), 2L)
+  expect_equal(length(plotted$layers), 3L)
+  expect_equal(length(plot(samples, model, data, target = 0.3)$layers), 3L)
   expect_error(plot(samples, model, data, level = 1), "strictly")
   expect_error(plot(samples, model, data, target = c(0.5, 0.2)), "increasing")
 })
@@ -187,4 +187,58 @@ test_that("prior display follows interval, mean, SD, quantile order with native 
     replace(labels, 5L, "MEAN")
   )
   expect_s3_class(report_table(dose_only, "gt"), "gt_tbl")
+})
+
+test_that("probability plots share dose axes and mark actual grid values", {
+  samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 2, 3)))
+  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
+  grid <- c(1, 3, 10)
+  data <- Data(doseGrid = grid)
+  truths <- ToxicityScenarios(list(a = function(dose) dose / 20), grid)
+  plots <- list(
+    function(...) plot(samples, model, data, ...),
+    function(...) plot_prior_draws(samples, model, data, n = 2, seed = 5, ...),
+    function(...) plot(truths, ...)
+  )
+  for (make_plot in plots) {
+    for (scale in c("auto", "linear", "log")) {
+      p <- make_plot(dose_scale = scale, axis_ticks = "dosegrid")
+      axis <- p$scales$get_scales("x")
+      expect_equal(axis$breaks, grid)
+      expect_null(axis$minor_breaks)
+      expect_equal(
+        axis$trans$name,
+        if (scale == "log") "log-10" else "identity"
+      )
+      built <- ggplot2::ggplot_build(p)
+      point_layer <- which(vapply(
+        p$layers,
+        function(layer) {
+          inherits(layer$geom, "GeomPoint")
+        },
+        logical(1)
+      ))
+      points <- built$data[[point_layer]]
+      expect_setequal(points$x, if (scale == "log") log10(grid) else grid)
+    }
+    regular <- make_plot(axis_ticks = "regular")$scales$get_scales("x")
+    default <- make_plot()$scales$get_scales("x")
+    expect_identical(default$breaks, regular$breaks)
+    expect_identical(default$minor_breaks, regular$minor_breaks)
+    expect_s3_class(regular$breaks, "waiver")
+    expect_s3_class(regular$minor_breaks, "waiver")
+    expect_error(make_plot(dose_scale = "invalid"), "arg")
+    expect_error(make_plot(axis_ticks = "invalid"), "arg")
+  }
+  zero_data <- Data(doseGrid = c(0, 1))
+  expect_error(
+    plot(samples, model, zero_data, dose_scale = "log"),
+    "strictly positive"
+  )
+  expect_error(
+    plot_prior_draws(samples, model, zero_data, n = 2, dose_scale = "log"),
+    "strictly positive"
+  )
+  zero_truth <- ToxicityScenarios(list(a = function(dose) dose / 2), c(0, 1))
+  expect_error(plot(zero_truth, dose_scale = "log"), "strictly positive")
 })

@@ -17,33 +17,63 @@ setMethod("tidy", signature(x = "ToxicityScenarios"), function(x, ...) {
   values <- lapply(seq_along(x@scenarios), function(i) {
     h_toxicity_prob(x@scenarios[[i]], x@dose_grid, names(x@scenarios)[i])
   })
-  h_tidy_class(tibble::tibble(
-    scenario = rep(names(x@scenarios), each = n),
-    dose = rep(x@dose_grid, times = length(x@scenarios)),
-    prob = unlist(values, use.names = FALSE)
-  ), x)
+  h_tidy_class(
+    tibble::tibble(
+      scenario = rep(names(x@scenarios), each = n),
+      dose = rep(x@dose_grid, times = length(x@scenarios)),
+      prob = unlist(values, use.names = FALSE)
+    ),
+    x
+  )
 })
 
 #' Plot True Toxicity Scenarios
 #'
 #' @param x A `ToxicityScenarios` object.
+#' @inheritParams h_prob_dose_axis
 #' @param y Unused.
 #' @param ... Unused.
 #' @return A `ggplot` with one curve per scenario and an optional shaded target
 #'   interval. Points identify the supplied dose grid; lines join those points.
 #' @export
-setMethod("plot", signature(x = "ToxicityScenarios", y = "missing"),
-  function(x, y, ...) {
+setMethod(
+  "plot",
+  signature(x = "ToxicityScenarios", y = "missing"),
+  function(
+    x,
+    y,
+    ...,
+    dose_scale = c("auto", "linear", "log"),
+    axis_ticks = c("regular", "dosegrid")
+  ) {
+    dose_axis <- h_prob_dose_axis(x@dose_grid, dose_scale, axis_ticks)
     data <- tidy(x)
     data$scenario <- factor(data$scenario, levels = names(x@scenarios))
-    p <- ggplot(data, aes(x = .data$dose, y = .data$prob,
-                         colour = .data$scenario, group = .data$scenario))
+    p <- ggplot(
+      data,
+      aes(
+        x = .data$dose,
+        y = .data$prob,
+        colour = .data$scenario,
+        group = .data$scenario
+      )
+    )
     if (length(x@target)) {
-      p <- p + annotate("rect", xmin = -Inf, xmax = Inf,
-                        ymin = x@target[1], ymax = x@target[2],
-                        fill = "grey60", alpha = 0.2)
+      p <- p +
+        annotate(
+          "rect",
+          xmin = -Inf,
+          xmax = Inf,
+          ymin = x@target[1],
+          ymax = x@target[2],
+          fill = "grey60",
+          alpha = 0.2
+        )
     }
-    p + geom_line() + geom_point() +
+    p +
+      geom_line() +
+      geom_point() +
+      dose_axis +
       scale_y_continuous(limits = c(0, 1)) +
       labs(x = "Dose", y = "DLT probability", colour = "Scenario")
   }

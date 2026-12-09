@@ -4,7 +4,15 @@
 \alias{plot_prior_draws}
 \title{Plot Random Prior or Posterior Dose-toxicity Curves}
 \usage{
-plot_prior_draws(samples, model, data, n = 100, seed = NULL)
+plot_prior_draws(
+  samples,
+  model,
+  data,
+  n = 100,
+  seed = NULL,
+  dose_scale = c("auto", "linear", "log"),
+  axis_ticks = c("regular", "dosegrid")
+)
 }
 \arguments{
 \item{samples}{A \code{Samples} object, from prior or posterior sampling.}
@@ -16,6 +24,12 @@ plot_prior_draws(samples, model, data, n = 100, seed = NULL)
 \item{n}{Number of curves, no greater than the number of available samples.}
 
 \item{seed}{Optional random seed; when supplied the caller's RNG state is preserved.}
+
+\item{dose_scale}{Dose-axis scale: \code{"auto"} (linear), \code{"linear"}, or \code{"log"}.
+Log scaling requires strictly positive doses.}
+
+\item{axis_ticks}{Use \code{"regular"} positions selected by ggplot2 (default)
+or place ticks and grid lines at \code{"dosegrid"} values.}
 }
 \value{
 A \code{ggplot} object; probabilities are displayed on a percentage scale.
