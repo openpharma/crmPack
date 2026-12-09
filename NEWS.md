@@ -39,7 +39,7 @@
   `report_stop_reasons()`, `report_sample_size()`, and
   `report_mtd_classification()`.
 
-### Miscelleaneous
+### Miscellaneous
 
 * Simulation calls no longer restore the caller's random number generator state.
 
