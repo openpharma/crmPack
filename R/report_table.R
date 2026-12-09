@@ -10,6 +10,12 @@
 #'   (requires the suggested package `gt`), or `"data.frame"` for a flat
 #'   display table with rounded strings and identifier metadata.
 #' @param ... Arguments passed to the renderer, such as `caption` for kable.
+#' @param digits Non-negative number of decimal places used for display.
+#' @param title,spanner Optional title and result-column heading, defaulting to
+#'   stored metadata where available. Use `NULL` to remove a stored heading.
+#' @param scenario_labels,column_labels,probability_labels Optional named display-label overrides.
+#' @param row_groups,layout Grouping and layout overrides as in [report_oc_overview()],
+#'   defaulting to stored values. Changing layout only affects rendering.
 #' @return A `knitr_kable`, `gt_tbl`, or formatted data frame. For a list of reporting
 #'   tables, a `report_tables` list of rendered tables, displayed consecutively
 #'   by knitr. See [report_paginate()] to split wide tables.
@@ -35,7 +41,6 @@ report_table.ToxicityScenarios <- function(
 }
 
 #' @rdname report_table
-#' @param digits Non-negative integer number of decimal places for probabilities.
 #' @export
 report_table.tbl_ToxicityScenarios <- function(
   x,
@@ -91,18 +96,13 @@ report_table.tbl_ToxicityScenarios <- function(
   gt::fmt_number(table, columns = seq_along(doses) + 1L, decimals = digits)
 }
 
-#' Render True Toxicity Scenarios in Knitr
-#'
-#' @param x A `ToxicityScenarios` object or its tidy tibble.
-#' @param ... Arguments passed to [report_table()].
-#' @param options Knitr chunk options (unused).
-#' @return Markdown wrapped in `knitr::asis_output()`.
+#' @rdname knit_print
 #' @export
 knit_print.ToxicityScenarios <- function(x, ..., options = NULL) {
   h_knit_report_table(x, ...)
 }
 
-#' @rdname knit_print.ToxicityScenarios
+#' @rdname knit_print
 #' @export
 knit_print.tbl_ToxicityScenarios <- function(x, ..., options = NULL) {
   knit_print.ToxicityScenarios(x, ..., options = options)
@@ -119,12 +119,7 @@ report_table.list <- function(x, format = c("kable", "gt", "data.frame"), ...) {
   structure(result, class = c("report_tables", "list"))
 }
 
-#' Knit Consecutive Reporting Tables
-#' @param x A `report_tables` list from [report_paginate()] or [report_table()].
-#' @param ... Arguments passed to each table's `knit_print()` method.
-#' @param options Knitr chunk options.
-#' @return Consecutive tables wrapped in `knitr::asis_output()`, retaining
-#'   metadata from the individual rendered tables.
+#' @rdname knit_print
 #' @export
 knit_print.report_tables <- function(x, ..., options = NULL) {
   parts <- lapply(x, knitr::knit_print, ..., options = options)

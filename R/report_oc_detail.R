@@ -237,19 +237,14 @@ h_oc_headers <- function(keys, stored = NULL, overrides = NULL) {
   headers
 }
 
-#' Render Per-Dose Operating Characteristics
+#' @section Render Per-Dose Operating Characteristics:
 #'
 #' Render stored cells with doses as columns, statistics as rows and scenarios
 #' as row groups. Pipe markdown repeats the scenario label in its own column;
 #' gt uses native row groups. Reordering the skeleton preserves configured order.
 #' Missing formatted cells display as an em dash; existing cells keep their
 #' statistic's formatting for missing components.
-#' @param x A `tbl_OCDetail` tibble from [report_oc_detail()].
-#' @param format Renderer: `"kable"`, `"gt"`, or formatted `"data.frame"`.
-#' @param ... Arguments passed to `knitr::kable()` or `gt::gt()`.
-#' @param title Optional title, defaulting to the stored title. `NULL` removes it.
-#' @param scenario_labels,column_labels Optional named display-label overrides.
-#' @return A `knitr_kable`, `gt_tbl`, or formatted data frame.
+#' @rdname report_table
 #' @export
 report_table.tbl_OCDetail <- function(
   x,
@@ -385,11 +380,7 @@ h_oc_present_order <- function(configured, present) {
   c(intersect(configured, present), setdiff(unique(present), configured))
 }
 
-#' Render Per-Dose Operating Characteristics in Knitr
-#' @param x A `tbl_OCDetail` tibble.
-#' @param ... Arguments passed to [report_table()].
-#' @param options Knitr chunk options (unused).
-#' @return Markdown wrapped in `knitr::asis_output()`.
+#' @rdname knit_print
 #' @export
 knit_print.tbl_OCDetail <- function(x, ..., options = NULL) {
   h_knit_report_table(x, ...)

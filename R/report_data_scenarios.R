@@ -83,13 +83,7 @@ report_data_scenarios <- function(
   )
 }
 
-#' Render Evaluated Data Scenarios
-#' @param x A DataScenario or a classed scenario tibble.
-#' @param format Renderer: `"kable"`, `"gt"`, or formatted `"data.frame"`.
-#' @param ... Renderer arguments.
-#' @param digits Probability decimal places.
-#' @param probability_labels,column_labels Named display labels.
-#' @return A `knitr_kable`, `gt_tbl`, or formatted data frame.
+#' @rdname report_table
 #' @export
 report_table.tbl_DataScenarios <- function(
   x,
@@ -204,7 +198,7 @@ report_table.tbl_DataScenarios <- function(
   table
 }
 
-#' @rdname report_table.tbl_DataScenarios
+#' @rdname report_table
 #' @export
 report_table.tbl_DataScenario <- function(
   x,
@@ -215,7 +209,7 @@ report_table.tbl_DataScenario <- function(
   report_table.tbl_DataScenarios(x, format = format, ...)
 }
 
-#' @rdname report_table.tbl_DataScenarios
+#' @rdname report_table
 #' @export
 report_table.DataScenario <- function(
   x,
@@ -225,23 +219,19 @@ report_table.DataScenario <- function(
   report_table(tidy(x), format = format, ...)
 }
 
-#' Knit Evaluated Data Scenarios
-#' @param x Evaluated scenario or classed tidy result.
-#' @param ... Arguments passed to report_table.
-#' @param options Unused knitr options.
-#' @return Markdown as asis_output.
+#' @rdname knit_print
 #' @export
 knit_print.DataScenario <- function(x, ..., options = NULL) {
   h_knit_report_table(x, ...)
 }
 
-#' @rdname knit_print.DataScenario
+#' @rdname knit_print
 #' @export
 knit_print.tbl_DataScenario <- function(x, ..., options = NULL) {
   knit_print.DataScenario(x, ..., options = options)
 }
 
-#' @rdname knit_print.DataScenario
+#' @rdname knit_print
 #' @export
 knit_print.tbl_DataScenarios <- function(x, ..., options = NULL) {
   knit_print.DataScenario(x, ..., options = options)

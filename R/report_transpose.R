@@ -78,10 +78,7 @@ h_report_display <- function(
   data
 }
 
-#' Render a Transposed Reporting Table
-#' @inheritParams report_table
-#' @param title Optional title, defaulting to the source table's title.
-#' @return A `knitr_kable`, `gt_tbl`, or formatted data frame.
+#' @rdname report_table
 #' @export
 report_table.transposed_report <- function(
   x,
@@ -147,11 +144,9 @@ report_table.transposed_report <- function(
   table
 }
 
-#' Render a Transposed Report in Knitr
-#' @param x A `transposed_report` object.
-#' @param ... Arguments passed to [report_table()].
-#' @param options Unused knitr options.
-#' @return Markdown wrapped in `knitr::asis_output()`.
+#' @rdname knit_print
+#' @param x An object to render.
+#' @param ... Additional arguments passed to the relevant rendering method.
 #' @export
 knit_print.transposed_report <- function(x, ..., options = NULL) {
   h_knit_report_table(x, ...)

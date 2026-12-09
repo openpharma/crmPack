@@ -394,7 +394,7 @@ h_resolve_oc_stats <- function(stats, registry) {
   stats::setNames(selected, ids)
 }
 
-#' Render an Operating Characteristics Overview
+#' @section Render an Operating Characteristics Overview:
 #'
 #' Uses stored formatted cells without recalculating statistics. Reordering the
 #' long tibble preserves the original configured row and scenario order. Every
@@ -402,20 +402,7 @@ h_resolve_oc_stats <- function(stats, registry) {
 #' cells render as an em dash. Literal scenario labels can include spaces or
 #' match column names such as `label` without affecting cell alignment.
 #'
-#' @param x A `tbl_OCOverview` tibble from [report_oc_overview()].
-#' @param format Renderer: `"kable"`, `"gt"`, or formatted `"data.frame"`.
-#' @param ... Arguments passed to `knitr::kable()` or `gt::gt()`.
-#' @param title,spanner Optional title and result-column heading; defaults to the
-#'   metadata stored on `x`. Use `NULL` to remove a stored heading.
-#' @param scenario_labels Optional named scenario header overrides, applied
-#'   over any stored overrides.
-#' @param row_groups Group overrides as in [report_oc_overview()], defaulting to
-#'   the stored row groups. Use `NULL` to remove grouping.
-#' @param layout Layout as in [report_oc_overview()], defaulting to the stored
-#'   layout. Changing it here changes rendering only; it does not select new
-#'   statistics or apply the automatic short labels and groups.
-#' @return A `knitr_kable`, `gt_tbl`, or formatted data frame. Kable uses a pipe table and combines
-#'   the title and spanner into its caption because pipe tables cannot span cells.
+#' @rdname report_table
 #' @export
 report_table.tbl_OCOverview <- function(
   x,
@@ -584,11 +571,7 @@ report_table.tbl_OCOverview <- function(
   table
 }
 
-#' Render an Operating Characteristics Overview in Knitr
-#' @param x A `tbl_OCOverview` tibble.
-#' @param ... Arguments passed to [report_table()].
-#' @param options Knitr chunk options (unused).
-#' @return Markdown wrapped in `knitr::asis_output()`.
+#' @rdname knit_print
 #' @export
 knit_print.tbl_OCOverview <- function(x, ..., options = NULL) {
   h_knit_report_table(x, ...)

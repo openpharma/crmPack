@@ -192,7 +192,7 @@ plot_prior_draws <- function(
     labs(x = "Dose level", y = "Probability of DLT [%]")
 }
 
-#' Render a Probability Summary Table
+#' @section Render a Probability Summary Table:
 #'
 #' Display columns as `Dose`, interval ranges (for example `[0-0.2)`),
 #' `Mean`, `SD`, and percentage quantiles (for example `2.5%`). The `gt`
@@ -201,9 +201,7 @@ plot_prior_draws <- function(
 #' The source tibble retains its original column names and unrounded values;
 #' use `dplyr::rename()` before rendering to customize individual labels.
 #'
-#' @inheritParams report_table
-#' @param digits Number of decimal places for display.
-#' @return A `knitr_kable`, `gt_tbl`, or formatted data frame.
+#' @rdname report_table
 #' @export
 report_table.tbl_ProbSummary <- function(
   x,
@@ -283,12 +281,7 @@ report_table.tbl_ProbSummary <- function(
   table
 }
 
-#' Render a Probability Summary in Knitr
-#'
-#' @param x A `tbl_ProbSummary` tibble.
-#' @param ... Arguments passed to [report_table()].
-#' @param options Knitr chunk options (unused).
-#' @return Markdown wrapped in `knitr::asis_output()`.
+#' @rdname knit_print
 #' @export
 knit_print.tbl_ProbSummary <- function(x, ..., options = NULL) {
   h_knit_report_table(x, ...)
