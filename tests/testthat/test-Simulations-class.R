@@ -8,7 +8,10 @@
 
 testthat::local_mocked_bindings(
   .DefaultDASimulations = function(...) {
-    result <- readRDS(testthat::test_path("fixtures", "default_da_simulations.Rds"))
+    result <- readRDS(testthat::test_path(
+      "fixtures",
+      "default_da_simulations.Rds"
+    ))
     result@truth <- NULL
     result
   }
@@ -16,7 +19,10 @@ testthat::local_mocked_bindings(
 
 testthat::local_mocked_bindings(
   .DefaultSimulations = function(...) {
-    result <- readRDS(testthat::test_path("fixtures", "default_simulations.Rds"))
+    result <- readRDS(testthat::test_path(
+      "fixtures",
+      "default_simulations.Rds"
+    ))
     result@truth <- NULL
     result
   }
@@ -159,8 +165,10 @@ test_that("Simulations validates overdose probabilities", {
   result <- .DefaultSimulations()
 
   expect_length(result@overdose_prob, length(result@data))
-  expect_true(all(is.na(result@overdose_prob) |
-    result@overdose_prob >= 0 & result@overdose_prob <= 1))
+  expect_true(all(
+    is.na(result@overdose_prob) |
+      result@overdose_prob >= 0 & result@overdose_prob <= 1
+  ))
 
   expect_error(
     Simulations(

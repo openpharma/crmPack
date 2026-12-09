@@ -1270,7 +1270,9 @@ setMethod(
   ) {
     # Validate arguments.
     if ("trialsurvival" %in% type) {
-      stop("Plot type 'trialsurvival' is not implemented yet for DualSimulations.")
+      stop(
+        "Plot type 'trialsurvival' is not implemented yet for DualSimulations."
+      )
     }
     type <- match.arg(type, several.ok = TRUE)
     prob_plot_type <- match.arg(prob_plot_type)
@@ -4382,7 +4384,9 @@ setMethod(
   ) {
     # Validate arguments.
     if ("trialsurvival" %in% type) {
-      stop("Plot type 'trialsurvival' is not implemented yet for PseudoDualSimulations.")
+      stop(
+        "Plot type 'trialsurvival' is not implemented yet for PseudoDualSimulations."
+      )
     }
     type <- match.arg(type, several.ok = TRUE)
     prob_plot_type <- match.arg(prob_plot_type)
@@ -4512,7 +4516,9 @@ setMethod(
   ) {
     # Validate arguments.
     if ("trialsurvival" %in% type) {
-      stop("Plot type 'trialsurvival' is not implemented yet for PseudoDualFlexiSimulations.")
+      stop(
+        "Plot type 'trialsurvival' is not implemented yet for PseudoDualFlexiSimulations."
+      )
     }
     type <- match.arg(type, several.ok = TRUE)
     prob_plot_type <- match.arg(prob_plot_type)

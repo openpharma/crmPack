@@ -18,7 +18,10 @@ NULL
 
 v_general_simulations <- function(object) {
   v <- Validate()
-  v$check(v_simulation_truth(object), "truth must be NULL, a function, or a named list of functions")
+  v$check(
+    v_simulation_truth(object),
+    "truth must be NULL, a function, or a named list of functions"
+  )
 
   nSims <- length(object@data)
 
@@ -84,7 +87,10 @@ v_simulations <- function(object) {
 #'   posterior samples, fits, and stopping outputs.
 v_hierarchical_simulations <- function(object) {
   v <- Validate()
-  v$check(v_simulation_truth(object), "truth must be NULL, a function, or a named list of functions")
+  v$check(
+    v_simulation_truth(object),
+    "truth must be NULL, a function, or a named list of functions"
+  )
 
   nSims <- length(object@data)
 
@@ -129,7 +135,10 @@ v_hierarchical_simulations <- function(object) {
 #'   and stopping outputs.
 v_combo_simulations <- function(object) {
   v <- Validate()
-  v$check(v_simulation_truth(object), "truth must be NULL, a function, or a named list of functions")
+  v$check(
+    v_simulation_truth(object),
+    "truth must be NULL, a function, or a named list of functions"
+  )
 
   nSims <- length(object@data)
 
@@ -290,8 +299,13 @@ v_da_simulations <- function(object) {
 #' @keywords internal
 v_simulation_truth <- function(object) {
   truth <- tryCatch(slot(object, "truth"), error = function(e) NULL)
-  is.null(truth) || is.function(truth) ||
-    (is.list(truth) && length(truth) > 0L &&
-      !is.null(names(truth)) && !anyNA(names(truth)) && all(nzchar(names(truth))) &&
-      !anyDuplicated(names(truth)) && all(vapply(truth, is.function, logical(1L))))
+  is.null(truth) ||
+    is.function(truth) ||
+    (is.list(truth) &&
+      length(truth) > 0L &&
+      !is.null(names(truth)) &&
+      !anyNA(names(truth)) &&
+      all(nzchar(names(truth))) &&
+      !anyDuplicated(names(truth)) &&
+      all(vapply(truth, is.function, logical(1L))))
 }

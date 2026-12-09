@@ -1800,8 +1800,16 @@ test_that("prob-TwoDrugsCombo uses single-agent probabilities and dose normaliza
     alpha1 = samples@data$alpha1[, 2]
   ))
 
-  p1 <- prob(rep(dose[1], size(samples)), model@single_models[[1]], drug1_samples)
-  p2 <- prob(rep(dose[2], size(samples)), model@single_models[[2]], drug2_samples)
+  p1 <- prob(
+    rep(dose[1], size(samples)),
+    model@single_models[[1]],
+    drug1_samples
+  )
+  p2 <- prob(
+    rep(dose[2], size(samples)),
+    model@single_models[[2]],
+    drug2_samples
+  )
   p0 <- p1 + p2 - p1 * p2
   interaction <- (unname(dose[1]) - model@ref_dose[1]) *
     (unname(dose[2]) - model@ref_dose[2])

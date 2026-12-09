@@ -34,10 +34,21 @@ test_that("nested stopping reports preserve classes in column order", {
     ),
     report_label = "Either"
   )
-  result <- stopTrial(rule, dose = 1, samples = NULL, model = NULL, data = Data(doseGrid = 1:3))
+  result <- stopTrial(
+    rule,
+    dose = 1,
+    samples = NULL,
+    model = NULL,
+    data = Data(doseGrid = 1:3)
+  )
   report <- h_unpack_stopit(result, rule)
   expected <- setNames(
-    c("StoppingAny", "StoppingMinPatients", "StoppingAll", "StoppingMinPatients"),
+    c(
+      "StoppingAny",
+      "StoppingMinPatients",
+      "StoppingAll",
+      "StoppingMinPatients"
+    ),
     names(report)
   )
   expect_identical(attr(report, "stopping_classes"), expected)
@@ -68,12 +79,21 @@ test_that("model-based simulations retain truth and stopping rule metadata", {
 })
 
 test_that("stored truth is validated", {
-  expect_error(GeneralSimulations(list(), numeric(), 1L, truth = 42), "truth must be")
-  expect_error(GeneralSimulations(list(), numeric(), 1L, truth = list(plogis)), "truth must be")
+  expect_error(
+    GeneralSimulations(list(), numeric(), 1L, truth = 42),
+    "truth must be"
+  )
+  expect_error(
+    GeneralSimulations(list(), numeric(), 1L, truth = list(plogis)),
+    "truth must be"
+  )
 })
 
 test_that("get_simulation_truth is a public accessor for simulation containers", {
-  expect_identical(getExportedValue("crmPack", "get_simulation_truth"), get_simulation_truth)
+  expect_identical(
+    getExportedValue("crmPack", "get_simulation_truth"),
+    get_simulation_truth
+  )
   sims <- GeneralSimulations(list(), numeric(), 1L, truth = plogis)
   expect_identical(get_simulation_truth(sims), plogis)
   combo <- .ComboSimulations(truth = plogis)
@@ -81,7 +101,10 @@ test_that("get_simulation_truth is a public accessor for simulation containers",
   truths <- list(arm1 = plogis, combo = pnorm)
   hierarchical <- .HierarchicalSimulations(truth = truths)
   expect_identical(get_simulation_truth(hierarchical), truths)
-  expect_error(get_simulation_truth(.GeneralSimulations()), "No truth is stored")
+  expect_error(
+    get_simulation_truth(.GeneralSimulations()),
+    "No truth is stored"
+  )
   legacy <- readRDS(test_path("fixtures", "default_simulations.Rds"))
   expect_error(get_simulation_truth(legacy), "No truth is stored")
   expect_error(get_simulation_truth(list(truth = plogis)), "Must inherit")
@@ -114,7 +137,10 @@ test_that("stopping entries retain outcomes, duplicate labels and missing classe
   )
   expect_identical(h_stop_report_entries(tree, composite), expected)
   expected$rule_class <- c("StoppingOrdinal", "StoppingMinPatients")
-  expect_identical(h_stop_report_entries(tree, StoppingOrdinal(1L, composite)), expected)
+  expect_identical(
+    h_stop_report_entries(tree, StoppingOrdinal(1L, composite)),
+    expected
+  )
   expected$rule_class <- rep(NA_character_, 2L)
   expect_identical(h_stop_report_entries(tree), expected)
   expect_identical(h_unpack_stopit(tree), c(Repeated = TRUE, Repeated = FALSE))

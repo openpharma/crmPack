@@ -1468,7 +1468,10 @@ setMethod(
   f = "tidy",
   signature = signature(x = "Simulations"),
   definition = function(x, ...) {
-    h_tidy_all_slots(x, exclude = c("truth", "stop_reasons", "additional_stats")) %>%
+    h_tidy_all_slots(
+      x,
+      exclude = c("truth", "stop_reasons", "additional_stats")
+    ) %>%
       h_tidy_class(x)
   }
 )
