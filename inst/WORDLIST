@@ -121,6 +121,7 @@ Pandoc
 ProbitLogNormal
 RPACT
 RPF
+RStudio
 RW
 RWmat
 RWmatRank
@@ -177,6 +178,7 @@ bugfix
 burnin
 cdot
 colour
+colours
 cov
 crmPack's
 crmPackExample
@@ -209,6 +211,7 @@ generalises
 geq
 ggmcmc
 ggplot
+ggplots
 grey
 gridpoint
 gridpoints
