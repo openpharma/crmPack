@@ -24,7 +24,7 @@ A \code{\link[=efficacy]{efficacy()}} function that computes expected efficacy.
 A function that returns an \code{\link[=efficacy]{efficacy()}} function that computes expected
 efficacy for a given dose level, based on the model specific parameters.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{efficacyFunction(ModelEff)}: Return an efficacy function for a \code{ModelEff}.
 

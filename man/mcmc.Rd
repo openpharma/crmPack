@@ -93,7 +93,7 @@ It is a generic function, so that customized versions may be conveniently
 defined for specific subclasses of \code{\link{GeneralData}}, \code{\link{GeneralModel}}, and
 \code{\link{McmcOptions}} input.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{mcmc(data = GeneralData, model = GeneralModel, options = McmcOptions)}: Standard method which uses JAGS.
 

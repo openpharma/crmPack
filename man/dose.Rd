@@ -130,7 +130,7 @@ specific \code{dose()} method receives a samples matrix where the rows
 correspond to the sampling index, i.e. the layout is then
 \verb{nSamples x dimParameter}.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{dose(x = numeric, model = LogisticNormal, samples = Samples)}: compute the dose level reaching a specific target
 probability of the occurrence of a DLE (\code{x}).

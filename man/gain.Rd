@@ -46,7 +46,7 @@ The gain values.
 This function computes the gain values for a given dose level,
 pseudo DLE and Efficacy models as well as a given DLE and Efficacy samples.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{gain(
   dose = numeric,

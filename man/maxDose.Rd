@@ -79,7 +79,7 @@ A \code{number}, the maximum possible next dose.
 This function determines the upper limit of the next dose based on the
 \code{increments}and the \code{data}.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{maxDose(increments = IncrementsComboOneDrugOnly, data = DataCombo)}: determine the maximum possible next dose
 levels for a two drug combination, based on the rule that

@@ -35,7 +35,7 @@ A \code{\link[=prob]{prob()}} function that computes toxicity probabilities.
 A function that returns a \code{\link[=prob]{prob()}} function that computes the toxicity
 probabilities for a given dose level, based on the model specific parameters.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{probFunction(GeneralModel)}: Return a probability function for a \code{GeneralModel}.
 

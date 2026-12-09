@@ -82,7 +82,7 @@ studying solely the operating characteristics in "many trials". The cohort
 sizes are also taken from the design, assuming no DLTs occur until the dose
 listed.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{examine(Design)}: Examine a model-based CRM.
 

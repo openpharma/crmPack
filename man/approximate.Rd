@@ -50,7 +50,7 @@ a \code{list} containing the approximation model and, if requested, a
 To reproduce the resultant approximate model in the future exactly, include
 \code{seed = xxxx} in the call to \code{approximate}.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{approximate(Samples)}: Here the \dots argument can transport additional arguments for
 \code{\link{Quantiles2LogisticNormal}}, e.g. in order to control the
