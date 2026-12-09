@@ -56,7 +56,7 @@ Only used for \code{OpeningList} and its subclasses.}
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{openCohort(OpeningMinDose)}: method for \code{OpeningMinDose} class.
 

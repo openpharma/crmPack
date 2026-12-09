@@ -31,7 +31,7 @@ The maximum number of backfill patients as an \code{integer}.
 Calculates the maximum number of backfill patients that can be recruited
 based on the recruitment rule and the active cohort size.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{maxRecruits(RecruitmentUnlimited)}: method for \code{RecruitmentUnlimited} class.
 Returns a very large number (practically unlimited).

@@ -44,7 +44,7 @@ a DLE sample, a given efficacy pseudo model and an efficacy sample
 Plot the gain curve in addition with the dose-DLE and dose-efficacy curve using a given DLE pseudo model,
 and a given efficacy pseudo model
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{plotGain(
   DLEmodel = ModelTox,

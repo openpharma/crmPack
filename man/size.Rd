@@ -67,7 +67,7 @@ A method that computes the size of a given object. This can be for instance
 a size of a MCMC sample, or the size of a cohort. See the help of a specific
 method for more details.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{size(McmcOptions)}: compute the number of MCMC samples based on \code{McmcOptions}
 object.

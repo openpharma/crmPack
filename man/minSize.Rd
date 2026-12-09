@@ -21,7 +21,7 @@ The combination as an object of class \code{\link{CohortSizeMin}}.
 
 This function combines cohort size rules by taking the minimum of all sizes.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{minSize(CohortSize)}: The method combining cohort size rules by taking minimum.
 
