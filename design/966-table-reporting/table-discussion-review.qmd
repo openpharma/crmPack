@@ -24,20 +24,21 @@ Tables use `gt` when it is installed and the output is HTML; otherwise they use
 ```{r reporting-setup}
 library(crmPack)
 knitr::opts_chunk$set(
-    collapse = TRUE,
-    comment = "#>",
-    message = FALSE,
-    error = FALSE,
-    fig.width = 7,
-    fig.height = 5,
-    fig.path = "reporting-simulation-results-figures/"
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  error = FALSE,
+  dev = "svg",
+  fig.width = 7,
+  fig.height = 5,
+  fig.path = "reporting-simulation-results-figures/"
 )
 report_format <- if (
-    requireNamespace("gt", quietly = TRUE) && knitr::is_html_output()
+  requireNamespace("gt", quietly = TRUE) && knitr::is_html_output()
 ) {
-    "gt"
+  "gt"
 } else {
-    "kable"
+  "kable"
 }
 ```
 
@@ -729,6 +730,86 @@ For operating-characteristics tables, pass the same mapping to
 stop_categories = combined_categories)` and use `prop_stop_by_label` in
 `report_oc_overview()`. The `prop_stop_tox` statistic uses the "Toxicity"
 category, so map only the toxic boundary condition there.
+
+## Reporting a rule-based 3+3 design
+
+Simulation reporting also works with single-agent binary-toxicity rule-based
+designs. This example runs the built-in `ThreePlusThreeDesign` under two true
+toxicity profiles. The target interval is used to
+classify final dose recommendations for reporting; it does not change the
+3+3 decision rules. The small simulation count is illustrative.
+
+```{r reporting-threeplus-simulate}
+design_3plus3 <- ThreePlusThreeDesign(doseGrid = c(10, 20, 40, 80))
+truths_3plus3 <- list(
+    "Lower toxicity" = function(dose) dose / 200,
+    "Higher toxicity" = function(dose) dose / 100
+)
+sims_3plus3 <- lapply(truths_3plus3, function(truth_fun) {
+    simulate(
+        design_3plus3,
+        truth = truth_fun,
+        nsim = 100L,
+        seed = 966,
+        parallel = FALSE
+    )
+})
+oc_3plus3 <- SimulationsSummaryList(sims_3plus3, target = c(0.20, 0.35))
+```
+
+The overview can summarize patients, DLTs and the accuracy of the final dose
+recommendation. 
+
+```{r reporting-threeplus-overview}
+overview_3plus3 <- report_oc_overview(
+    oc_3plus3,
+    stats = c(
+        "n_pat_mean_sd",
+        "n_dlt_mean_sd",
+        "prop_mtd_correct",
+        "prop_mtd_none"
+    ),
+    title = "3+3 operating characteristics"
+)
+report_table(overview_3plus3, format = report_format)
+```
+
+The per-dose table shows allocation, DLTs, selection percentages
+and the true toxicity probabilities, including doses not visited in a trial.
+
+As one limitation, `RuleDesign` simulations do
+not currently record a `stop_report`. Consequently, `report_stop_reasons()`
+cannot provide a labelled stopping-rule breakdown, and the toxicity and
+maximum-patient stopping statistics are unavailable (`NA`). We omit those
+statistics below and hide the detail table's STOP/MAX columns with
+`stop_columns = FALSE`:
+
+```{r reporting-threeplus-detail}
+detail_3plus3 <- report_oc_detail(
+    oc_3plus3,
+    stop_columns = FALSE,
+    title = "3+3 per-dose results"
+)
+report_table(detail_3plus3, format = report_format)
+```
+
+Similarly, the plots below visualize the dose selection and patient allocation across the simulated trials.
+
+```{r reporting-threeplus-selection}
+plot(oc_3plus3, type = "doseSelected")
+```
+
+```{r reporting-threeplus-patients}
+plot(oc_3plus3, type = "nPatients")
+```
+
+These tables support the same rendering, transposition, pagination and export
+functions as the CRM simulation tables. "MTD none (%)" in the overview means no final MTD
+recommendation; it is not an inferred toxicity stopping reason.
+
+Prior/posterior probability summaries require a model and samples and do not
+apply to this 3+3 design. The `scenario()` workflow used for hypothetical-data
+tables also has no `RuleDesign` method currently yet (but this could be added if needed).
 
 ## Export reporting tables to Excel
 

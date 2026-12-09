@@ -547,64 +547,64 @@ report_table(prior_table, format = report_format, digits = 3)
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
   <thead>
     <tr class="gt_col_headings gt_spanner_row">
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" scope="col" id="dose">dose</th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="3" scope="colgroup" id="Probability of true DLT rate in ...">
-        <div class="gt_column_spanner">Probability of true DLT rate in ...</div>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" scope="col" id="dose">Dose</th>
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="3" scope="colgroup" id="Probability of true DLT rate in">
+        <div class="gt_column_spanner">Probability of true DLT rate in</div>
       </th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" scope="col" id="mean">mean</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" scope="col" id="sd">sd</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" scope="col" id="mean">Mean</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" scope="col" id="sd">SD</th>
       <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="3" scope="colgroup" id="Quantiles">
         <div class="gt_column_spanner">Quantiles</div>
       </th>
     </tr>
     <tr class="gt_col_headings">
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="p_[0,0.2)">p_[0,0.2)</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="p_[0.2,0.35)">p_[0.2,0.35)</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="p_[0.35,1]">p_[0.35,1]</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="q2.5">q2.5</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="q50">q50</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="q97.5">q97.5</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="p_[0,0.2)">[0-0.2)</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="p_[0.2,0.35)">[0.2-0.35)</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="p_[0.35,1]">[0.35-1]</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="q2.5">2.5%</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="q50">50%</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="q97.5">97.5%</th>
     </tr>
   </thead>
   <tbody class="gt_table_body">
     <tr><td headers="dose" class="gt_row gt_right">50</td>
-<td headers="p_[0,0.2)" class="gt_row gt_right">0.882</td>
-<td headers="p_[0.2,0.35)" class="gt_row gt_right">0.066</td>
-<td headers="p_[0.35,1]" class="gt_row gt_right">0.052</td>
-<td headers="mean" class="gt_row gt_right">0.068</td>
-<td headers="sd" class="gt_row gt_right">0.129</td>
+<td headers="p_[0,0.2)" class="gt_row gt_right">0.868</td>
+<td headers="p_[0.2,0.35)" class="gt_row gt_right">0.070</td>
+<td headers="p_[0.35,1]" class="gt_row gt_right">0.062</td>
+<td headers="mean" class="gt_row gt_right">0.075</td>
+<td headers="sd" class="gt_row gt_right">0.144</td>
 <td headers="q2.5" class="gt_row gt_right">0.000</td>
-<td headers="q50" class="gt_row gt_right">0.008</td>
-<td headers="q97.5" class="gt_row gt_right">0.531</td></tr>
+<td headers="q50" class="gt_row gt_right">0.007</td>
+<td headers="q97.5" class="gt_row gt_right">0.598</td></tr>
     <tr><td headers="dose" class="gt_row gt_right">100</td>
-<td headers="p_[0,0.2)" class="gt_row gt_right">0.768</td>
-<td headers="p_[0.2,0.35)" class="gt_row gt_right">0.128</td>
-<td headers="p_[0.35,1]" class="gt_row gt_right">0.104</td>
-<td headers="mean" class="gt_row gt_right">0.124</td>
-<td headers="sd" class="gt_row gt_right">0.163</td>
+<td headers="p_[0,0.2)" class="gt_row gt_right">0.774</td>
+<td headers="p_[0.2,0.35)" class="gt_row gt_right">0.112</td>
+<td headers="p_[0.35,1]" class="gt_row gt_right">0.114</td>
+<td headers="mean" class="gt_row gt_right">0.126</td>
+<td headers="sd" class="gt_row gt_right">0.173</td>
 <td headers="q2.5" class="gt_row gt_right">0.000</td>
-<td headers="q50" class="gt_row gt_right">0.050</td>
-<td headers="q97.5" class="gt_row gt_right">0.611</td></tr>
+<td headers="q50" class="gt_row gt_right">0.045</td>
+<td headers="q97.5" class="gt_row gt_right">0.668</td></tr>
     <tr><td headers="dose" class="gt_row gt_right">200</td>
-<td headers="p_[0,0.2)" class="gt_row gt_right">0.296</td>
-<td headers="p_[0.2,0.35)" class="gt_row gt_right">0.292</td>
-<td headers="p_[0.35,1]" class="gt_row gt_right">0.412</td>
-<td headers="mean" class="gt_row gt_right">0.329</td>
-<td headers="sd" class="gt_row gt_right">0.183</td>
-<td headers="q2.5" class="gt_row gt_right">0.050</td>
-<td headers="q50" class="gt_row gt_right">0.310</td>
-<td headers="q97.5" class="gt_row gt_right">0.748</td></tr>
+<td headers="p_[0,0.2)" class="gt_row gt_right">0.348</td>
+<td headers="p_[0.2,0.35)" class="gt_row gt_right">0.282</td>
+<td headers="p_[0.35,1]" class="gt_row gt_right">0.370</td>
+<td headers="mean" class="gt_row gt_right">0.313</td>
+<td headers="sd" class="gt_row gt_right">0.189</td>
+<td headers="q2.5" class="gt_row gt_right">0.055</td>
+<td headers="q50" class="gt_row gt_right">0.276</td>
+<td headers="q97.5" class="gt_row gt_right">0.734</td></tr>
     <tr><td headers="dose" class="gt_row gt_right">400</td>
-<td headers="p_[0,0.2)" class="gt_row gt_right">0.006</td>
-<td headers="p_[0.2,0.35)" class="gt_row gt_right">0.038</td>
-<td headers="p_[0.35,1]" class="gt_row gt_right">0.956</td>
-<td headers="mean" class="gt_row gt_right">0.765</td>
-<td headers="sd" class="gt_row gt_right">0.199</td>
-<td headers="q2.5" class="gt_row gt_right">0.288</td>
-<td headers="q50" class="gt_row gt_right">0.802</td>
+<td headers="p_[0,0.2)" class="gt_row gt_right">0.014</td>
+<td headers="p_[0.2,0.35)" class="gt_row gt_right">0.048</td>
+<td headers="p_[0.35,1]" class="gt_row gt_right">0.938</td>
+<td headers="mean" class="gt_row gt_right">0.728</td>
+<td headers="sd" class="gt_row gt_right">0.220</td>
+<td headers="q2.5" class="gt_row gt_right">0.252</td>
+<td headers="q50" class="gt_row gt_right">0.747</td>
 <td headers="q97.5" class="gt_row gt_right">1.000</td></tr>
   </tbody>
-
+  
 </table>
 </div><!--/html_preserve-->
 
@@ -624,14 +624,14 @@ plot(
 )
 ```
 
-![](reporting-simulation-results-figures/reporting-prior-plot-1.png)<!-- -->
+![](reporting-simulation-results-figures/reporting-prior-plot-1.svg)<!-- -->
 
 
 ``` r
 plot_prior_draws(prior_samples, model, empty_data, n = 100, seed = 967)
 ```
 
-![](reporting-simulation-results-figures/reporting-prior-draws-1.png)<!-- -->
+![](reporting-simulation-results-figures/reporting-prior-draws-1.svg)<!-- -->
 
 ## Define the true toxicity scenarios
 
@@ -684,7 +684,7 @@ report_table(truths, digits = 2)
 plot(truths)
 ```
 
-![](reporting-simulation-results-figures/reporting-truth-plot-1.png)<!-- -->
+![](reporting-simulation-results-figures/reporting-truth-plot-1.svg)<!-- -->
 
 This single-agent table also supplies the single-arm counterpart of BI's scenario
 definition table. Combination truth grids and hierarchical OC arm subcolumns
@@ -1220,11 +1220,11 @@ report_table(
 <td headers="3 patients, 0 DLTs  n_patients" class="gt_row gt_right">3</td>
 <td headers="3 patients, 0 DLTs  n_dlts" class="gt_row gt_right">0</td>
 <td headers="3 patients, 0 DLTs  current_dose" class="gt_row gt_right">50</td>
-<td headers="3 patients, 0 DLTs  current_overdose_prob" class="gt_row gt_right">0.014</td>
+<td headers="3 patients, 0 DLTs  current_overdose_prob" class="gt_row gt_right">0.030</td>
 <td headers="3 patients, 0 DLTs  next_action" class="gt_row gt_left">100 (n = 3)</td>
-<td headers="3 patients, 0 DLTs  underdosing" class="gt_row gt_left">0.866</td>
-<td headers="3 patients, 0 DLTs  target" class="gt_row gt_left">0.090</td>
-<td headers="3 patients, 0 DLTs  overdose" class="gt_row gt_left">0.044</td></tr>
+<td headers="3 patients, 0 DLTs  underdosing" class="gt_row gt_left">0.862</td>
+<td headers="3 patients, 0 DLTs  target" class="gt_row gt_left">0.096</td>
+<td headers="3 patients, 0 DLTs  overdose" class="gt_row gt_left">0.042</td></tr>
     <tr class="gt_group_heading_row">
       <th colspan="9" class="gt_group_heading" scope="colgroup" id="3 patients, 1 DLT">3 patients, 1 DLT</th>
     </tr>
@@ -1232,11 +1232,11 @@ report_table(
 <td headers="3 patients, 1 DLT  n_patients" class="gt_row gt_right">3</td>
 <td headers="3 patients, 1 DLT  n_dlts" class="gt_row gt_right">1</td>
 <td headers="3 patients, 1 DLT  current_dose" class="gt_row gt_right">50</td>
-<td headers="3 patients, 1 DLT  current_overdose_prob" class="gt_row gt_right">0.208</td>
+<td headers="3 patients, 1 DLT  current_overdose_prob" class="gt_row gt_right">0.168</td>
 <td headers="3 patients, 1 DLT  next_action" class="gt_row gt_left">50 (n = 3)</td>
-<td headers="3 patients, 1 DLT  underdosing" class="gt_row gt_left">0.512</td>
-<td headers="3 patients, 1 DLT  target" class="gt_row gt_left">0.280</td>
-<td headers="3 patients, 1 DLT  overdose" class="gt_row gt_left">0.208</td></tr>
+<td headers="3 patients, 1 DLT  underdosing" class="gt_row gt_left">0.566</td>
+<td headers="3 patients, 1 DLT  target" class="gt_row gt_left">0.266</td>
+<td headers="3 patients, 1 DLT  overdose" class="gt_row gt_left">0.168</td></tr>
     <tr class="gt_group_heading_row">
       <th colspan="9" class="gt_group_heading" scope="colgroup" id="3 patients, 3 DLTs">3 patients, 3 DLTs</th>
     </tr>
@@ -1244,13 +1244,13 @@ report_table(
 <td headers="3 patients, 3 DLTs  n_patients" class="gt_row gt_right">3</td>
 <td headers="3 patients, 3 DLTs  n_dlts" class="gt_row gt_right">3</td>
 <td headers="3 patients, 3 DLTs  current_dose" class="gt_row gt_right">50</td>
-<td headers="3 patients, 3 DLTs  current_overdose_prob" class="gt_row gt_right">0.890</td>
-<td headers="3 patients, 3 DLTs  next_action" class="gt_row gt_left">Stop: Probability that the lowest active dose of 50 being toxic based on posterior Beta distribution using a Beta(1,1) prior is 98% and thus above the required 90% threshold.; Next dose is NA , i.e., no active dose is safe enough according to the NextBest rule.; Number of patients is 3 and thus below the prespecified minimum number 18</td>
+<td headers="3 patients, 3 DLTs  current_overdose_prob" class="gt_row gt_right">0.810</td>
+<td headers="3 patients, 3 DLTs  next_action" class="gt_row gt_left">Stop</td>
 <td headers="3 patients, 3 DLTs  underdosing" class="gt_row gt_left">—</td>
 <td headers="3 patients, 3 DLTs  target" class="gt_row gt_left">—</td>
 <td headers="3 patients, 3 DLTs  overdose" class="gt_row gt_left">—</td></tr>
   </tbody>
-
+  
 </table>
 </div><!--/html_preserve-->
 
@@ -1820,7 +1820,7 @@ bayer_table
     <tr class="gt_heading">
       <td colspan="8" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Bayer-style operating characteristics</td>
     </tr>
-
+    
     <tr class="gt_col_headings gt_spanner_row">
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="2" scope="colgroup" id="a::stub"></th>
       <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="6" scope="colgroup" id="12 trials per scenario; target 20–35%">
@@ -1846,47 +1846,47 @@ bayer_table
 <td headers="Stop reason (%) stub_2_1 .scenario_5" class="gt_row gt_right">0.0</td>
 <td headers="Stop reason (%) stub_2_1 .scenario_6" class="gt_row gt_right">16.7</td></tr>
     <tr><th id="stub_2_2" scope="row" class="gt_row gt_left gt_stub">No admissible dose</th>
-<td headers="Stop reason (%) stub_2_2 .scenario_1" class="gt_row gt_right">50.0</td>
-<td headers="Stop reason (%) stub_2_2 .scenario_2" class="gt_row gt_right">83.3</td>
+<td headers="Stop reason (%) stub_2_2 .scenario_1" class="gt_row gt_right">58.3</td>
+<td headers="Stop reason (%) stub_2_2 .scenario_2" class="gt_row gt_right">75.0</td>
 <td headers="Stop reason (%) stub_2_2 .scenario_3" class="gt_row gt_right">0.0</td>
 <td headers="Stop reason (%) stub_2_2 .scenario_4" class="gt_row gt_right">33.3</td>
 <td headers="Stop reason (%) stub_2_2 .scenario_5" class="gt_row gt_right">0.0</td>
 <td headers="Stop reason (%) stub_2_2 .scenario_6" class="gt_row gt_right">83.3</td></tr>
     <tr><th id="stub_2_3" scope="row" class="gt_row gt_left gt_stub">Maximum sample size</th>
 <td headers="Stop reason (%) stub_2_3 .scenario_1" class="gt_row gt_right">50.0</td>
-<td headers="Stop reason (%) stub_2_3 .scenario_2" class="gt_row gt_right">25.0</td>
+<td headers="Stop reason (%) stub_2_3 .scenario_2" class="gt_row gt_right">33.3</td>
 <td headers="Stop reason (%) stub_2_3 .scenario_3" class="gt_row gt_right">100.0</td>
 <td headers="Stop reason (%) stub_2_3 .scenario_4" class="gt_row gt_right">66.7</td>
 <td headers="Stop reason (%) stub_2_3 .scenario_5" class="gt_row gt_right">100.0</td>
-<td headers="Stop reason (%) stub_2_3 .scenario_6" class="gt_row gt_right">25.0</td></tr>
+<td headers="Stop reason (%) stub_2_3 .scenario_6" class="gt_row gt_right">16.7</td></tr>
     <tr class="gt_row_group_first"><td headers="Dose selection (%) stub_2_4 stub_1" rowspan="5" class="gt_row gt_left gt_stub_row_group">Dose selection (%)</td>
 <th id="stub_2_4" scope="row" class="gt_row gt_left gt_stub">none</th>
-<td headers="Dose selection (%) stub_2_4 .scenario_1" class="gt_row gt_right">50.0</td>
-<td headers="Dose selection (%) stub_2_4 .scenario_2" class="gt_row gt_right">83.3</td>
+<td headers="Dose selection (%) stub_2_4 .scenario_1" class="gt_row gt_right">58.3</td>
+<td headers="Dose selection (%) stub_2_4 .scenario_2" class="gt_row gt_right">75.0</td>
 <td headers="Dose selection (%) stub_2_4 .scenario_3" class="gt_row gt_right">0.0</td>
 <td headers="Dose selection (%) stub_2_4 .scenario_4" class="gt_row gt_right">33.3</td>
 <td headers="Dose selection (%) stub_2_4 .scenario_5" class="gt_row gt_right">0.0</td>
 <td headers="Dose selection (%) stub_2_4 .scenario_6" class="gt_row gt_right">83.3</td></tr>
     <tr><th id="stub_2_5" scope="row" class="gt_row gt_left gt_stub">50</th>
-<td headers="Dose selection (%) stub_2_5 .scenario_1" class="gt_row gt_right">33.3</td>
-<td headers="Dose selection (%) stub_2_5 .scenario_2" class="gt_row gt_right">8.3</td>
+<td headers="Dose selection (%) stub_2_5 .scenario_1" class="gt_row gt_right">16.7</td>
+<td headers="Dose selection (%) stub_2_5 .scenario_2" class="gt_row gt_right">16.7</td>
 <td headers="Dose selection (%) stub_2_5 .scenario_3" class="gt_row gt_right">0.0</td>
 <td headers="Dose selection (%) stub_2_5 .scenario_4" class="gt_row gt_right">0.0</td>
 <td headers="Dose selection (%) stub_2_5 .scenario_5" class="gt_row gt_right">0.0</td>
 <td headers="Dose selection (%) stub_2_5 .scenario_6" class="gt_row gt_right">8.3</td></tr>
     <tr><th id="stub_2_6" scope="row" class="gt_row gt_left gt_stub">100</th>
-<td headers="Dose selection (%) stub_2_6 .scenario_1" class="gt_row gt_right">16.7</td>
+<td headers="Dose selection (%) stub_2_6 .scenario_1" class="gt_row gt_right">25.0</td>
 <td headers="Dose selection (%) stub_2_6 .scenario_2" class="gt_row gt_right">8.3</td>
 <td headers="Dose selection (%) stub_2_6 .scenario_3" class="gt_row gt_right">83.3</td>
 <td headers="Dose selection (%) stub_2_6 .scenario_4" class="gt_row gt_right">58.3</td>
-<td headers="Dose selection (%) stub_2_6 .scenario_5" class="gt_row gt_right">33.3</td>
+<td headers="Dose selection (%) stub_2_6 .scenario_5" class="gt_row gt_right">25.0</td>
 <td headers="Dose selection (%) stub_2_6 .scenario_6" class="gt_row gt_right">8.3</td></tr>
     <tr><th id="stub_2_7" scope="row" class="gt_row gt_left gt_stub">200</th>
 <td headers="Dose selection (%) stub_2_7 .scenario_1" class="gt_row gt_right">0.0</td>
 <td headers="Dose selection (%) stub_2_7 .scenario_2" class="gt_row gt_right">0.0</td>
 <td headers="Dose selection (%) stub_2_7 .scenario_3" class="gt_row gt_right">16.7</td>
 <td headers="Dose selection (%) stub_2_7 .scenario_4" class="gt_row gt_right">8.3</td>
-<td headers="Dose selection (%) stub_2_7 .scenario_5" class="gt_row gt_right">66.7</td>
+<td headers="Dose selection (%) stub_2_7 .scenario_5" class="gt_row gt_right">75.0</td>
 <td headers="Dose selection (%) stub_2_7 .scenario_6" class="gt_row gt_right">0.0</td></tr>
     <tr><th id="stub_2_8" scope="row" class="gt_row gt_left gt_stub">400</th>
 <td headers="Dose selection (%) stub_2_8 .scenario_1" class="gt_row gt_right">0.0</td>
@@ -1897,8 +1897,8 @@ bayer_table
 <td headers="Dose selection (%) stub_2_8 .scenario_6" class="gt_row gt_right">0.0</td></tr>
     <tr class="gt_row_group_first"><td headers="Correct dose selected (%) stub_2_9 stub_1" rowspan="1" class="gt_row gt_left gt_stub_row_group">Correct dose selected (%)</td>
 <th id="stub_2_9" scope="row" class="gt_row gt_left gt_stub">MTD correct (%)</th>
-<td headers="Correct dose selected (%) stub_2_9 .scenario_1" class="gt_row gt_right">33.3</td>
-<td headers="Correct dose selected (%) stub_2_9 .scenario_2" class="gt_row gt_right">16.7</td>
+<td headers="Correct dose selected (%) stub_2_9 .scenario_1" class="gt_row gt_right">16.7</td>
+<td headers="Correct dose selected (%) stub_2_9 .scenario_2" class="gt_row gt_right">25.0</td>
 <td headers="Correct dose selected (%) stub_2_9 .scenario_3" class="gt_row gt_right">16.7</td>
 <td headers="Correct dose selected (%) stub_2_9 .scenario_4" class="gt_row gt_right">66.7</td>
 <td headers="Correct dose selected (%) stub_2_9 .scenario_5" class="gt_row gt_right">0.0</td>
@@ -1906,11 +1906,11 @@ bayer_table
     <tr class="gt_row_group_first"><td headers="Total patients stub_2_10 stub_1" rowspan="3" class="gt_row gt_left gt_stub_row_group">Total patients</td>
 <th id="stub_2_10" scope="row" class="gt_row gt_left gt_stub">Mean (SD)</th>
 <td headers="Total patients stub_2_10 .scenario_1" class="gt_row gt_right">11.5 (7.2)</td>
-<td headers="Total patients stub_2_10 .scenario_2" class="gt_row gt_right">9.5 (6.2)</td>
+<td headers="Total patients stub_2_10 .scenario_2" class="gt_row gt_right">10.5 (6.9)</td>
 <td headers="Total patients stub_2_10 .scenario_3" class="gt_row gt_right">18.0 (0.0)</td>
 <td headers="Total patients stub_2_10 .scenario_4" class="gt_row gt_right">13.2 (7.1)</td>
 <td headers="Total patients stub_2_10 .scenario_5" class="gt_row gt_right">18.0 (0.0)</td>
-<td headers="Total patients stub_2_10 .scenario_6" class="gt_row gt_right">7.8 (6.3)</td></tr>
+<td headers="Total patients stub_2_10 .scenario_6" class="gt_row gt_right">7.8 (5.9)</td></tr>
     <tr><th id="stub_2_11" scope="row" class="gt_row gt_left gt_stub">Min–max</th>
 <td headers="Total patients stub_2_11 .scenario_1" class="gt_row gt_right">[3, 18]</td>
 <td headers="Total patients stub_2_11 .scenario_2" class="gt_row gt_right">[3, 18]</td>
@@ -1924,15 +1924,15 @@ bayer_table
 <td headers="Total patients stub_2_12 .scenario_3" class="gt_row gt_right">[18.0, 18.0]</td>
 <td headers="Total patients stub_2_12 .scenario_4" class="gt_row gt_right">[3.0, 18.0]</td>
 <td headers="Total patients stub_2_12 .scenario_5" class="gt_row gt_right">[18.0, 18.0]</td>
-<td headers="Total patients stub_2_12 .scenario_6" class="gt_row gt_right">[3.0, 18.0]</td></tr>
+<td headers="Total patients stub_2_12 .scenario_6" class="gt_row gt_right">[3.0, 17.7]</td></tr>
     <tr class="gt_row_group_first"><td headers="Patients above target stub_2_13 stub_1" rowspan="3" class="gt_row gt_left gt_stub_row_group">Patients above target</td>
 <th id="stub_2_13" scope="row" class="gt_row gt_left gt_stub">Mean (SD)</th>
-<td headers="Patients above target stub_2_13 .scenario_1" class="gt_row gt_right">4.5 (5.0)</td>
+<td headers="Patients above target stub_2_13 .scenario_1" class="gt_row gt_right">4.2 (5.6)</td>
 <td headers="Patients above target stub_2_13 .scenario_2" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="Patients above target stub_2_13 .scenario_3" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="Patients above target stub_2_13 .scenario_4" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="Patients above target stub_2_13 .scenario_5" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="Patients above target stub_2_13 .scenario_6" class="gt_row gt_right">7.8 (6.3)</td></tr>
+<td headers="Patients above target stub_2_13 .scenario_6" class="gt_row gt_right">7.8 (5.9)</td></tr>
     <tr><th id="stub_2_14" scope="row" class="gt_row gt_left gt_stub">Min–max</th>
 <td headers="Patients above target stub_2_14 .scenario_1" class="gt_row gt_right">[0, 15]</td>
 <td headers="Patients above target stub_2_14 .scenario_2" class="gt_row gt_right">[0, 0]</td>
@@ -1941,20 +1941,20 @@ bayer_table
 <td headers="Patients above target stub_2_14 .scenario_5" class="gt_row gt_right">[0, 0]</td>
 <td headers="Patients above target stub_2_14 .scenario_6" class="gt_row gt_right">[3, 18]</td></tr>
     <tr><th id="stub_2_15" scope="row" class="gt_row gt_left gt_stub">10th/90th percentiles</th>
-<td headers="Patients above target stub_2_15 .scenario_1" class="gt_row gt_right">[0.0, 9.0]</td>
+<td headers="Patients above target stub_2_15 .scenario_1" class="gt_row gt_right">[0.0, 11.7]</td>
 <td headers="Patients above target stub_2_15 .scenario_2" class="gt_row gt_right">[0.0, 0.0]</td>
 <td headers="Patients above target stub_2_15 .scenario_3" class="gt_row gt_right">[0.0, 0.0]</td>
 <td headers="Patients above target stub_2_15 .scenario_4" class="gt_row gt_right">[0.0, 0.0]</td>
 <td headers="Patients above target stub_2_15 .scenario_5" class="gt_row gt_right">[0.0, 0.0]</td>
-<td headers="Patients above target stub_2_15 .scenario_6" class="gt_row gt_right">[3.0, 18.0]</td></tr>
+<td headers="Patients above target stub_2_15 .scenario_6" class="gt_row gt_right">[3.0, 17.7]</td></tr>
     <tr class="gt_row_group_first"><td headers="Duration proxy (escalation cohorts) stub_2_16 stub_1" rowspan="3" class="gt_row gt_left gt_stub_row_group">Duration proxy (escalation cohorts)</td>
 <th id="stub_2_16" scope="row" class="gt_row gt_left gt_stub">Mean (SD)</th>
 <td headers="Duration proxy (escalation cohorts) stub_2_16 .scenario_1" class="gt_row gt_right">3.8 (2.4)</td>
-<td headers="Duration proxy (escalation cohorts) stub_2_16 .scenario_2" class="gt_row gt_right">3.2 (2.1)</td>
+<td headers="Duration proxy (escalation cohorts) stub_2_16 .scenario_2" class="gt_row gt_right">3.5 (2.3)</td>
 <td headers="Duration proxy (escalation cohorts) stub_2_16 .scenario_3" class="gt_row gt_right">6.0 (0.0)</td>
 <td headers="Duration proxy (escalation cohorts) stub_2_16 .scenario_4" class="gt_row gt_right">4.4 (2.4)</td>
 <td headers="Duration proxy (escalation cohorts) stub_2_16 .scenario_5" class="gt_row gt_right">6.0 (0.0)</td>
-<td headers="Duration proxy (escalation cohorts) stub_2_16 .scenario_6" class="gt_row gt_right">2.6 (2.1)</td></tr>
+<td headers="Duration proxy (escalation cohorts) stub_2_16 .scenario_6" class="gt_row gt_right">2.6 (2.0)</td></tr>
     <tr><th id="stub_2_17" scope="row" class="gt_row gt_left gt_stub">Min–max</th>
 <td headers="Duration proxy (escalation cohorts) stub_2_17 .scenario_1" class="gt_row gt_right">[1, 6]</td>
 <td headers="Duration proxy (escalation cohorts) stub_2_17 .scenario_2" class="gt_row gt_right">[1, 6]</td>
@@ -1968,28 +1968,28 @@ bayer_table
 <td headers="Duration proxy (escalation cohorts) stub_2_18 .scenario_3" class="gt_row gt_right">[6.0, 6.0]</td>
 <td headers="Duration proxy (escalation cohorts) stub_2_18 .scenario_4" class="gt_row gt_right">[1.0, 6.0]</td>
 <td headers="Duration proxy (escalation cohorts) stub_2_18 .scenario_5" class="gt_row gt_right">[6.0, 6.0]</td>
-<td headers="Duration proxy (escalation cohorts) stub_2_18 .scenario_6" class="gt_row gt_right">[1.0, 6.0]</td></tr>
+<td headers="Duration proxy (escalation cohorts) stub_2_18 .scenario_6" class="gt_row gt_right">[1.0, 5.9]</td></tr>
     <tr class="gt_row_group_first"><td headers="Patients per dose, mean (SD) stub_2_19 stub_1" rowspan="4" class="gt_row gt_left gt_stub_row_group">Patients per dose, mean (SD)</td>
 <th id="stub_2_19" scope="row" class="gt_row gt_left gt_stub">50</th>
-<td headers="Patients per dose, mean (SD) stub_2_19 .scenario_1" class="gt_row gt_right">7.0 (4.5)</td>
-<td headers="Patients per dose, mean (SD) stub_2_19 .scenario_2" class="gt_row gt_right">7.5 (4.7)</td>
+<td headers="Patients per dose, mean (SD) stub_2_19 .scenario_1" class="gt_row gt_right">7.2 (5.5)</td>
+<td headers="Patients per dose, mean (SD) stub_2_19 .scenario_2" class="gt_row gt_right">9.0 (6.5)</td>
 <td headers="Patients per dose, mean (SD) stub_2_19 .scenario_3" class="gt_row gt_right">3.2 (0.9)</td>
-<td headers="Patients per dose, mean (SD) stub_2_19 .scenario_4" class="gt_row gt_right">5.2 (2.6)</td>
-<td headers="Patients per dose, mean (SD) stub_2_19 .scenario_5" class="gt_row gt_right">3.8 (1.4)</td>
-<td headers="Patients per dose, mean (SD) stub_2_19 .scenario_6" class="gt_row gt_right">5.8 (3.9)</td></tr>
+<td headers="Patients per dose, mean (SD) stub_2_19 .scenario_4" class="gt_row gt_right">5.5 (2.5)</td>
+<td headers="Patients per dose, mean (SD) stub_2_19 .scenario_5" class="gt_row gt_right">3.2 (0.9)</td>
+<td headers="Patients per dose, mean (SD) stub_2_19 .scenario_6" class="gt_row gt_right">5.8 (3.5)</td></tr>
     <tr><th id="stub_2_20" scope="row" class="gt_row gt_left gt_stub">100</th>
-<td headers="Patients per dose, mean (SD) stub_2_20 .scenario_1" class="gt_row gt_right">4.2 (4.5)</td>
-<td headers="Patients per dose, mean (SD) stub_2_20 .scenario_2" class="gt_row gt_right">2.0 (4.5)</td>
-<td headers="Patients per dose, mean (SD) stub_2_20 .scenario_3" class="gt_row gt_right">11.2 (3.9)</td>
-<td headers="Patients per dose, mean (SD) stub_2_20 .scenario_4" class="gt_row gt_right">6.8 (5.4)</td>
-<td headers="Patients per dose, mean (SD) stub_2_20 .scenario_5" class="gt_row gt_right">8.5 (4.6)</td>
+<td headers="Patients per dose, mean (SD) stub_2_20 .scenario_1" class="gt_row gt_right">3.8 (4.8)</td>
+<td headers="Patients per dose, mean (SD) stub_2_20 .scenario_2" class="gt_row gt_right">1.5 (4.3)</td>
+<td headers="Patients per dose, mean (SD) stub_2_20 .scenario_3" class="gt_row gt_right">11.8 (4.7)</td>
+<td headers="Patients per dose, mean (SD) stub_2_20 .scenario_4" class="gt_row gt_right">6.5 (5.4)</td>
+<td headers="Patients per dose, mean (SD) stub_2_20 .scenario_5" class="gt_row gt_right">6.8 (4.8)</td>
 <td headers="Patients per dose, mean (SD) stub_2_20 .scenario_6" class="gt_row gt_right">2.0 (4.5)</td></tr>
     <tr><th id="stub_2_21" scope="row" class="gt_row gt_left gt_stub">200</th>
-<td headers="Patients per dose, mean (SD) stub_2_21 .scenario_1" class="gt_row gt_right">0.2 (0.9)</td>
+<td headers="Patients per dose, mean (SD) stub_2_21 .scenario_1" class="gt_row gt_right">0.5 (1.7)</td>
 <td headers="Patients per dose, mean (SD) stub_2_21 .scenario_2" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="Patients per dose, mean (SD) stub_2_21 .scenario_3" class="gt_row gt_right">3.5 (3.6)</td>
-<td headers="Patients per dose, mean (SD) stub_2_21 .scenario_4" class="gt_row gt_right">1.2 (3.0)</td>
-<td headers="Patients per dose, mean (SD) stub_2_21 .scenario_5" class="gt_row gt_right">5.8 (5.0)</td>
+<td headers="Patients per dose, mean (SD) stub_2_21 .scenario_3" class="gt_row gt_right">3.0 (4.6)</td>
+<td headers="Patients per dose, mean (SD) stub_2_21 .scenario_4" class="gt_row gt_right">1.2 (3.5)</td>
+<td headers="Patients per dose, mean (SD) stub_2_21 .scenario_5" class="gt_row gt_right">8.0 (5.2)</td>
 <td headers="Patients per dose, mean (SD) stub_2_21 .scenario_6" class="gt_row gt_right">0.0 (0.0)</td></tr>
     <tr><th id="stub_2_22" scope="row" class="gt_row gt_left gt_stub">400</th>
 <td headers="Patients per dose, mean (SD) stub_2_22 .scenario_1" class="gt_row gt_right">0.0 (0.0)</td>
@@ -2000,25 +2000,25 @@ bayer_table
 <td headers="Patients per dose, mean (SD) stub_2_22 .scenario_6" class="gt_row gt_right">0.0 (0.0)</td></tr>
     <tr class="gt_row_group_first"><td headers="DLTs per dose, mean (SD) stub_2_23 stub_1" rowspan="4" class="gt_row gt_left gt_stub_row_group">DLTs per dose, mean (SD)</td>
 <th id="stub_2_23" scope="row" class="gt_row gt_left gt_stub">50</th>
-<td headers="DLTs per dose, mean (SD) stub_2_23 .scenario_1" class="gt_row gt_right">1.7 (1.0)</td>
-<td headers="DLTs per dose, mean (SD) stub_2_23 .scenario_2" class="gt_row gt_right">2.6 (1.8)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_23 .scenario_1" class="gt_row gt_right">2.1 (1.7)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_23 .scenario_2" class="gt_row gt_right">3.1 (2.1)</td>
 <td headers="DLTs per dose, mean (SD) stub_2_23 .scenario_3" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="DLTs per dose, mean (SD) stub_2_23 .scenario_4" class="gt_row gt_right">1.0 (0.9)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_23 .scenario_4" class="gt_row gt_right">0.9 (0.8)</td>
 <td headers="DLTs per dose, mean (SD) stub_2_23 .scenario_5" class="gt_row gt_right">0.1 (0.3)</td>
-<td headers="DLTs per dose, mean (SD) stub_2_23 .scenario_6" class="gt_row gt_right">2.4 (1.2)</td></tr>
+<td headers="DLTs per dose, mean (SD) stub_2_23 .scenario_6" class="gt_row gt_right">2.5 (1.2)</td></tr>
     <tr><th id="stub_2_24" scope="row" class="gt_row gt_left gt_stub">100</th>
-<td headers="DLTs per dose, mean (SD) stub_2_24 .scenario_1" class="gt_row gt_right">2.2 (2.2)</td>
-<td headers="DLTs per dose, mean (SD) stub_2_24 .scenario_2" class="gt_row gt_right">0.8 (1.4)</td>
-<td headers="DLTs per dose, mean (SD) stub_2_24 .scenario_3" class="gt_row gt_right">1.8 (1.4)</td>
-<td headers="DLTs per dose, mean (SD) stub_2_24 .scenario_4" class="gt_row gt_right">1.2 (1.8)</td>
-<td headers="DLTs per dose, mean (SD) stub_2_24 .scenario_5" class="gt_row gt_right">0.5 (0.9)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_24 .scenario_1" class="gt_row gt_right">1.5 (2.2)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_24 .scenario_2" class="gt_row gt_right">0.4 (1.0)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_24 .scenario_3" class="gt_row gt_right">2.2 (1.3)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_24 .scenario_4" class="gt_row gt_right">1.5 (1.8)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_24 .scenario_5" class="gt_row gt_right">0.4 (0.9)</td>
 <td headers="DLTs per dose, mean (SD) stub_2_24 .scenario_6" class="gt_row gt_right">0.8 (1.4)</td></tr>
     <tr><th id="stub_2_25" scope="row" class="gt_row gt_left gt_stub">200</th>
-<td headers="DLTs per dose, mean (SD) stub_2_25 .scenario_1" class="gt_row gt_right">0.1 (0.3)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_25 .scenario_1" class="gt_row gt_right">0.2 (0.9)</td>
 <td headers="DLTs per dose, mean (SD) stub_2_25 .scenario_2" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="DLTs per dose, mean (SD) stub_2_25 .scenario_3" class="gt_row gt_right">1.2 (1.2)</td>
-<td headers="DLTs per dose, mean (SD) stub_2_25 .scenario_4" class="gt_row gt_right">0.3 (0.9)</td>
-<td headers="DLTs per dose, mean (SD) stub_2_25 .scenario_5" class="gt_row gt_right">0.9 (1.0)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_25 .scenario_3" class="gt_row gt_right">0.8 (1.2)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_25 .scenario_4" class="gt_row gt_right">0.2 (0.6)</td>
+<td headers="DLTs per dose, mean (SD) stub_2_25 .scenario_5" class="gt_row gt_right">1.0 (1.0)</td>
 <td headers="DLTs per dose, mean (SD) stub_2_25 .scenario_6" class="gt_row gt_right">0.0 (0.0)</td></tr>
     <tr><th id="stub_2_26" scope="row" class="gt_row gt_left gt_stub">400</th>
 <td headers="DLTs per dose, mean (SD) stub_2_26 .scenario_1" class="gt_row gt_right">0.0 (0.0)</td>
@@ -2028,7 +2028,7 @@ bayer_table
 <td headers="DLTs per dose, mean (SD) stub_2_26 .scenario_5" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="DLTs per dose, mean (SD) stub_2_26 .scenario_6" class="gt_row gt_right">0.0 (0.0)</td></tr>
   </tbody>
-
+  
 </table>
 </div><!--/html_preserve-->
 
@@ -2086,9 +2086,9 @@ report_oc_overview(
 
 |Statistic                                    | T1 (First)| T2 (Early)| T3 (Late)| T4 (Last)| T5 (Safe)| T6 (Toxic)|
 |:--------------------------------------------|----------:|----------:|---------:|---------:|---------:|----------:|
-|Patients above target, mean (SD)             |  4.5 (5.0)|  0.0 (0.0)| 0.0 (0.0)| 0.0 (0.0)| 0.0 (0.0)|  7.8 (6.3)|
+|Patients above target, mean (SD)             |  4.2 (5.6)|  0.0 (0.0)| 0.0 (0.0)| 0.0 (0.0)| 0.0 (0.0)|  7.8 (5.9)|
 |Patients above target, min–max               |     [0–15]|      [0–0]|     [0–0]|     [0–0]|     [0–0]|     [3–18]|
-|Patients above target, 10th/90th percentiles |  [0.0–9.0]|  [0.0–0.0]| [0.0–0.0]| [0.0–0.0]| [0.0–0.0]| [3.0–18.0]|
+|Patients above target, 10th/90th percentiles | [0.0–11.7]|  [0.0–0.0]| [0.0–0.0]| [0.0–0.0]| [0.0–0.0]| [3.0–17.7]|
 
 
 
@@ -2574,7 +2574,7 @@ report_table(report_transpose(bi), format = report_format)
     <tr class="gt_heading">
       <td colspan="9" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>BI-style operating characteristics</td>
     </tr>
-
+    
     <tr class="gt_col_headings">
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="a::stub">Scenario</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.row_1">MTD underestimated (%)</th>
@@ -2590,21 +2590,21 @@ report_table(report_transpose(bi), format = report_format)
   <tbody class="gt_table_body">
     <tr><th id="stub_1_1" scope="row" class="gt_row gt_left gt_stub">T1 (First)</th>
 <td headers="stub_1_1 .row_1" class="gt_row gt_right">0.0</td>
-<td headers="stub_1_1 .row_2" class="gt_row gt_right">33.3</td>
-<td headers="stub_1_1 .row_3" class="gt_row gt_right">16.7</td>
-<td headers="stub_1_1 .row_4" class="gt_row gt_right">50.0</td>
+<td headers="stub_1_1 .row_2" class="gt_row gt_right">16.7</td>
+<td headers="stub_1_1 .row_3" class="gt_row gt_right">25.0</td>
+<td headers="stub_1_1 .row_4" class="gt_row gt_right">58.3</td>
 <td headers="stub_1_1 .row_5" class="gt_row gt_right">11.5</td>
 <td headers="stub_1_1 .row_6" class="gt_row gt_left">[3, 18]</td>
-<td headers="stub_1_1 .row_7" class="gt_row gt_right">3.9</td>
+<td headers="stub_1_1 .row_7" class="gt_row gt_right">3.8</td>
 <td headers="stub_1_1 .row_8" class="gt_row gt_left">[2, 6]</td></tr>
     <tr><th id="stub_1_2" scope="row" class="gt_row gt_left gt_stub">T2 (Early)</th>
 <td headers="stub_1_2 .row_1" class="gt_row gt_right">0.0</td>
-<td headers="stub_1_2 .row_2" class="gt_row gt_right">16.7</td>
+<td headers="stub_1_2 .row_2" class="gt_row gt_right">25.0</td>
 <td headers="stub_1_2 .row_3" class="gt_row gt_right">0.0</td>
-<td headers="stub_1_2 .row_4" class="gt_row gt_right">83.3</td>
-<td headers="stub_1_2 .row_5" class="gt_row gt_right">9.5</td>
+<td headers="stub_1_2 .row_4" class="gt_row gt_right">75.0</td>
+<td headers="stub_1_2 .row_5" class="gt_row gt_right">10.5</td>
 <td headers="stub_1_2 .row_6" class="gt_row gt_left">[3, 18]</td>
-<td headers="stub_1_2 .row_7" class="gt_row gt_right">3.3</td>
+<td headers="stub_1_2 .row_7" class="gt_row gt_right">3.5</td>
 <td headers="stub_1_2 .row_8" class="gt_row gt_left">[1, 7]</td></tr>
     <tr><th id="stub_1_3" scope="row" class="gt_row gt_left gt_stub">T3 (Late)</th>
 <td headers="stub_1_3 .row_1" class="gt_row gt_right">83.3</td>
@@ -2613,7 +2613,7 @@ report_table(report_transpose(bi), format = report_format)
 <td headers="stub_1_3 .row_4" class="gt_row gt_right">0.0</td>
 <td headers="stub_1_3 .row_5" class="gt_row gt_right">18.0</td>
 <td headers="stub_1_3 .row_6" class="gt_row gt_left">[18, 18]</td>
-<td headers="stub_1_3 .row_7" class="gt_row gt_right">3.1</td>
+<td headers="stub_1_3 .row_7" class="gt_row gt_right">3.0</td>
 <td headers="stub_1_3 .row_8" class="gt_row gt_left">[0, 5]</td></tr>
     <tr><th id="stub_1_4" scope="row" class="gt_row gt_left gt_stub">T4 (Last)</th>
 <td headers="stub_1_4 .row_1" class="gt_row gt_right">0.0</td>
@@ -2622,7 +2622,7 @@ report_table(report_transpose(bi), format = report_format)
 <td headers="stub_1_4 .row_4" class="gt_row gt_right">33.3</td>
 <td headers="stub_1_4 .row_5" class="gt_row gt_right">13.2</td>
 <td headers="stub_1_4 .row_6" class="gt_row gt_left">[3, 18]</td>
-<td headers="stub_1_4 .row_7" class="gt_row gt_right">2.6</td>
+<td headers="stub_1_4 .row_7" class="gt_row gt_right">2.7</td>
 <td headers="stub_1_4 .row_8" class="gt_row gt_left">[1, 5]</td></tr>
     <tr><th id="stub_1_5" scope="row" class="gt_row gt_left gt_stub">T5 (Safe)</th>
 <td headers="stub_1_5 .row_1" class="gt_row gt_right">100.0</td>
@@ -2641,9 +2641,9 @@ report_table(report_transpose(bi), format = report_format)
 <td headers="stub_1_6 .row_5" class="gt_row gt_right">7.8</td>
 <td headers="stub_1_6 .row_6" class="gt_row gt_left">[3, 18]</td>
 <td headers="stub_1_6 .row_7" class="gt_row gt_right">3.2</td>
-<td headers="stub_1_6 .row_8" class="gt_row gt_left">[1, 7]</td></tr>
+<td headers="stub_1_6 .row_8" class="gt_row gt_left">[1, 6]</td></tr>
   </tbody>
-
+  
 </table>
 </div><!--/html_preserve-->
 
@@ -3134,7 +3134,7 @@ report_table(pmda, format = report_format)
     <tr class="gt_heading">
       <td colspan="7" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Merck / PMDA-style overview</td>
     </tr>
-
+    
     <tr class="gt_col_headings gt_spanner_row">
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" scope="col" id="a.label">Statistic</th>
       <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="6" scope="colgroup" id="Simulation results: 12 trials; target 20–35%">
@@ -3153,16 +3153,16 @@ report_table(pmda, format = report_format)
   <tbody class="gt_table_body">
     <tr><td headers=".label" class="gt_row gt_left">Patients mean</td>
 <td headers=".scenario_1" class="gt_row gt_right">11.5</td>
-<td headers=".scenario_2" class="gt_row gt_right">9.5</td>
+<td headers=".scenario_2" class="gt_row gt_right">10.5</td>
 <td headers=".scenario_3" class="gt_row gt_right">18.0</td>
 <td headers=".scenario_4" class="gt_row gt_right">13.2</td>
 <td headers=".scenario_5" class="gt_row gt_right">18.0</td>
 <td headers=".scenario_6" class="gt_row gt_right">7.8</td></tr>
     <tr><td headers=".label" class="gt_row gt_left">DLTs mean</td>
-<td headers=".scenario_1" class="gt_row gt_right">3.9</td>
-<td headers=".scenario_2" class="gt_row gt_right">3.3</td>
-<td headers=".scenario_3" class="gt_row gt_right">3.1</td>
-<td headers=".scenario_4" class="gt_row gt_right">2.6</td>
+<td headers=".scenario_1" class="gt_row gt_right">3.8</td>
+<td headers=".scenario_2" class="gt_row gt_right">3.5</td>
+<td headers=".scenario_3" class="gt_row gt_right">3.0</td>
+<td headers=".scenario_4" class="gt_row gt_right">2.7</td>
 <td headers=".scenario_5" class="gt_row gt_right">1.5</td>
 <td headers=".scenario_6" class="gt_row gt_right">3.2</td></tr>
     <tr><td headers=".label" class="gt_row gt_left">Stop: Toxicity (%)</td>
@@ -3173,28 +3173,28 @@ report_table(pmda, format = report_format)
 <td headers=".scenario_5" class="gt_row gt_right">0.0</td>
 <td headers=".scenario_6" class="gt_row gt_right">16.7</td></tr>
     <tr><td headers=".label" class="gt_row gt_left">MTD correct (%)</td>
-<td headers=".scenario_1" class="gt_row gt_right">33.3</td>
-<td headers=".scenario_2" class="gt_row gt_right">16.7</td>
+<td headers=".scenario_1" class="gt_row gt_right">16.7</td>
+<td headers=".scenario_2" class="gt_row gt_right">25.0</td>
 <td headers=".scenario_3" class="gt_row gt_right">16.7</td>
 <td headers=".scenario_4" class="gt_row gt_right">66.7</td>
 <td headers=".scenario_5" class="gt_row gt_right">0.0</td>
 <td headers=".scenario_6" class="gt_row gt_right">0.0</td></tr>
     <tr><td headers=".label" class="gt_row gt_left">Maximum patients without MTD (%)</td>
-<td headers=".scenario_1" class="gt_row gt_right">0.0</td>
+<td headers=".scenario_1" class="gt_row gt_right">8.3</td>
 <td headers=".scenario_2" class="gt_row gt_right">8.3</td>
 <td headers=".scenario_3" class="gt_row gt_right">0.0</td>
 <td headers=".scenario_4" class="gt_row gt_right">0.0</td>
 <td headers=".scenario_5" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_6" class="gt_row gt_right">8.3</td></tr>
+<td headers=".scenario_6" class="gt_row gt_right">0.0</td></tr>
     <tr><td headers=".label" class="gt_row gt_left">MTD overestimated (%)</td>
-<td headers=".scenario_1" class="gt_row gt_right">16.7</td>
+<td headers=".scenario_1" class="gt_row gt_right">25.0</td>
 <td headers=".scenario_2" class="gt_row gt_right">0.0</td>
 <td headers=".scenario_3" class="gt_row gt_right">0.0</td>
 <td headers=".scenario_4" class="gt_row gt_right">0.0</td>
 <td headers=".scenario_5" class="gt_row gt_right">0.0</td>
 <td headers=".scenario_6" class="gt_row gt_right">16.7</td></tr>
   </tbody>
-
+  
 </table>
 </div><!--/html_preserve-->
 
@@ -3666,7 +3666,7 @@ report_table(merck, format = report_format)
     <tr class="gt_heading">
       <td colspan="8" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Merck-style per-dose operating characteristics</td>
     </tr>
-
+    
     <tr class="gt_col_headings">
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="a::stub"></th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_1">50</th>
@@ -3683,24 +3683,24 @@ report_table(merck, format = report_format)
       <th colspan="8" class="gt_group_heading" scope="colgroup" id="T1 (First)">T1 (First)</th>
     </tr>
     <tr class="gt_row_group_first"><th id="stub_1_1" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T1 (First) stub_1_1 .column_1" class="gt_row gt_right">1.7 (1.0)</td>
-<td headers="T1 (First) stub_1_1 .column_2" class="gt_row gt_right">2.2 (2.2)</td>
-<td headers="T1 (First) stub_1_1 .column_3" class="gt_row gt_right">0.1 (0.3)</td>
+<td headers="T1 (First) stub_1_1 .column_1" class="gt_row gt_right">2.1 (1.7)</td>
+<td headers="T1 (First) stub_1_1 .column_2" class="gt_row gt_right">1.5 (2.2)</td>
+<td headers="T1 (First) stub_1_1 .column_3" class="gt_row gt_right">0.2 (0.9)</td>
 <td headers="T1 (First) stub_1_1 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T1 (First) stub_1_1 .column_5" class="gt_row gt_right">3.9 (1.7)</td>
+<td headers="T1 (First) stub_1_1 .column_5" class="gt_row gt_right">3.8 (1.6)</td>
 <td headers="T1 (First) stub_1_1 .column_6" class="gt_row gt_right">—</td>
 <td headers="T1 (First) stub_1_1 .column_7" class="gt_row gt_right">—</td></tr>
     <tr><th id="stub_1_2" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T1 (First) stub_1_2 .column_1" class="gt_row gt_right">7.0 (4.5)</td>
-<td headers="T1 (First) stub_1_2 .column_2" class="gt_row gt_right">4.2 (4.5)</td>
-<td headers="T1 (First) stub_1_2 .column_3" class="gt_row gt_right">0.2 (0.9)</td>
+<td headers="T1 (First) stub_1_2 .column_1" class="gt_row gt_right">7.2 (5.5)</td>
+<td headers="T1 (First) stub_1_2 .column_2" class="gt_row gt_right">3.8 (4.8)</td>
+<td headers="T1 (First) stub_1_2 .column_3" class="gt_row gt_right">0.5 (1.7)</td>
 <td headers="T1 (First) stub_1_2 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="T1 (First) stub_1_2 .column_5" class="gt_row gt_right">11.5 (7.2)</td>
 <td headers="T1 (First) stub_1_2 .column_6" class="gt_row gt_right">—</td>
 <td headers="T1 (First) stub_1_2 .column_7" class="gt_row gt_right">—</td></tr>
     <tr><th id="stub_1_3" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T1 (First) stub_1_3 .column_1" class="gt_row gt_right">33.3</td>
-<td headers="T1 (First) stub_1_3 .column_2" class="gt_row gt_right">16.7</td>
+<td headers="T1 (First) stub_1_3 .column_1" class="gt_row gt_right">16.7</td>
+<td headers="T1 (First) stub_1_3 .column_2" class="gt_row gt_right">25.0</td>
 <td headers="T1 (First) stub_1_3 .column_3" class="gt_row gt_right">0.0</td>
 <td headers="T1 (First) stub_1_3 .column_4" class="gt_row gt_right">0.0</td>
 <td headers="T1 (First) stub_1_3 .column_5" class="gt_row gt_right">—</td>
@@ -3718,29 +3718,29 @@ report_table(merck, format = report_format)
       <th colspan="8" class="gt_group_heading" scope="colgroup" id="T2 (Early)">T2 (Early)</th>
     </tr>
     <tr class="gt_row_group_first"><th id="stub_1_5" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T2 (Early) stub_1_5 .column_1" class="gt_row gt_right">2.6 (1.8)</td>
-<td headers="T2 (Early) stub_1_5 .column_2" class="gt_row gt_right">0.8 (1.4)</td>
+<td headers="T2 (Early) stub_1_5 .column_1" class="gt_row gt_right">3.1 (2.1)</td>
+<td headers="T2 (Early) stub_1_5 .column_2" class="gt_row gt_right">0.4 (1.0)</td>
 <td headers="T2 (Early) stub_1_5 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="T2 (Early) stub_1_5 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T2 (Early) stub_1_5 .column_5" class="gt_row gt_right">3.3 (2.1)</td>
+<td headers="T2 (Early) stub_1_5 .column_5" class="gt_row gt_right">3.5 (2.1)</td>
 <td headers="T2 (Early) stub_1_5 .column_6" class="gt_row gt_right">—</td>
 <td headers="T2 (Early) stub_1_5 .column_7" class="gt_row gt_right">—</td></tr>
     <tr><th id="stub_1_6" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T2 (Early) stub_1_6 .column_1" class="gt_row gt_right">7.5 (4.7)</td>
-<td headers="T2 (Early) stub_1_6 .column_2" class="gt_row gt_right">2.0 (4.5)</td>
+<td headers="T2 (Early) stub_1_6 .column_1" class="gt_row gt_right">9.0 (6.5)</td>
+<td headers="T2 (Early) stub_1_6 .column_2" class="gt_row gt_right">1.5 (4.3)</td>
 <td headers="T2 (Early) stub_1_6 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="T2 (Early) stub_1_6 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T2 (Early) stub_1_6 .column_5" class="gt_row gt_right">9.5 (6.2)</td>
+<td headers="T2 (Early) stub_1_6 .column_5" class="gt_row gt_right">10.5 (6.9)</td>
 <td headers="T2 (Early) stub_1_6 .column_6" class="gt_row gt_right">—</td>
 <td headers="T2 (Early) stub_1_6 .column_7" class="gt_row gt_right">—</td></tr>
     <tr><th id="stub_1_7" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T2 (Early) stub_1_7 .column_1" class="gt_row gt_right">8.3</td>
+<td headers="T2 (Early) stub_1_7 .column_1" class="gt_row gt_right">16.7</td>
 <td headers="T2 (Early) stub_1_7 .column_2" class="gt_row gt_right">8.3</td>
 <td headers="T2 (Early) stub_1_7 .column_3" class="gt_row gt_right">0.0</td>
 <td headers="T2 (Early) stub_1_7 .column_4" class="gt_row gt_right">0.0</td>
 <td headers="T2 (Early) stub_1_7 .column_5" class="gt_row gt_right">—</td>
 <td headers="T2 (Early) stub_1_7 .column_6" class="gt_row gt_right">0.0</td>
-<td headers="T2 (Early) stub_1_7 .column_7" class="gt_row gt_right">25.0</td></tr>
+<td headers="T2 (Early) stub_1_7 .column_7" class="gt_row gt_right">33.3</td></tr>
     <tr><th id="stub_1_8" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
 <td headers="T2 (Early) stub_1_8 .column_1" class="gt_row gt_right">0.250</td>
 <td headers="T2 (Early) stub_1_8 .column_2" class="gt_row gt_right">0.300</td>
@@ -3754,16 +3754,16 @@ report_table(merck, format = report_format)
     </tr>
     <tr class="gt_row_group_first"><th id="stub_1_9" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
 <td headers="T3 (Late) stub_1_9 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T3 (Late) stub_1_9 .column_2" class="gt_row gt_right">1.8 (1.4)</td>
-<td headers="T3 (Late) stub_1_9 .column_3" class="gt_row gt_right">1.2 (1.2)</td>
+<td headers="T3 (Late) stub_1_9 .column_2" class="gt_row gt_right">2.2 (1.3)</td>
+<td headers="T3 (Late) stub_1_9 .column_3" class="gt_row gt_right">0.8 (1.2)</td>
 <td headers="T3 (Late) stub_1_9 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T3 (Late) stub_1_9 .column_5" class="gt_row gt_right">3.1 (1.3)</td>
+<td headers="T3 (Late) stub_1_9 .column_5" class="gt_row gt_right">3.0 (1.3)</td>
 <td headers="T3 (Late) stub_1_9 .column_6" class="gt_row gt_right">—</td>
 <td headers="T3 (Late) stub_1_9 .column_7" class="gt_row gt_right">—</td></tr>
     <tr><th id="stub_1_10" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
 <td headers="T3 (Late) stub_1_10 .column_1" class="gt_row gt_right">3.2 (0.9)</td>
-<td headers="T3 (Late) stub_1_10 .column_2" class="gt_row gt_right">11.2 (3.9)</td>
-<td headers="T3 (Late) stub_1_10 .column_3" class="gt_row gt_right">3.5 (3.6)</td>
+<td headers="T3 (Late) stub_1_10 .column_2" class="gt_row gt_right">11.8 (4.7)</td>
+<td headers="T3 (Late) stub_1_10 .column_3" class="gt_row gt_right">3.0 (4.6)</td>
 <td headers="T3 (Late) stub_1_10 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="T3 (Late) stub_1_10 .column_5" class="gt_row gt_right">18.0 (0.0)</td>
 <td headers="T3 (Late) stub_1_10 .column_6" class="gt_row gt_right">—</td>
@@ -3788,17 +3788,17 @@ report_table(merck, format = report_format)
       <th colspan="8" class="gt_group_heading" scope="colgroup" id="T4 (Last)">T4 (Last)</th>
     </tr>
     <tr class="gt_row_group_first"><th id="stub_1_13" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T4 (Last) stub_1_13 .column_1" class="gt_row gt_right">1.0 (0.9)</td>
-<td headers="T4 (Last) stub_1_13 .column_2" class="gt_row gt_right">1.2 (1.8)</td>
-<td headers="T4 (Last) stub_1_13 .column_3" class="gt_row gt_right">0.3 (0.9)</td>
+<td headers="T4 (Last) stub_1_13 .column_1" class="gt_row gt_right">0.9 (0.8)</td>
+<td headers="T4 (Last) stub_1_13 .column_2" class="gt_row gt_right">1.5 (1.8)</td>
+<td headers="T4 (Last) stub_1_13 .column_3" class="gt_row gt_right">0.2 (0.6)</td>
 <td headers="T4 (Last) stub_1_13 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T4 (Last) stub_1_13 .column_5" class="gt_row gt_right">2.6 (1.3)</td>
+<td headers="T4 (Last) stub_1_13 .column_5" class="gt_row gt_right">2.7 (1.3)</td>
 <td headers="T4 (Last) stub_1_13 .column_6" class="gt_row gt_right">—</td>
 <td headers="T4 (Last) stub_1_13 .column_7" class="gt_row gt_right">—</td></tr>
     <tr><th id="stub_1_14" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T4 (Last) stub_1_14 .column_1" class="gt_row gt_right">5.2 (2.6)</td>
-<td headers="T4 (Last) stub_1_14 .column_2" class="gt_row gt_right">6.8 (5.4)</td>
-<td headers="T4 (Last) stub_1_14 .column_3" class="gt_row gt_right">1.2 (3.0)</td>
+<td headers="T4 (Last) stub_1_14 .column_1" class="gt_row gt_right">5.5 (2.5)</td>
+<td headers="T4 (Last) stub_1_14 .column_2" class="gt_row gt_right">6.5 (5.4)</td>
+<td headers="T4 (Last) stub_1_14 .column_3" class="gt_row gt_right">1.2 (3.5)</td>
 <td headers="T4 (Last) stub_1_14 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="T4 (Last) stub_1_14 .column_5" class="gt_row gt_right">13.2 (7.1)</td>
 <td headers="T4 (Last) stub_1_14 .column_6" class="gt_row gt_right">—</td>
@@ -3824,24 +3824,24 @@ report_table(merck, format = report_format)
     </tr>
     <tr class="gt_row_group_first"><th id="stub_1_17" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
 <td headers="T5 (Safe) stub_1_17 .column_1" class="gt_row gt_right">0.1 (0.3)</td>
-<td headers="T5 (Safe) stub_1_17 .column_2" class="gt_row gt_right">0.5 (0.9)</td>
-<td headers="T5 (Safe) stub_1_17 .column_3" class="gt_row gt_right">0.9 (1.0)</td>
+<td headers="T5 (Safe) stub_1_17 .column_2" class="gt_row gt_right">0.4 (0.9)</td>
+<td headers="T5 (Safe) stub_1_17 .column_3" class="gt_row gt_right">1.0 (1.0)</td>
 <td headers="T5 (Safe) stub_1_17 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="T5 (Safe) stub_1_17 .column_5" class="gt_row gt_right">1.5 (1.1)</td>
 <td headers="T5 (Safe) stub_1_17 .column_6" class="gt_row gt_right">—</td>
 <td headers="T5 (Safe) stub_1_17 .column_7" class="gt_row gt_right">—</td></tr>
     <tr><th id="stub_1_18" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T5 (Safe) stub_1_18 .column_1" class="gt_row gt_right">3.8 (1.4)</td>
-<td headers="T5 (Safe) stub_1_18 .column_2" class="gt_row gt_right">8.5 (4.6)</td>
-<td headers="T5 (Safe) stub_1_18 .column_3" class="gt_row gt_right">5.8 (5.0)</td>
+<td headers="T5 (Safe) stub_1_18 .column_1" class="gt_row gt_right">3.2 (0.9)</td>
+<td headers="T5 (Safe) stub_1_18 .column_2" class="gt_row gt_right">6.8 (4.8)</td>
+<td headers="T5 (Safe) stub_1_18 .column_3" class="gt_row gt_right">8.0 (5.2)</td>
 <td headers="T5 (Safe) stub_1_18 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="T5 (Safe) stub_1_18 .column_5" class="gt_row gt_right">18.0 (0.0)</td>
 <td headers="T5 (Safe) stub_1_18 .column_6" class="gt_row gt_right">—</td>
 <td headers="T5 (Safe) stub_1_18 .column_7" class="gt_row gt_right">—</td></tr>
     <tr><th id="stub_1_19" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
 <td headers="T5 (Safe) stub_1_19 .column_1" class="gt_row gt_right">0.0</td>
-<td headers="T5 (Safe) stub_1_19 .column_2" class="gt_row gt_right">33.3</td>
-<td headers="T5 (Safe) stub_1_19 .column_3" class="gt_row gt_right">66.7</td>
+<td headers="T5 (Safe) stub_1_19 .column_2" class="gt_row gt_right">25.0</td>
+<td headers="T5 (Safe) stub_1_19 .column_3" class="gt_row gt_right">75.0</td>
 <td headers="T5 (Safe) stub_1_19 .column_4" class="gt_row gt_right">0.0</td>
 <td headers="T5 (Safe) stub_1_19 .column_5" class="gt_row gt_right">—</td>
 <td headers="T5 (Safe) stub_1_19 .column_6" class="gt_row gt_right">0.0</td>
@@ -3858,19 +3858,19 @@ report_table(merck, format = report_format)
       <th colspan="8" class="gt_group_heading" scope="colgroup" id="T6 (Toxic)">T6 (Toxic)</th>
     </tr>
     <tr class="gt_row_group_first"><th id="stub_1_21" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T6 (Toxic) stub_1_21 .column_1" class="gt_row gt_right">2.4 (1.2)</td>
+<td headers="T6 (Toxic) stub_1_21 .column_1" class="gt_row gt_right">2.5 (1.2)</td>
 <td headers="T6 (Toxic) stub_1_21 .column_2" class="gt_row gt_right">0.8 (1.4)</td>
 <td headers="T6 (Toxic) stub_1_21 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="T6 (Toxic) stub_1_21 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T6 (Toxic) stub_1_21 .column_5" class="gt_row gt_right">3.2 (1.6)</td>
+<td headers="T6 (Toxic) stub_1_21 .column_5" class="gt_row gt_right">3.2 (1.4)</td>
 <td headers="T6 (Toxic) stub_1_21 .column_6" class="gt_row gt_right">—</td>
 <td headers="T6 (Toxic) stub_1_21 .column_7" class="gt_row gt_right">—</td></tr>
     <tr><th id="stub_1_22" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T6 (Toxic) stub_1_22 .column_1" class="gt_row gt_right">5.8 (3.9)</td>
+<td headers="T6 (Toxic) stub_1_22 .column_1" class="gt_row gt_right">5.8 (3.5)</td>
 <td headers="T6 (Toxic) stub_1_22 .column_2" class="gt_row gt_right">2.0 (4.5)</td>
 <td headers="T6 (Toxic) stub_1_22 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
 <td headers="T6 (Toxic) stub_1_22 .column_4" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T6 (Toxic) stub_1_22 .column_5" class="gt_row gt_right">7.8 (6.3)</td>
+<td headers="T6 (Toxic) stub_1_22 .column_5" class="gt_row gt_right">7.8 (5.9)</td>
 <td headers="T6 (Toxic) stub_1_22 .column_6" class="gt_row gt_right">—</td>
 <td headers="T6 (Toxic) stub_1_22 .column_7" class="gt_row gt_right">—</td></tr>
     <tr><th id="stub_1_23" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
@@ -3880,7 +3880,7 @@ report_table(merck, format = report_format)
 <td headers="T6 (Toxic) stub_1_23 .column_4" class="gt_row gt_right">0.0</td>
 <td headers="T6 (Toxic) stub_1_23 .column_5" class="gt_row gt_right">—</td>
 <td headers="T6 (Toxic) stub_1_23 .column_6" class="gt_row gt_right">16.7</td>
-<td headers="T6 (Toxic) stub_1_23 .column_7" class="gt_row gt_right">25.0</td></tr>
+<td headers="T6 (Toxic) stub_1_23 .column_7" class="gt_row gt_right">16.7</td></tr>
     <tr><th id="stub_1_24" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
 <td headers="T6 (Toxic) stub_1_24 .column_1" class="gt_row gt_right">0.450</td>
 <td headers="T6 (Toxic) stub_1_24 .column_2" class="gt_row gt_right">0.500</td>
@@ -3890,7 +3890,7 @@ report_table(merck, format = report_format)
 <td headers="T6 (Toxic) stub_1_24 .column_6" class="gt_row gt_right">—</td>
 <td headers="T6 (Toxic) stub_1_24 .column_7" class="gt_row gt_right">—</td></tr>
   </tbody>
-
+  
 </table>
 </div><!--/html_preserve-->
 
@@ -3911,14 +3911,14 @@ patient counts, including zero-count doses. These complement the tables.
 plot(oc, type = "doseSelected", ncol = 2)
 ```
 
-![](reporting-simulation-results-figures/reporting-selection-plot-1.png)<!-- -->
+![](reporting-simulation-results-figures/reporting-selection-plot-1.svg)<!-- -->
 
 
 ``` r
 plot(oc, type = "nPatients", ncol = 2)
 ```
 
-![](reporting-simulation-results-figures/reporting-patients-plot-1.png)<!-- -->
+![](reporting-simulation-results-figures/reporting-patients-plot-1.svg)<!-- -->
 
 Use `plot_type` to display the distribution of per-trial patient counts at each
 dose. Each trial contributes one count per grid dose, including zero when that
@@ -3929,13 +3929,13 @@ dose was unvisited. These plots share the same scenario facets as the barplots.
 plot(oc, type = "nPatients", plot_type = "boxplot", ncol = 2)
 ```
 
-![](reporting-simulation-results-figures/reporting-patient-distributions-1.png)<!-- -->
+![](reporting-simulation-results-figures/reporting-patient-distributions-1.svg)<!-- -->
 
 ``` r
 plot(oc, type = "nPatients", plot_type = "violin", ncol = 2)
 ```
 
-![](reporting-simulation-results-figures/reporting-patient-distributions-2.png)<!-- -->
+![](reporting-simulation-results-figures/reporting-patient-distributions-2.svg)<!-- -->
 
 ## Reporting combined stopping rules
 
@@ -3990,10 +3990,10 @@ report_stop_reasons(combined_sims, stop_categories = list())
 #> # A tibble: 5 × 4
 #>   label                     rule_class               n percent
 #>   <chr>                     <chr>                <dbl>   <dbl>
-#> 1 Either boundary condition StoppingAny              2      20
+#> 1 Either boundary condition StoppingAny              3      30
 #> 2 Highest dose safe         StoppingSpecificDose     0       0
-#> 3 Lowest dose toxic         StoppingSpecificDose     2      20
-#> 4 No admissible dose        StoppingMissingDose      9      90
+#> 3 Lowest dose toxic         StoppingSpecificDose     3      30
+#> 4 No admissible dose        StoppingMissingDose      8      80
 #> 5 Maximum sample size       StoppingMinPatients      2      20
 ```
 
@@ -4025,11 +4025,11 @@ report_stop_reasons(combined_sims, stop_categories = combined_categories)
 #> # A tibble: 5 × 4
 #>   label                     rule_class               n percent
 #>   <chr>                     <chr>                <dbl>   <dbl>
-#> 1 Toxicity                  StoppingSpecificDose     2      20
+#> 1 Toxicity                  StoppingSpecificDose     3      30
 #> 2 Highest dose safe         StoppingSpecificDose     0       0
 #> 3 Max patients              StoppingMinPatients      2      20
-#> 4 Either boundary condition StoppingAny              2      20
-#> 5 No admissible dose        StoppingMissingDose      9      90
+#> 4 Either boundary condition StoppingAny              3      30
+#> 5 No admissible dose        StoppingMissingDose      8      80
 ```
 
 Unmapped labelled composites remain as additional rows. A category containing
@@ -4042,29 +4042,50 @@ stop_categories = combined_categories)` and use `prop_stop_by_label` in
 `report_oc_overview()`. The `prop_stop_tox` statistic uses the "Toxicity"
 category, so map only the toxic boundary condition there.
 
+## Reporting a rule-based 3+3 design
 
-## Inspect, paginate, and export
-
-The default reporting return values are tibbles. OC cells retain their numeric
-components in `value` and display text in `formatted`. They can be inspected or
-post-processed without parsing rounded strings.
+Simulation reporting also works with single-agent binary-toxicity rule-based
+designs. This example runs the built-in `ThreePlusThreeDesign` under two true
+toxicity profiles, without a model or MCMC. The target interval is used to
+classify final dose recommendations for reporting; it does not change the
+3+3 decision rules. The small simulation count is illustrative.
 
 
 ``` r
-as.data.frame(pmda)[1:3, c("scenario", "stat", "value", "formatted")]
-#>     scenario       stat value formatted
-#> 1 T1 (First) n_pat_mean  11.5      11.5
-#> 2 T2 (Early) n_pat_mean   9.5       9.5
-#> 3  T3 (Late) n_pat_mean    18      18.0
+design_3plus3 <- ThreePlusThreeDesign(doseGrid = c(10, 20, 40, 80))
+truths_3plus3 <- list(
+  "Lower toxicity" = function(dose) dose / 200,
+  "Higher toxicity" = function(dose) dose / 100
+)
+sims_3plus3 <- lapply(truths_3plus3, function(truth_fun) {
+  simulate(
+    design_3plus3,
+    truth = truth_fun,
+    nsim = 100L,
+    seed = 966,
+    parallel = FALSE
+  )
+})
+oc_3plus3 <- SimulationsSummaryList(sims_3plus3, target = c(0.20, 0.35))
 ```
 
-Split wide tables while repeating identifiers. `max_cols` counts all rendered
-columns, including identifier columns. `keep` names original column keys.
-Pagination splits tables; physical page breaks depend on the output document.
+The overview can summarize patients, DLTs and the accuracy of the final dose
+recommendation. The per-dose table shows allocation, DLTs, selection percentages
+and the true toxicity probabilities, including doses not visited in a trial.
 
 
 ``` r
-report_table(report_paginate(pmda, max_cols = 4), format = report_format)
+overview_3plus3 <- report_oc_overview(
+  oc_3plus3,
+  stats = c(
+    "n_pat_mean_sd",
+    "n_dlt_mean_sd",
+    "prop_mtd_correct",
+    "prop_mtd_none"
+  ),
+  title = "3+3 operating characteristics"
+)
+report_table(overview_3plus3, format = report_format)
 ```
 
 <!--html_preserve--><div id="xfcenoucct" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -4519,50 +4540,52 @@ report_table(report_paginate(pmda, max_cols = 4), format = report_format)
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
   <thead>
     <tr class="gt_heading">
-      <td colspan="4" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Merck / PMDA-style overview</td>
+      <td colspan="3" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>3+3 operating characteristics</td>
     </tr>
-
-    <tr class="gt_col_headings gt_spanner_row">
-      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" scope="col" id="a.label">Statistic</th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="3" scope="colgroup" id="Simulation results: 12 trials; target 20–35%">
-        <div class="gt_column_spanner">Simulation results: 12 trials; target 20–35%</div>
-      </th>
-    </tr>
+    
     <tr class="gt_col_headings">
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_1">T1 (First)</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_2">T2 (Early)</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_3">T3 (Late)</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="a.label">Statistic</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_1">Lower toxicity</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_2">Higher toxicity</th>
     </tr>
   </thead>
   <tbody class="gt_table_body">
-    <tr><td headers=".label" class="gt_row gt_left">Patients mean</td>
-<td headers=".scenario_1" class="gt_row gt_right">11.5</td>
-<td headers=".scenario_2" class="gt_row gt_right">9.5</td>
-<td headers=".scenario_3" class="gt_row gt_right">18.0</td></tr>
-    <tr><td headers=".label" class="gt_row gt_left">DLTs mean</td>
-<td headers=".scenario_1" class="gt_row gt_right">3.9</td>
-<td headers=".scenario_2" class="gt_row gt_right">3.3</td>
-<td headers=".scenario_3" class="gt_row gt_right">3.1</td></tr>
-    <tr><td headers=".label" class="gt_row gt_left">Stop: Toxicity (%)</td>
-<td headers=".scenario_1" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_3" class="gt_row gt_right">0.0</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">Patients mean_sd</td>
+<td headers=".scenario_1" class="gt_row gt_right">15.8 (3.5)</td>
+<td headers=".scenario_2" class="gt_row gt_right">12.6 (3.8)</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">DLTs mean_sd</td>
+<td headers=".scenario_1" class="gt_row gt_right">2.8 (1.0)</td>
+<td headers=".scenario_2" class="gt_row gt_right">3.2 (1.2)</td></tr>
     <tr><td headers=".label" class="gt_row gt_left">MTD correct (%)</td>
-<td headers=".scenario_1" class="gt_row gt_right">33.3</td>
-<td headers=".scenario_2" class="gt_row gt_right">16.7</td>
-<td headers=".scenario_3" class="gt_row gt_right">16.7</td></tr>
-    <tr><td headers=".label" class="gt_row gt_left">Maximum patients without MTD (%)</td>
-<td headers=".scenario_1" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_2" class="gt_row gt_right">8.3</td>
-<td headers=".scenario_3" class="gt_row gt_right">0.0</td></tr>
-    <tr><td headers=".label" class="gt_row gt_left">MTD overestimated (%)</td>
-<td headers=".scenario_1" class="gt_row gt_right">16.7</td>
-<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_3" class="gt_row gt_right">0.0</td></tr>
+<td headers=".scenario_1" class="gt_row gt_right">45.0</td>
+<td headers=".scenario_2" class="gt_row gt_right">40.0</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">MTD none (%)</td>
+<td headers=".scenario_1" class="gt_row gt_right">4.0</td>
+<td headers=".scenario_2" class="gt_row gt_right">12.0</td></tr>
   </tbody>
-
+  
 </table>
 </div><!--/html_preserve-->
+
+"MTD none (%)" in the overview above means no final MTD
+recommendation; it is not an inferred toxicity stopping reason.
+
+As one limitation, `RuleDesign` simulations do
+not currently record a `stop_report`. Consequently, `report_stop_reasons()`
+cannot provide a labelled stopping-rule breakdown, and the toxicity and
+maximum-patient stopping statistics are unavailable (`NA`). We omit those
+statistics below and hide the detail table's STOP/MAX columns with
+`stop_columns = FALSE`:
+
+
+``` r
+detail_3plus3 <- report_oc_detail(
+  oc_3plus3,
+  stop_columns = FALSE,
+  title = "3+3 per-dose results"
+)
+report_table(detail_3plus3, format = report_format)
+```
 
 <!--html_preserve--><div id="iemffgcgfv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>#iemffgcgfv table {
@@ -5016,56 +5039,123 @@ report_table(report_paginate(pmda, max_cols = 4), format = report_format)
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
   <thead>
     <tr class="gt_heading">
-      <td colspan="4" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Merck / PMDA-style overview</td>
+      <td colspan="6" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>3+3 per-dose results</td>
     </tr>
-
-    <tr class="gt_col_headings gt_spanner_row">
-      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" scope="col" id="a.label">Statistic</th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="3" scope="colgroup" id="Simulation results: 12 trials; target 20–35%">
-        <div class="gt_column_spanner">Simulation results: 12 trials; target 20–35%</div>
-      </th>
-    </tr>
+    
     <tr class="gt_col_headings">
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_1">T4 (Last)</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_2">T5 (Safe)</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_3">T6 (Toxic)</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="a::stub"></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_1">10</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_2">20</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_3">40</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_4">80</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_5">SUM</th>
     </tr>
   </thead>
   <tbody class="gt_table_body">
-    <tr><td headers=".label" class="gt_row gt_left">Patients mean</td>
-<td headers=".scenario_1" class="gt_row gt_right">13.2</td>
-<td headers=".scenario_2" class="gt_row gt_right">18.0</td>
-<td headers=".scenario_3" class="gt_row gt_right">7.8</td></tr>
-    <tr><td headers=".label" class="gt_row gt_left">DLTs mean</td>
-<td headers=".scenario_1" class="gt_row gt_right">2.6</td>
-<td headers=".scenario_2" class="gt_row gt_right">1.5</td>
-<td headers=".scenario_3" class="gt_row gt_right">3.2</td></tr>
-    <tr><td headers=".label" class="gt_row gt_left">Stop: Toxicity (%)</td>
-<td headers=".scenario_1" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_3" class="gt_row gt_right">16.7</td></tr>
-    <tr><td headers=".label" class="gt_row gt_left">MTD correct (%)</td>
-<td headers=".scenario_1" class="gt_row gt_right">66.7</td>
-<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_3" class="gt_row gt_right">0.0</td></tr>
-    <tr><td headers=".label" class="gt_row gt_left">Maximum patients without MTD (%)</td>
-<td headers=".scenario_1" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_3" class="gt_row gt_right">8.3</td></tr>
-    <tr><td headers=".label" class="gt_row gt_left">MTD overestimated (%)</td>
-<td headers=".scenario_1" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
-<td headers=".scenario_3" class="gt_row gt_right">16.7</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="6" class="gt_group_heading" scope="colgroup" id="Lower toxicity">Lower toxicity</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_1" scope="row" class="gt_row gt_left gt_stub">DLTs at dose</th>
+<td headers="Lower toxicity stub_1_1 .column_1" class="gt_row gt_right">0.2</td>
+<td headers="Lower toxicity stub_1_1 .column_2" class="gt_row gt_right">0.3</td>
+<td headers="Lower toxicity stub_1_1 .column_3" class="gt_row gt_right">1.1</td>
+<td headers="Lower toxicity stub_1_1 .column_4" class="gt_row gt_right">1.1</td>
+<td headers="Lower toxicity stub_1_1 .column_5" class="gt_row gt_right">2.8</td></tr>
+    <tr><th id="stub_1_2" scope="row" class="gt_row gt_left gt_stub">Patients at dose</th>
+<td headers="Lower toxicity stub_1_2 .column_1" class="gt_row gt_right">3.6</td>
+<td headers="Lower toxicity stub_1_2 .column_2" class="gt_row gt_right">4.5</td>
+<td headers="Lower toxicity stub_1_2 .column_3" class="gt_row gt_right">4.8</td>
+<td headers="Lower toxicity stub_1_2 .column_4" class="gt_row gt_right">2.9</td>
+<td headers="Lower toxicity stub_1_2 .column_5" class="gt_row gt_right">15.8</td></tr>
+    <tr><th id="stub_1_3" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="Lower toxicity stub_1_3 .column_1" class="gt_row gt_right">5.0</td>
+<td headers="Lower toxicity stub_1_3 .column_2" class="gt_row gt_right">34.0</td>
+<td headers="Lower toxicity stub_1_3 .column_3" class="gt_row gt_right">45.0</td>
+<td headers="Lower toxicity stub_1_3 .column_4" class="gt_row gt_right">12.0</td>
+<td headers="Lower toxicity stub_1_3 .column_5" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_4" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="Lower toxicity stub_1_4 .column_1" class="gt_row gt_right">0.050</td>
+<td headers="Lower toxicity stub_1_4 .column_2" class="gt_row gt_right">0.100</td>
+<td headers="Lower toxicity stub_1_4 .column_3" class="gt_row gt_right">0.200</td>
+<td headers="Lower toxicity stub_1_4 .column_4" class="gt_row gt_right">0.400</td>
+<td headers="Lower toxicity stub_1_4 .column_5" class="gt_row gt_right">—</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="6" class="gt_group_heading" scope="colgroup" id="Higher toxicity">Higher toxicity</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_5" scope="row" class="gt_row gt_left gt_stub">DLTs at dose</th>
+<td headers="Higher toxicity stub_1_5 .column_1" class="gt_row gt_right">0.5</td>
+<td headers="Higher toxicity stub_1_5 .column_2" class="gt_row gt_right">1.0</td>
+<td headers="Higher toxicity stub_1_5 .column_3" class="gt_row gt_right">1.1</td>
+<td headers="Higher toxicity stub_1_5 .column_4" class="gt_row gt_right">0.6</td>
+<td headers="Higher toxicity stub_1_5 .column_5" class="gt_row gt_right">3.2</td></tr>
+    <tr><th id="stub_1_6" scope="row" class="gt_row gt_left gt_stub">Patients at dose</th>
+<td headers="Higher toxicity stub_1_6 .column_1" class="gt_row gt_right">4.6</td>
+<td headers="Higher toxicity stub_1_6 .column_2" class="gt_row gt_right">4.7</td>
+<td headers="Higher toxicity stub_1_6 .column_3" class="gt_row gt_right">2.6</td>
+<td headers="Higher toxicity stub_1_6 .column_4" class="gt_row gt_right">0.7</td>
+<td headers="Higher toxicity stub_1_6 .column_5" class="gt_row gt_right">12.6</td></tr>
+    <tr><th id="stub_1_7" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="Higher toxicity stub_1_7 .column_1" class="gt_row gt_right">33.0</td>
+<td headers="Higher toxicity stub_1_7 .column_2" class="gt_row gt_right">40.0</td>
+<td headers="Higher toxicity stub_1_7 .column_3" class="gt_row gt_right">15.0</td>
+<td headers="Higher toxicity stub_1_7 .column_4" class="gt_row gt_right">0.0</td>
+<td headers="Higher toxicity stub_1_7 .column_5" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_8" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="Higher toxicity stub_1_8 .column_1" class="gt_row gt_right">0.100</td>
+<td headers="Higher toxicity stub_1_8 .column_2" class="gt_row gt_right">0.200</td>
+<td headers="Higher toxicity stub_1_8 .column_3" class="gt_row gt_right">0.400</td>
+<td headers="Higher toxicity stub_1_8 .column_4" class="gt_row gt_right">0.800</td>
+<td headers="Higher toxicity stub_1_8 .column_5" class="gt_row gt_right">—</td></tr>
   </tbody>
-
+  
 </table>
 </div><!--/html_preserve-->
 
+Similarly, the plots below visualize the dose selection and patient allocation across the simulated trials.
+
+
 ``` r
-report_table(
-  report_paginate(merck, max_cols = 6, keep = c("label", "SUM")),
-  format = report_format
-)
+plot(oc_3plus3, type = "doseSelected")
+```
+
+![](reporting-simulation-results-figures/reporting-threeplus-selection-1.svg)<!-- -->
+
+
+``` r
+plot(oc_3plus3, type = "nPatients")
+```
+
+![](reporting-simulation-results-figures/reporting-threeplus-patients-1.svg)<!-- -->
+
+These tables support the same rendering, transposition, pagination and export
+functions as the CRM simulation tables.  
+
+Prior/posterior probability summaries require a model and samples and do not
+apply to this 3+3 design. The `scenario()` workflow used for hypothetical-data
+tables also has no `RuleDesign` method yet (but this could be added if needed).
+
+## Inspect, paginate, and export
+
+The default reporting return values are tibbles. OC cells retain their numeric
+components in `value` and display text in `formatted`. They can be inspected or
+post-processed without parsing rounded strings.
+
+
+``` r
+as.data.frame(pmda)[1:3, c("scenario", "stat", "value", "formatted")]
+#>     scenario       stat value formatted
+#> 1 T1 (First) n_pat_mean  11.5      11.5
+#> 2 T2 (Early) n_pat_mean  10.5      10.5
+#> 3  T3 (Late) n_pat_mean    18      18.0
+```
+
+Split wide tables while repeating identifiers. `max_cols` counts all rendered
+columns, including identifier columns. `keep` names original column keys.
+Pagination splits tables; physical page breaks depend on the output document.
+
+
+``` r
+report_table(report_paginate(pmda, max_cols = 4), format = report_format)
 ```
 
 <!--html_preserve--><div id="rqouyugwfi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -5520,158 +5610,48 @@ report_table(
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
   <thead>
     <tr class="gt_heading">
-      <td colspan="5" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Merck-style per-dose operating characteristics</td>
+      <td colspan="4" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Merck / PMDA-style overview</td>
     </tr>
-
+    
+    <tr class="gt_col_headings gt_spanner_row">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" scope="col" id="a.label">Statistic</th>
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="3" scope="colgroup" id="Simulation results: 12 trials; target 20–35%">
+        <div class="gt_column_spanner">Simulation results: 12 trials; target 20–35%</div>
+      </th>
+    </tr>
     <tr class="gt_col_headings">
-      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="a::stub"></th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_1">50</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_2">100</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_3">200</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_4">SUM</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_1">T1 (First)</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_2">T2 (Early)</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_3">T3 (Late)</th>
     </tr>
   </thead>
   <tbody class="gt_table_body">
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T1 (First)">T1 (First)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_1" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T1 (First) stub_1_1 .column_1" class="gt_row gt_right">1.7 (1.0)</td>
-<td headers="T1 (First) stub_1_1 .column_2" class="gt_row gt_right">2.2 (2.2)</td>
-<td headers="T1 (First) stub_1_1 .column_3" class="gt_row gt_right">0.1 (0.3)</td>
-<td headers="T1 (First) stub_1_1 .column_4" class="gt_row gt_right">3.9 (1.7)</td></tr>
-    <tr><th id="stub_1_2" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T1 (First) stub_1_2 .column_1" class="gt_row gt_right">7.0 (4.5)</td>
-<td headers="T1 (First) stub_1_2 .column_2" class="gt_row gt_right">4.2 (4.5)</td>
-<td headers="T1 (First) stub_1_2 .column_3" class="gt_row gt_right">0.2 (0.9)</td>
-<td headers="T1 (First) stub_1_2 .column_4" class="gt_row gt_right">11.5 (7.2)</td></tr>
-    <tr><th id="stub_1_3" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T1 (First) stub_1_3 .column_1" class="gt_row gt_right">33.3</td>
-<td headers="T1 (First) stub_1_3 .column_2" class="gt_row gt_right">16.7</td>
-<td headers="T1 (First) stub_1_3 .column_3" class="gt_row gt_right">0.0</td>
-<td headers="T1 (First) stub_1_3 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_4" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T1 (First) stub_1_4 .column_1" class="gt_row gt_right">0.300</td>
-<td headers="T1 (First) stub_1_4 .column_2" class="gt_row gt_right">0.450</td>
-<td headers="T1 (First) stub_1_4 .column_3" class="gt_row gt_right">0.500</td>
-<td headers="T1 (First) stub_1_4 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T2 (Early)">T2 (Early)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_5" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T2 (Early) stub_1_5 .column_1" class="gt_row gt_right">2.6 (1.8)</td>
-<td headers="T2 (Early) stub_1_5 .column_2" class="gt_row gt_right">0.8 (1.4)</td>
-<td headers="T2 (Early) stub_1_5 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T2 (Early) stub_1_5 .column_4" class="gt_row gt_right">3.3 (2.1)</td></tr>
-    <tr><th id="stub_1_6" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T2 (Early) stub_1_6 .column_1" class="gt_row gt_right">7.5 (4.7)</td>
-<td headers="T2 (Early) stub_1_6 .column_2" class="gt_row gt_right">2.0 (4.5)</td>
-<td headers="T2 (Early) stub_1_6 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T2 (Early) stub_1_6 .column_4" class="gt_row gt_right">9.5 (6.2)</td></tr>
-    <tr><th id="stub_1_7" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T2 (Early) stub_1_7 .column_1" class="gt_row gt_right">8.3</td>
-<td headers="T2 (Early) stub_1_7 .column_2" class="gt_row gt_right">8.3</td>
-<td headers="T2 (Early) stub_1_7 .column_3" class="gt_row gt_right">0.0</td>
-<td headers="T2 (Early) stub_1_7 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_8" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T2 (Early) stub_1_8 .column_1" class="gt_row gt_right">0.250</td>
-<td headers="T2 (Early) stub_1_8 .column_2" class="gt_row gt_right">0.300</td>
-<td headers="T2 (Early) stub_1_8 .column_3" class="gt_row gt_right">0.450</td>
-<td headers="T2 (Early) stub_1_8 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T3 (Late)">T3 (Late)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_9" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T3 (Late) stub_1_9 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T3 (Late) stub_1_9 .column_2" class="gt_row gt_right">1.8 (1.4)</td>
-<td headers="T3 (Late) stub_1_9 .column_3" class="gt_row gt_right">1.2 (1.2)</td>
-<td headers="T3 (Late) stub_1_9 .column_4" class="gt_row gt_right">3.1 (1.3)</td></tr>
-    <tr><th id="stub_1_10" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T3 (Late) stub_1_10 .column_1" class="gt_row gt_right">3.2 (0.9)</td>
-<td headers="T3 (Late) stub_1_10 .column_2" class="gt_row gt_right">11.2 (3.9)</td>
-<td headers="T3 (Late) stub_1_10 .column_3" class="gt_row gt_right">3.5 (3.6)</td>
-<td headers="T3 (Late) stub_1_10 .column_4" class="gt_row gt_right">18.0 (0.0)</td></tr>
-    <tr><th id="stub_1_11" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T3 (Late) stub_1_11 .column_1" class="gt_row gt_right">0.0</td>
-<td headers="T3 (Late) stub_1_11 .column_2" class="gt_row gt_right">83.3</td>
-<td headers="T3 (Late) stub_1_11 .column_3" class="gt_row gt_right">16.7</td>
-<td headers="T3 (Late) stub_1_11 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_12" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T3 (Late) stub_1_12 .column_1" class="gt_row gt_right">0.050</td>
-<td headers="T3 (Late) stub_1_12 .column_2" class="gt_row gt_right">0.170</td>
-<td headers="T3 (Late) stub_1_12 .column_3" class="gt_row gt_right">0.300</td>
-<td headers="T3 (Late) stub_1_12 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T4 (Last)">T4 (Last)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_13" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T4 (Last) stub_1_13 .column_1" class="gt_row gt_right">1.0 (0.9)</td>
-<td headers="T4 (Last) stub_1_13 .column_2" class="gt_row gt_right">1.2 (1.8)</td>
-<td headers="T4 (Last) stub_1_13 .column_3" class="gt_row gt_right">0.3 (0.9)</td>
-<td headers="T4 (Last) stub_1_13 .column_4" class="gt_row gt_right">2.6 (1.3)</td></tr>
-    <tr><th id="stub_1_14" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T4 (Last) stub_1_14 .column_1" class="gt_row gt_right">5.2 (2.6)</td>
-<td headers="T4 (Last) stub_1_14 .column_2" class="gt_row gt_right">6.8 (5.4)</td>
-<td headers="T4 (Last) stub_1_14 .column_3" class="gt_row gt_right">1.2 (3.0)</td>
-<td headers="T4 (Last) stub_1_14 .column_4" class="gt_row gt_right">13.2 (7.1)</td></tr>
-    <tr><th id="stub_1_15" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T4 (Last) stub_1_15 .column_1" class="gt_row gt_right">0.0</td>
-<td headers="T4 (Last) stub_1_15 .column_2" class="gt_row gt_right">58.3</td>
-<td headers="T4 (Last) stub_1_15 .column_3" class="gt_row gt_right">8.3</td>
-<td headers="T4 (Last) stub_1_15 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_16" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T4 (Last) stub_1_16 .column_1" class="gt_row gt_right">0.170</td>
-<td headers="T4 (Last) stub_1_16 .column_2" class="gt_row gt_right">0.200</td>
-<td headers="T4 (Last) stub_1_16 .column_3" class="gt_row gt_right">0.250</td>
-<td headers="T4 (Last) stub_1_16 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T5 (Safe)">T5 (Safe)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_17" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T5 (Safe) stub_1_17 .column_1" class="gt_row gt_right">0.1 (0.3)</td>
-<td headers="T5 (Safe) stub_1_17 .column_2" class="gt_row gt_right">0.5 (0.9)</td>
-<td headers="T5 (Safe) stub_1_17 .column_3" class="gt_row gt_right">0.9 (1.0)</td>
-<td headers="T5 (Safe) stub_1_17 .column_4" class="gt_row gt_right">1.5 (1.1)</td></tr>
-    <tr><th id="stub_1_18" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T5 (Safe) stub_1_18 .column_1" class="gt_row gt_right">3.8 (1.4)</td>
-<td headers="T5 (Safe) stub_1_18 .column_2" class="gt_row gt_right">8.5 (4.6)</td>
-<td headers="T5 (Safe) stub_1_18 .column_3" class="gt_row gt_right">5.8 (5.0)</td>
-<td headers="T5 (Safe) stub_1_18 .column_4" class="gt_row gt_right">18.0 (0.0)</td></tr>
-    <tr><th id="stub_1_19" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T5 (Safe) stub_1_19 .column_1" class="gt_row gt_right">0.0</td>
-<td headers="T5 (Safe) stub_1_19 .column_2" class="gt_row gt_right">33.3</td>
-<td headers="T5 (Safe) stub_1_19 .column_3" class="gt_row gt_right">66.7</td>
-<td headers="T5 (Safe) stub_1_19 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_20" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T5 (Safe) stub_1_20 .column_1" class="gt_row gt_right">0.040</td>
-<td headers="T5 (Safe) stub_1_20 .column_2" class="gt_row gt_right">0.060</td>
-<td headers="T5 (Safe) stub_1_20 .column_3" class="gt_row gt_right">0.080</td>
-<td headers="T5 (Safe) stub_1_20 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T6 (Toxic)">T6 (Toxic)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_21" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T6 (Toxic) stub_1_21 .column_1" class="gt_row gt_right">2.4 (1.2)</td>
-<td headers="T6 (Toxic) stub_1_21 .column_2" class="gt_row gt_right">0.8 (1.4)</td>
-<td headers="T6 (Toxic) stub_1_21 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T6 (Toxic) stub_1_21 .column_4" class="gt_row gt_right">3.2 (1.6)</td></tr>
-    <tr><th id="stub_1_22" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T6 (Toxic) stub_1_22 .column_1" class="gt_row gt_right">5.8 (3.9)</td>
-<td headers="T6 (Toxic) stub_1_22 .column_2" class="gt_row gt_right">2.0 (4.5)</td>
-<td headers="T6 (Toxic) stub_1_22 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T6 (Toxic) stub_1_22 .column_4" class="gt_row gt_right">7.8 (6.3)</td></tr>
-    <tr><th id="stub_1_23" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T6 (Toxic) stub_1_23 .column_1" class="gt_row gt_right">8.3</td>
-<td headers="T6 (Toxic) stub_1_23 .column_2" class="gt_row gt_right">8.3</td>
-<td headers="T6 (Toxic) stub_1_23 .column_3" class="gt_row gt_right">0.0</td>
-<td headers="T6 (Toxic) stub_1_23 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_24" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T6 (Toxic) stub_1_24 .column_1" class="gt_row gt_right">0.450</td>
-<td headers="T6 (Toxic) stub_1_24 .column_2" class="gt_row gt_right">0.500</td>
-<td headers="T6 (Toxic) stub_1_24 .column_3" class="gt_row gt_right">0.550</td>
-<td headers="T6 (Toxic) stub_1_24 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">Patients mean</td>
+<td headers=".scenario_1" class="gt_row gt_right">11.5</td>
+<td headers=".scenario_2" class="gt_row gt_right">10.5</td>
+<td headers=".scenario_3" class="gt_row gt_right">18.0</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">DLTs mean</td>
+<td headers=".scenario_1" class="gt_row gt_right">3.8</td>
+<td headers=".scenario_2" class="gt_row gt_right">3.5</td>
+<td headers=".scenario_3" class="gt_row gt_right">3.0</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">Stop: Toxicity (%)</td>
+<td headers=".scenario_1" class="gt_row gt_right">0.0</td>
+<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
+<td headers=".scenario_3" class="gt_row gt_right">0.0</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">MTD correct (%)</td>
+<td headers=".scenario_1" class="gt_row gt_right">16.7</td>
+<td headers=".scenario_2" class="gt_row gt_right">25.0</td>
+<td headers=".scenario_3" class="gt_row gt_right">16.7</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">Maximum patients without MTD (%)</td>
+<td headers=".scenario_1" class="gt_row gt_right">8.3</td>
+<td headers=".scenario_2" class="gt_row gt_right">8.3</td>
+<td headers=".scenario_3" class="gt_row gt_right">0.0</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">MTD overestimated (%)</td>
+<td headers=".scenario_1" class="gt_row gt_right">25.0</td>
+<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
+<td headers=".scenario_3" class="gt_row gt_right">0.0</td></tr>
   </tbody>
-
+  
 </table>
 </div><!--/html_preserve-->
 
@@ -6127,170 +6107,56 @@ report_table(
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
   <thead>
     <tr class="gt_heading">
-      <td colspan="5" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Merck-style per-dose operating characteristics</td>
+      <td colspan="4" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Merck / PMDA-style overview</td>
     </tr>
-
+    
+    <tr class="gt_col_headings gt_spanner_row">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" scope="col" id="a.label">Statistic</th>
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="3" scope="colgroup" id="Simulation results: 12 trials; target 20–35%">
+        <div class="gt_column_spanner">Simulation results: 12 trials; target 20–35%</div>
+      </th>
+    </tr>
     <tr class="gt_col_headings">
-      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="a::stub"></th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_1">400</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_2">SUM</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_3">STOP</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_4">MAX</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_1">T4 (Last)</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_2">T5 (Safe)</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.scenario_3">T6 (Toxic)</th>
     </tr>
   </thead>
   <tbody class="gt_table_body">
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T1 (First)">T1 (First)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_1" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T1 (First) stub_1_1 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T1 (First) stub_1_1 .column_2" class="gt_row gt_right">3.9 (1.7)</td>
-<td headers="T1 (First) stub_1_1 .column_3" class="gt_row gt_right">—</td>
-<td headers="T1 (First) stub_1_1 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_2" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T1 (First) stub_1_2 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T1 (First) stub_1_2 .column_2" class="gt_row gt_right">11.5 (7.2)</td>
-<td headers="T1 (First) stub_1_2 .column_3" class="gt_row gt_right">—</td>
-<td headers="T1 (First) stub_1_2 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_3" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T1 (First) stub_1_3 .column_1" class="gt_row gt_right">0.0</td>
-<td headers="T1 (First) stub_1_3 .column_2" class="gt_row gt_right">—</td>
-<td headers="T1 (First) stub_1_3 .column_3" class="gt_row gt_right">0.0</td>
-<td headers="T1 (First) stub_1_3 .column_4" class="gt_row gt_right">50.0</td></tr>
-    <tr><th id="stub_1_4" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T1 (First) stub_1_4 .column_1" class="gt_row gt_right">0.550</td>
-<td headers="T1 (First) stub_1_4 .column_2" class="gt_row gt_right">—</td>
-<td headers="T1 (First) stub_1_4 .column_3" class="gt_row gt_right">—</td>
-<td headers="T1 (First) stub_1_4 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T2 (Early)">T2 (Early)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_5" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T2 (Early) stub_1_5 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T2 (Early) stub_1_5 .column_2" class="gt_row gt_right">3.3 (2.1)</td>
-<td headers="T2 (Early) stub_1_5 .column_3" class="gt_row gt_right">—</td>
-<td headers="T2 (Early) stub_1_5 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_6" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T2 (Early) stub_1_6 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T2 (Early) stub_1_6 .column_2" class="gt_row gt_right">9.5 (6.2)</td>
-<td headers="T2 (Early) stub_1_6 .column_3" class="gt_row gt_right">—</td>
-<td headers="T2 (Early) stub_1_6 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_7" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T2 (Early) stub_1_7 .column_1" class="gt_row gt_right">0.0</td>
-<td headers="T2 (Early) stub_1_7 .column_2" class="gt_row gt_right">—</td>
-<td headers="T2 (Early) stub_1_7 .column_3" class="gt_row gt_right">0.0</td>
-<td headers="T2 (Early) stub_1_7 .column_4" class="gt_row gt_right">25.0</td></tr>
-    <tr><th id="stub_1_8" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T2 (Early) stub_1_8 .column_1" class="gt_row gt_right">0.500</td>
-<td headers="T2 (Early) stub_1_8 .column_2" class="gt_row gt_right">—</td>
-<td headers="T2 (Early) stub_1_8 .column_3" class="gt_row gt_right">—</td>
-<td headers="T2 (Early) stub_1_8 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T3 (Late)">T3 (Late)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_9" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T3 (Late) stub_1_9 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T3 (Late) stub_1_9 .column_2" class="gt_row gt_right">3.1 (1.3)</td>
-<td headers="T3 (Late) stub_1_9 .column_3" class="gt_row gt_right">—</td>
-<td headers="T3 (Late) stub_1_9 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_10" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T3 (Late) stub_1_10 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T3 (Late) stub_1_10 .column_2" class="gt_row gt_right">18.0 (0.0)</td>
-<td headers="T3 (Late) stub_1_10 .column_3" class="gt_row gt_right">—</td>
-<td headers="T3 (Late) stub_1_10 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_11" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T3 (Late) stub_1_11 .column_1" class="gt_row gt_right">0.0</td>
-<td headers="T3 (Late) stub_1_11 .column_2" class="gt_row gt_right">—</td>
-<td headers="T3 (Late) stub_1_11 .column_3" class="gt_row gt_right">0.0</td>
-<td headers="T3 (Late) stub_1_11 .column_4" class="gt_row gt_right">100.0</td></tr>
-    <tr><th id="stub_1_12" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T3 (Late) stub_1_12 .column_1" class="gt_row gt_right">0.450</td>
-<td headers="T3 (Late) stub_1_12 .column_2" class="gt_row gt_right">—</td>
-<td headers="T3 (Late) stub_1_12 .column_3" class="gt_row gt_right">—</td>
-<td headers="T3 (Late) stub_1_12 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T4 (Last)">T4 (Last)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_13" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T4 (Last) stub_1_13 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T4 (Last) stub_1_13 .column_2" class="gt_row gt_right">2.6 (1.3)</td>
-<td headers="T4 (Last) stub_1_13 .column_3" class="gt_row gt_right">—</td>
-<td headers="T4 (Last) stub_1_13 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_14" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T4 (Last) stub_1_14 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T4 (Last) stub_1_14 .column_2" class="gt_row gt_right">13.2 (7.1)</td>
-<td headers="T4 (Last) stub_1_14 .column_3" class="gt_row gt_right">—</td>
-<td headers="T4 (Last) stub_1_14 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_15" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T4 (Last) stub_1_15 .column_1" class="gt_row gt_right">0.0</td>
-<td headers="T4 (Last) stub_1_15 .column_2" class="gt_row gt_right">—</td>
-<td headers="T4 (Last) stub_1_15 .column_3" class="gt_row gt_right">0.0</td>
-<td headers="T4 (Last) stub_1_15 .column_4" class="gt_row gt_right">66.7</td></tr>
-    <tr><th id="stub_1_16" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T4 (Last) stub_1_16 .column_1" class="gt_row gt_right">0.300</td>
-<td headers="T4 (Last) stub_1_16 .column_2" class="gt_row gt_right">—</td>
-<td headers="T4 (Last) stub_1_16 .column_3" class="gt_row gt_right">—</td>
-<td headers="T4 (Last) stub_1_16 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T5 (Safe)">T5 (Safe)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_17" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T5 (Safe) stub_1_17 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T5 (Safe) stub_1_17 .column_2" class="gt_row gt_right">1.5 (1.1)</td>
-<td headers="T5 (Safe) stub_1_17 .column_3" class="gt_row gt_right">—</td>
-<td headers="T5 (Safe) stub_1_17 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_18" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T5 (Safe) stub_1_18 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T5 (Safe) stub_1_18 .column_2" class="gt_row gt_right">18.0 (0.0)</td>
-<td headers="T5 (Safe) stub_1_18 .column_3" class="gt_row gt_right">—</td>
-<td headers="T5 (Safe) stub_1_18 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_19" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T5 (Safe) stub_1_19 .column_1" class="gt_row gt_right">0.0</td>
-<td headers="T5 (Safe) stub_1_19 .column_2" class="gt_row gt_right">—</td>
-<td headers="T5 (Safe) stub_1_19 .column_3" class="gt_row gt_right">0.0</td>
-<td headers="T5 (Safe) stub_1_19 .column_4" class="gt_row gt_right">100.0</td></tr>
-    <tr><th id="stub_1_20" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T5 (Safe) stub_1_20 .column_1" class="gt_row gt_right">0.100</td>
-<td headers="T5 (Safe) stub_1_20 .column_2" class="gt_row gt_right">—</td>
-<td headers="T5 (Safe) stub_1_20 .column_3" class="gt_row gt_right">—</td>
-<td headers="T5 (Safe) stub_1_20 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr class="gt_group_heading_row">
-      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T6 (Toxic)">T6 (Toxic)</th>
-    </tr>
-    <tr class="gt_row_group_first"><th id="stub_1_21" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
-<td headers="T6 (Toxic) stub_1_21 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T6 (Toxic) stub_1_21 .column_2" class="gt_row gt_right">3.2 (1.6)</td>
-<td headers="T6 (Toxic) stub_1_21 .column_3" class="gt_row gt_right">—</td>
-<td headers="T6 (Toxic) stub_1_21 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_22" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
-<td headers="T6 (Toxic) stub_1_22 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
-<td headers="T6 (Toxic) stub_1_22 .column_2" class="gt_row gt_right">7.8 (6.3)</td>
-<td headers="T6 (Toxic) stub_1_22 .column_3" class="gt_row gt_right">—</td>
-<td headers="T6 (Toxic) stub_1_22 .column_4" class="gt_row gt_right">—</td></tr>
-    <tr><th id="stub_1_23" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
-<td headers="T6 (Toxic) stub_1_23 .column_1" class="gt_row gt_right">0.0</td>
-<td headers="T6 (Toxic) stub_1_23 .column_2" class="gt_row gt_right">—</td>
-<td headers="T6 (Toxic) stub_1_23 .column_3" class="gt_row gt_right">16.7</td>
-<td headers="T6 (Toxic) stub_1_23 .column_4" class="gt_row gt_right">25.0</td></tr>
-    <tr><th id="stub_1_24" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
-<td headers="T6 (Toxic) stub_1_24 .column_1" class="gt_row gt_right">0.600</td>
-<td headers="T6 (Toxic) stub_1_24 .column_2" class="gt_row gt_right">—</td>
-<td headers="T6 (Toxic) stub_1_24 .column_3" class="gt_row gt_right">—</td>
-<td headers="T6 (Toxic) stub_1_24 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">Patients mean</td>
+<td headers=".scenario_1" class="gt_row gt_right">13.2</td>
+<td headers=".scenario_2" class="gt_row gt_right">18.0</td>
+<td headers=".scenario_3" class="gt_row gt_right">7.8</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">DLTs mean</td>
+<td headers=".scenario_1" class="gt_row gt_right">2.7</td>
+<td headers=".scenario_2" class="gt_row gt_right">1.5</td>
+<td headers=".scenario_3" class="gt_row gt_right">3.2</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">Stop: Toxicity (%)</td>
+<td headers=".scenario_1" class="gt_row gt_right">0.0</td>
+<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
+<td headers=".scenario_3" class="gt_row gt_right">16.7</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">MTD correct (%)</td>
+<td headers=".scenario_1" class="gt_row gt_right">66.7</td>
+<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
+<td headers=".scenario_3" class="gt_row gt_right">0.0</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">Maximum patients without MTD (%)</td>
+<td headers=".scenario_1" class="gt_row gt_right">0.0</td>
+<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
+<td headers=".scenario_3" class="gt_row gt_right">0.0</td></tr>
+    <tr><td headers=".label" class="gt_row gt_left">MTD overestimated (%)</td>
+<td headers=".scenario_1" class="gt_row gt_right">0.0</td>
+<td headers=".scenario_2" class="gt_row gt_right">0.0</td>
+<td headers=".scenario_3" class="gt_row gt_right">16.7</td></tr>
   </tbody>
-
+  
 </table>
 </div><!--/html_preserve-->
 
-`report_transpose()` works on every reporting table type, independently of the
-rendering engine. It transposes a flat display table, combines multiple row
-identifiers with ` / `, and retains the unrounded source. Transposing twice
-returns that source unchanged. Row groups and spanners are flattened in the
-transposed view. For paginated tables, transpose the pages after splitting.
-
-
 ``` r
-report_table(report_transpose(prior_table), format = report_format)
+report_table(
+  report_paginate(merck, max_cols = 6, keep = c("label", "SUM")),
+  format = report_format
+)
 ```
 
 <!--html_preserve--><div id="hqgjdndysf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -6744,6 +6610,1231 @@ report_table(report_transpose(prior_table), format = report_format)
 </style>
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
   <thead>
+    <tr class="gt_heading">
+      <td colspan="5" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Merck-style per-dose operating characteristics</td>
+    </tr>
+    
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="a::stub"></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_1">50</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_2">100</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_3">200</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_4">SUM</th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T1 (First)">T1 (First)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_1" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T1 (First) stub_1_1 .column_1" class="gt_row gt_right">2.1 (1.7)</td>
+<td headers="T1 (First) stub_1_1 .column_2" class="gt_row gt_right">1.5 (2.2)</td>
+<td headers="T1 (First) stub_1_1 .column_3" class="gt_row gt_right">0.2 (0.9)</td>
+<td headers="T1 (First) stub_1_1 .column_4" class="gt_row gt_right">3.8 (1.6)</td></tr>
+    <tr><th id="stub_1_2" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T1 (First) stub_1_2 .column_1" class="gt_row gt_right">7.2 (5.5)</td>
+<td headers="T1 (First) stub_1_2 .column_2" class="gt_row gt_right">3.8 (4.8)</td>
+<td headers="T1 (First) stub_1_2 .column_3" class="gt_row gt_right">0.5 (1.7)</td>
+<td headers="T1 (First) stub_1_2 .column_4" class="gt_row gt_right">11.5 (7.2)</td></tr>
+    <tr><th id="stub_1_3" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T1 (First) stub_1_3 .column_1" class="gt_row gt_right">16.7</td>
+<td headers="T1 (First) stub_1_3 .column_2" class="gt_row gt_right">25.0</td>
+<td headers="T1 (First) stub_1_3 .column_3" class="gt_row gt_right">0.0</td>
+<td headers="T1 (First) stub_1_3 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_4" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T1 (First) stub_1_4 .column_1" class="gt_row gt_right">0.300</td>
+<td headers="T1 (First) stub_1_4 .column_2" class="gt_row gt_right">0.450</td>
+<td headers="T1 (First) stub_1_4 .column_3" class="gt_row gt_right">0.500</td>
+<td headers="T1 (First) stub_1_4 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T2 (Early)">T2 (Early)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_5" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T2 (Early) stub_1_5 .column_1" class="gt_row gt_right">3.1 (2.1)</td>
+<td headers="T2 (Early) stub_1_5 .column_2" class="gt_row gt_right">0.4 (1.0)</td>
+<td headers="T2 (Early) stub_1_5 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T2 (Early) stub_1_5 .column_4" class="gt_row gt_right">3.5 (2.1)</td></tr>
+    <tr><th id="stub_1_6" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T2 (Early) stub_1_6 .column_1" class="gt_row gt_right">9.0 (6.5)</td>
+<td headers="T2 (Early) stub_1_6 .column_2" class="gt_row gt_right">1.5 (4.3)</td>
+<td headers="T2 (Early) stub_1_6 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T2 (Early) stub_1_6 .column_4" class="gt_row gt_right">10.5 (6.9)</td></tr>
+    <tr><th id="stub_1_7" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T2 (Early) stub_1_7 .column_1" class="gt_row gt_right">16.7</td>
+<td headers="T2 (Early) stub_1_7 .column_2" class="gt_row gt_right">8.3</td>
+<td headers="T2 (Early) stub_1_7 .column_3" class="gt_row gt_right">0.0</td>
+<td headers="T2 (Early) stub_1_7 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_8" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T2 (Early) stub_1_8 .column_1" class="gt_row gt_right">0.250</td>
+<td headers="T2 (Early) stub_1_8 .column_2" class="gt_row gt_right">0.300</td>
+<td headers="T2 (Early) stub_1_8 .column_3" class="gt_row gt_right">0.450</td>
+<td headers="T2 (Early) stub_1_8 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T3 (Late)">T3 (Late)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_9" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T3 (Late) stub_1_9 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T3 (Late) stub_1_9 .column_2" class="gt_row gt_right">2.2 (1.3)</td>
+<td headers="T3 (Late) stub_1_9 .column_3" class="gt_row gt_right">0.8 (1.2)</td>
+<td headers="T3 (Late) stub_1_9 .column_4" class="gt_row gt_right">3.0 (1.3)</td></tr>
+    <tr><th id="stub_1_10" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T3 (Late) stub_1_10 .column_1" class="gt_row gt_right">3.2 (0.9)</td>
+<td headers="T3 (Late) stub_1_10 .column_2" class="gt_row gt_right">11.8 (4.7)</td>
+<td headers="T3 (Late) stub_1_10 .column_3" class="gt_row gt_right">3.0 (4.6)</td>
+<td headers="T3 (Late) stub_1_10 .column_4" class="gt_row gt_right">18.0 (0.0)</td></tr>
+    <tr><th id="stub_1_11" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T3 (Late) stub_1_11 .column_1" class="gt_row gt_right">0.0</td>
+<td headers="T3 (Late) stub_1_11 .column_2" class="gt_row gt_right">83.3</td>
+<td headers="T3 (Late) stub_1_11 .column_3" class="gt_row gt_right">16.7</td>
+<td headers="T3 (Late) stub_1_11 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_12" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T3 (Late) stub_1_12 .column_1" class="gt_row gt_right">0.050</td>
+<td headers="T3 (Late) stub_1_12 .column_2" class="gt_row gt_right">0.170</td>
+<td headers="T3 (Late) stub_1_12 .column_3" class="gt_row gt_right">0.300</td>
+<td headers="T3 (Late) stub_1_12 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T4 (Last)">T4 (Last)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_13" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T4 (Last) stub_1_13 .column_1" class="gt_row gt_right">0.9 (0.8)</td>
+<td headers="T4 (Last) stub_1_13 .column_2" class="gt_row gt_right">1.5 (1.8)</td>
+<td headers="T4 (Last) stub_1_13 .column_3" class="gt_row gt_right">0.2 (0.6)</td>
+<td headers="T4 (Last) stub_1_13 .column_4" class="gt_row gt_right">2.7 (1.3)</td></tr>
+    <tr><th id="stub_1_14" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T4 (Last) stub_1_14 .column_1" class="gt_row gt_right">5.5 (2.5)</td>
+<td headers="T4 (Last) stub_1_14 .column_2" class="gt_row gt_right">6.5 (5.4)</td>
+<td headers="T4 (Last) stub_1_14 .column_3" class="gt_row gt_right">1.2 (3.5)</td>
+<td headers="T4 (Last) stub_1_14 .column_4" class="gt_row gt_right">13.2 (7.1)</td></tr>
+    <tr><th id="stub_1_15" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T4 (Last) stub_1_15 .column_1" class="gt_row gt_right">0.0</td>
+<td headers="T4 (Last) stub_1_15 .column_2" class="gt_row gt_right">58.3</td>
+<td headers="T4 (Last) stub_1_15 .column_3" class="gt_row gt_right">8.3</td>
+<td headers="T4 (Last) stub_1_15 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_16" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T4 (Last) stub_1_16 .column_1" class="gt_row gt_right">0.170</td>
+<td headers="T4 (Last) stub_1_16 .column_2" class="gt_row gt_right">0.200</td>
+<td headers="T4 (Last) stub_1_16 .column_3" class="gt_row gt_right">0.250</td>
+<td headers="T4 (Last) stub_1_16 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T5 (Safe)">T5 (Safe)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_17" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T5 (Safe) stub_1_17 .column_1" class="gt_row gt_right">0.1 (0.3)</td>
+<td headers="T5 (Safe) stub_1_17 .column_2" class="gt_row gt_right">0.4 (0.9)</td>
+<td headers="T5 (Safe) stub_1_17 .column_3" class="gt_row gt_right">1.0 (1.0)</td>
+<td headers="T5 (Safe) stub_1_17 .column_4" class="gt_row gt_right">1.5 (1.1)</td></tr>
+    <tr><th id="stub_1_18" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T5 (Safe) stub_1_18 .column_1" class="gt_row gt_right">3.2 (0.9)</td>
+<td headers="T5 (Safe) stub_1_18 .column_2" class="gt_row gt_right">6.8 (4.8)</td>
+<td headers="T5 (Safe) stub_1_18 .column_3" class="gt_row gt_right">8.0 (5.2)</td>
+<td headers="T5 (Safe) stub_1_18 .column_4" class="gt_row gt_right">18.0 (0.0)</td></tr>
+    <tr><th id="stub_1_19" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T5 (Safe) stub_1_19 .column_1" class="gt_row gt_right">0.0</td>
+<td headers="T5 (Safe) stub_1_19 .column_2" class="gt_row gt_right">25.0</td>
+<td headers="T5 (Safe) stub_1_19 .column_3" class="gt_row gt_right">75.0</td>
+<td headers="T5 (Safe) stub_1_19 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_20" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T5 (Safe) stub_1_20 .column_1" class="gt_row gt_right">0.040</td>
+<td headers="T5 (Safe) stub_1_20 .column_2" class="gt_row gt_right">0.060</td>
+<td headers="T5 (Safe) stub_1_20 .column_3" class="gt_row gt_right">0.080</td>
+<td headers="T5 (Safe) stub_1_20 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T6 (Toxic)">T6 (Toxic)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_21" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T6 (Toxic) stub_1_21 .column_1" class="gt_row gt_right">2.5 (1.2)</td>
+<td headers="T6 (Toxic) stub_1_21 .column_2" class="gt_row gt_right">0.8 (1.4)</td>
+<td headers="T6 (Toxic) stub_1_21 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T6 (Toxic) stub_1_21 .column_4" class="gt_row gt_right">3.2 (1.4)</td></tr>
+    <tr><th id="stub_1_22" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T6 (Toxic) stub_1_22 .column_1" class="gt_row gt_right">5.8 (3.5)</td>
+<td headers="T6 (Toxic) stub_1_22 .column_2" class="gt_row gt_right">2.0 (4.5)</td>
+<td headers="T6 (Toxic) stub_1_22 .column_3" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T6 (Toxic) stub_1_22 .column_4" class="gt_row gt_right">7.8 (5.9)</td></tr>
+    <tr><th id="stub_1_23" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T6 (Toxic) stub_1_23 .column_1" class="gt_row gt_right">8.3</td>
+<td headers="T6 (Toxic) stub_1_23 .column_2" class="gt_row gt_right">8.3</td>
+<td headers="T6 (Toxic) stub_1_23 .column_3" class="gt_row gt_right">0.0</td>
+<td headers="T6 (Toxic) stub_1_23 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_24" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T6 (Toxic) stub_1_24 .column_1" class="gt_row gt_right">0.450</td>
+<td headers="T6 (Toxic) stub_1_24 .column_2" class="gt_row gt_right">0.500</td>
+<td headers="T6 (Toxic) stub_1_24 .column_3" class="gt_row gt_right">0.550</td>
+<td headers="T6 (Toxic) stub_1_24 .column_4" class="gt_row gt_right">—</td></tr>
+  </tbody>
+  
+</table>
+</div><!--/html_preserve-->
+
+<!--html_preserve--><div id="uanrquhpiy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#uanrquhpiy table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#uanrquhpiy thead, #uanrquhpiy tbody, #uanrquhpiy tfoot, #uanrquhpiy tr, #uanrquhpiy td, #uanrquhpiy th {
+  border-style: none;
+}
+
+#uanrquhpiy p {
+  margin: 0;
+  padding: 0;
+}
+
+#uanrquhpiy .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#uanrquhpiy .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#uanrquhpiy .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#uanrquhpiy .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#uanrquhpiy .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#uanrquhpiy .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#uanrquhpiy .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#uanrquhpiy .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#uanrquhpiy .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#uanrquhpiy .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#uanrquhpiy .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#uanrquhpiy .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#uanrquhpiy .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#uanrquhpiy .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#uanrquhpiy .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#uanrquhpiy .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#uanrquhpiy .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#uanrquhpiy .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#uanrquhpiy .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#uanrquhpiy .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#uanrquhpiy .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#uanrquhpiy .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#uanrquhpiy .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#uanrquhpiy .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#uanrquhpiy .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#uanrquhpiy .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#uanrquhpiy .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#uanrquhpiy .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#uanrquhpiy .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#uanrquhpiy .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#uanrquhpiy .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#uanrquhpiy .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#uanrquhpiy .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#uanrquhpiy .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#uanrquhpiy .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#uanrquhpiy .gt_left {
+  text-align: left;
+}
+
+#uanrquhpiy .gt_center {
+  text-align: center;
+}
+
+#uanrquhpiy .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#uanrquhpiy .gt_font_normal {
+  font-weight: normal;
+}
+
+#uanrquhpiy .gt_font_bold {
+  font-weight: bold;
+}
+
+#uanrquhpiy .gt_font_italic {
+  font-style: italic;
+}
+
+#uanrquhpiy .gt_super {
+  font-size: 65%;
+}
+
+#uanrquhpiy .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#uanrquhpiy .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#uanrquhpiy .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#uanrquhpiy .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#uanrquhpiy .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#uanrquhpiy .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#uanrquhpiy .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#uanrquhpiy .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#uanrquhpiy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_heading">
+      <td colspan="5" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Merck-style per-dose operating characteristics</td>
+    </tr>
+    
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="a::stub"></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_1">400</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_2">SUM</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_3">STOP</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.column_4">MAX</th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T1 (First)">T1 (First)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_1" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T1 (First) stub_1_1 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T1 (First) stub_1_1 .column_2" class="gt_row gt_right">3.8 (1.6)</td>
+<td headers="T1 (First) stub_1_1 .column_3" class="gt_row gt_right">—</td>
+<td headers="T1 (First) stub_1_1 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_2" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T1 (First) stub_1_2 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T1 (First) stub_1_2 .column_2" class="gt_row gt_right">11.5 (7.2)</td>
+<td headers="T1 (First) stub_1_2 .column_3" class="gt_row gt_right">—</td>
+<td headers="T1 (First) stub_1_2 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_3" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T1 (First) stub_1_3 .column_1" class="gt_row gt_right">0.0</td>
+<td headers="T1 (First) stub_1_3 .column_2" class="gt_row gt_right">—</td>
+<td headers="T1 (First) stub_1_3 .column_3" class="gt_row gt_right">0.0</td>
+<td headers="T1 (First) stub_1_3 .column_4" class="gt_row gt_right">50.0</td></tr>
+    <tr><th id="stub_1_4" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T1 (First) stub_1_4 .column_1" class="gt_row gt_right">0.550</td>
+<td headers="T1 (First) stub_1_4 .column_2" class="gt_row gt_right">—</td>
+<td headers="T1 (First) stub_1_4 .column_3" class="gt_row gt_right">—</td>
+<td headers="T1 (First) stub_1_4 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T2 (Early)">T2 (Early)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_5" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T2 (Early) stub_1_5 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T2 (Early) stub_1_5 .column_2" class="gt_row gt_right">3.5 (2.1)</td>
+<td headers="T2 (Early) stub_1_5 .column_3" class="gt_row gt_right">—</td>
+<td headers="T2 (Early) stub_1_5 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_6" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T2 (Early) stub_1_6 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T2 (Early) stub_1_6 .column_2" class="gt_row gt_right">10.5 (6.9)</td>
+<td headers="T2 (Early) stub_1_6 .column_3" class="gt_row gt_right">—</td>
+<td headers="T2 (Early) stub_1_6 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_7" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T2 (Early) stub_1_7 .column_1" class="gt_row gt_right">0.0</td>
+<td headers="T2 (Early) stub_1_7 .column_2" class="gt_row gt_right">—</td>
+<td headers="T2 (Early) stub_1_7 .column_3" class="gt_row gt_right">0.0</td>
+<td headers="T2 (Early) stub_1_7 .column_4" class="gt_row gt_right">33.3</td></tr>
+    <tr><th id="stub_1_8" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T2 (Early) stub_1_8 .column_1" class="gt_row gt_right">0.500</td>
+<td headers="T2 (Early) stub_1_8 .column_2" class="gt_row gt_right">—</td>
+<td headers="T2 (Early) stub_1_8 .column_3" class="gt_row gt_right">—</td>
+<td headers="T2 (Early) stub_1_8 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T3 (Late)">T3 (Late)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_9" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T3 (Late) stub_1_9 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T3 (Late) stub_1_9 .column_2" class="gt_row gt_right">3.0 (1.3)</td>
+<td headers="T3 (Late) stub_1_9 .column_3" class="gt_row gt_right">—</td>
+<td headers="T3 (Late) stub_1_9 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_10" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T3 (Late) stub_1_10 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T3 (Late) stub_1_10 .column_2" class="gt_row gt_right">18.0 (0.0)</td>
+<td headers="T3 (Late) stub_1_10 .column_3" class="gt_row gt_right">—</td>
+<td headers="T3 (Late) stub_1_10 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_11" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T3 (Late) stub_1_11 .column_1" class="gt_row gt_right">0.0</td>
+<td headers="T3 (Late) stub_1_11 .column_2" class="gt_row gt_right">—</td>
+<td headers="T3 (Late) stub_1_11 .column_3" class="gt_row gt_right">0.0</td>
+<td headers="T3 (Late) stub_1_11 .column_4" class="gt_row gt_right">100.0</td></tr>
+    <tr><th id="stub_1_12" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T3 (Late) stub_1_12 .column_1" class="gt_row gt_right">0.450</td>
+<td headers="T3 (Late) stub_1_12 .column_2" class="gt_row gt_right">—</td>
+<td headers="T3 (Late) stub_1_12 .column_3" class="gt_row gt_right">—</td>
+<td headers="T3 (Late) stub_1_12 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T4 (Last)">T4 (Last)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_13" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T4 (Last) stub_1_13 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T4 (Last) stub_1_13 .column_2" class="gt_row gt_right">2.7 (1.3)</td>
+<td headers="T4 (Last) stub_1_13 .column_3" class="gt_row gt_right">—</td>
+<td headers="T4 (Last) stub_1_13 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_14" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T4 (Last) stub_1_14 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T4 (Last) stub_1_14 .column_2" class="gt_row gt_right">13.2 (7.1)</td>
+<td headers="T4 (Last) stub_1_14 .column_3" class="gt_row gt_right">—</td>
+<td headers="T4 (Last) stub_1_14 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_15" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T4 (Last) stub_1_15 .column_1" class="gt_row gt_right">0.0</td>
+<td headers="T4 (Last) stub_1_15 .column_2" class="gt_row gt_right">—</td>
+<td headers="T4 (Last) stub_1_15 .column_3" class="gt_row gt_right">0.0</td>
+<td headers="T4 (Last) stub_1_15 .column_4" class="gt_row gt_right">66.7</td></tr>
+    <tr><th id="stub_1_16" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T4 (Last) stub_1_16 .column_1" class="gt_row gt_right">0.300</td>
+<td headers="T4 (Last) stub_1_16 .column_2" class="gt_row gt_right">—</td>
+<td headers="T4 (Last) stub_1_16 .column_3" class="gt_row gt_right">—</td>
+<td headers="T4 (Last) stub_1_16 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T5 (Safe)">T5 (Safe)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_17" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T5 (Safe) stub_1_17 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T5 (Safe) stub_1_17 .column_2" class="gt_row gt_right">1.5 (1.1)</td>
+<td headers="T5 (Safe) stub_1_17 .column_3" class="gt_row gt_right">—</td>
+<td headers="T5 (Safe) stub_1_17 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_18" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T5 (Safe) stub_1_18 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T5 (Safe) stub_1_18 .column_2" class="gt_row gt_right">18.0 (0.0)</td>
+<td headers="T5 (Safe) stub_1_18 .column_3" class="gt_row gt_right">—</td>
+<td headers="T5 (Safe) stub_1_18 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_19" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T5 (Safe) stub_1_19 .column_1" class="gt_row gt_right">0.0</td>
+<td headers="T5 (Safe) stub_1_19 .column_2" class="gt_row gt_right">—</td>
+<td headers="T5 (Safe) stub_1_19 .column_3" class="gt_row gt_right">0.0</td>
+<td headers="T5 (Safe) stub_1_19 .column_4" class="gt_row gt_right">100.0</td></tr>
+    <tr><th id="stub_1_20" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T5 (Safe) stub_1_20 .column_1" class="gt_row gt_right">0.100</td>
+<td headers="T5 (Safe) stub_1_20 .column_2" class="gt_row gt_right">—</td>
+<td headers="T5 (Safe) stub_1_20 .column_3" class="gt_row gt_right">—</td>
+<td headers="T5 (Safe) stub_1_20 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr class="gt_group_heading_row">
+      <th colspan="5" class="gt_group_heading" scope="colgroup" id="T6 (Toxic)">T6 (Toxic)</th>
+    </tr>
+    <tr class="gt_row_group_first"><th id="stub_1_21" scope="row" class="gt_row gt_left gt_stub">Patients with DLTs, mean (SD)</th>
+<td headers="T6 (Toxic) stub_1_21 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T6 (Toxic) stub_1_21 .column_2" class="gt_row gt_right">3.2 (1.4)</td>
+<td headers="T6 (Toxic) stub_1_21 .column_3" class="gt_row gt_right">—</td>
+<td headers="T6 (Toxic) stub_1_21 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_22" scope="row" class="gt_row gt_left gt_stub">Patients, mean (SD)</th>
+<td headers="T6 (Toxic) stub_1_22 .column_1" class="gt_row gt_right">0.0 (0.0)</td>
+<td headers="T6 (Toxic) stub_1_22 .column_2" class="gt_row gt_right">7.8 (5.9)</td>
+<td headers="T6 (Toxic) stub_1_22 .column_3" class="gt_row gt_right">—</td>
+<td headers="T6 (Toxic) stub_1_22 .column_4" class="gt_row gt_right">—</td></tr>
+    <tr><th id="stub_1_23" scope="row" class="gt_row gt_left gt_stub">Dose selected:</th>
+<td headers="T6 (Toxic) stub_1_23 .column_1" class="gt_row gt_right">0.0</td>
+<td headers="T6 (Toxic) stub_1_23 .column_2" class="gt_row gt_right">—</td>
+<td headers="T6 (Toxic) stub_1_23 .column_3" class="gt_row gt_right">16.7</td>
+<td headers="T6 (Toxic) stub_1_23 .column_4" class="gt_row gt_right">16.7</td></tr>
+    <tr><th id="stub_1_24" scope="row" class="gt_row gt_left gt_stub">True P(DLT):</th>
+<td headers="T6 (Toxic) stub_1_24 .column_1" class="gt_row gt_right">0.600</td>
+<td headers="T6 (Toxic) stub_1_24 .column_2" class="gt_row gt_right">—</td>
+<td headers="T6 (Toxic) stub_1_24 .column_3" class="gt_row gt_right">—</td>
+<td headers="T6 (Toxic) stub_1_24 .column_4" class="gt_row gt_right">—</td></tr>
+  </tbody>
+  
+</table>
+</div><!--/html_preserve-->
+
+`report_transpose()` works on every reporting table type, independently of the
+rendering engine. It transposes a flat display table, combines multiple row
+identifiers with ` / `, and retains the unrounded source. Transposing twice
+returns that source unchanged. Row groups and spanners are flattened in the
+transposed view. For paginated tables, transpose the pages after splitting.
+
+
+``` r
+report_table(report_transpose(prior_table), format = report_format)
+```
+
+<!--html_preserve--><div id="voaubyqbww" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#voaubyqbww table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#voaubyqbww thead, #voaubyqbww tbody, #voaubyqbww tfoot, #voaubyqbww tr, #voaubyqbww td, #voaubyqbww th {
+  border-style: none;
+}
+
+#voaubyqbww p {
+  margin: 0;
+  padding: 0;
+}
+
+#voaubyqbww .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#voaubyqbww .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#voaubyqbww .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#voaubyqbww .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#voaubyqbww .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#voaubyqbww .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#voaubyqbww .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#voaubyqbww .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#voaubyqbww .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#voaubyqbww .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#voaubyqbww .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#voaubyqbww .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#voaubyqbww .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#voaubyqbww .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#voaubyqbww .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#voaubyqbww .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#voaubyqbww .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#voaubyqbww .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#voaubyqbww .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#voaubyqbww .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#voaubyqbww .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#voaubyqbww .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#voaubyqbww .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#voaubyqbww .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#voaubyqbww .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#voaubyqbww .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#voaubyqbww .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#voaubyqbww .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#voaubyqbww .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#voaubyqbww .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#voaubyqbww .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#voaubyqbww .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#voaubyqbww .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#voaubyqbww .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#voaubyqbww .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#voaubyqbww .gt_left {
+  text-align: left;
+}
+
+#voaubyqbww .gt_center {
+  text-align: center;
+}
+
+#voaubyqbww .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#voaubyqbww .gt_font_normal {
+  font-weight: normal;
+}
+
+#voaubyqbww .gt_font_bold {
+  font-weight: bold;
+}
+
+#voaubyqbww .gt_font_italic {
+  font-style: italic;
+}
+
+#voaubyqbww .gt_super {
+  font-size: 65%;
+}
+
+#voaubyqbww .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#voaubyqbww .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#voaubyqbww .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#voaubyqbww .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#voaubyqbww .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#voaubyqbww .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#voaubyqbww .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#voaubyqbww .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#voaubyqbww div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
     <tr class="gt_col_headings">
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="a::stub">Statistic</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="a.row_1">50</th>
@@ -6753,48 +7844,48 @@ report_table(report_transpose(prior_table), format = report_format)
     </tr>
   </thead>
   <tbody class="gt_table_body">
-    <tr><th id="stub_1_1" scope="row" class="gt_row gt_left gt_stub">p_[0,0.2)</th>
-<td headers="stub_1_1 .row_1" class="gt_row gt_right">0.882</td>
-<td headers="stub_1_1 .row_2" class="gt_row gt_right">0.768</td>
-<td headers="stub_1_1 .row_3" class="gt_row gt_right">0.296</td>
-<td headers="stub_1_1 .row_4" class="gt_row gt_right">0.006</td></tr>
-    <tr><th id="stub_1_2" scope="row" class="gt_row gt_left gt_stub">p_[0.2,0.35)</th>
-<td headers="stub_1_2 .row_1" class="gt_row gt_right">0.066</td>
-<td headers="stub_1_2 .row_2" class="gt_row gt_right">0.128</td>
-<td headers="stub_1_2 .row_3" class="gt_row gt_right">0.292</td>
-<td headers="stub_1_2 .row_4" class="gt_row gt_right">0.038</td></tr>
-    <tr><th id="stub_1_3" scope="row" class="gt_row gt_left gt_stub">p_[0.35,1]</th>
-<td headers="stub_1_3 .row_1" class="gt_row gt_right">0.052</td>
-<td headers="stub_1_3 .row_2" class="gt_row gt_right">0.104</td>
-<td headers="stub_1_3 .row_3" class="gt_row gt_right">0.412</td>
-<td headers="stub_1_3 .row_4" class="gt_row gt_right">0.956</td></tr>
-    <tr><th id="stub_1_4" scope="row" class="gt_row gt_left gt_stub">mean</th>
-<td headers="stub_1_4 .row_1" class="gt_row gt_right">0.068</td>
-<td headers="stub_1_4 .row_2" class="gt_row gt_right">0.124</td>
-<td headers="stub_1_4 .row_3" class="gt_row gt_right">0.329</td>
-<td headers="stub_1_4 .row_4" class="gt_row gt_right">0.765</td></tr>
-    <tr><th id="stub_1_5" scope="row" class="gt_row gt_left gt_stub">sd</th>
-<td headers="stub_1_5 .row_1" class="gt_row gt_right">0.129</td>
-<td headers="stub_1_5 .row_2" class="gt_row gt_right">0.163</td>
-<td headers="stub_1_5 .row_3" class="gt_row gt_right">0.183</td>
-<td headers="stub_1_5 .row_4" class="gt_row gt_right">0.199</td></tr>
-    <tr><th id="stub_1_6" scope="row" class="gt_row gt_left gt_stub">q2.5</th>
+    <tr><th id="stub_1_1" scope="row" class="gt_row gt_left gt_stub">[0-0.2)</th>
+<td headers="stub_1_1 .row_1" class="gt_row gt_right">0.868</td>
+<td headers="stub_1_1 .row_2" class="gt_row gt_right">0.774</td>
+<td headers="stub_1_1 .row_3" class="gt_row gt_right">0.348</td>
+<td headers="stub_1_1 .row_4" class="gt_row gt_right">0.014</td></tr>
+    <tr><th id="stub_1_2" scope="row" class="gt_row gt_left gt_stub">[0.2-0.35)</th>
+<td headers="stub_1_2 .row_1" class="gt_row gt_right">0.070</td>
+<td headers="stub_1_2 .row_2" class="gt_row gt_right">0.112</td>
+<td headers="stub_1_2 .row_3" class="gt_row gt_right">0.282</td>
+<td headers="stub_1_2 .row_4" class="gt_row gt_right">0.048</td></tr>
+    <tr><th id="stub_1_3" scope="row" class="gt_row gt_left gt_stub">[0.35-1]</th>
+<td headers="stub_1_3 .row_1" class="gt_row gt_right">0.062</td>
+<td headers="stub_1_3 .row_2" class="gt_row gt_right">0.114</td>
+<td headers="stub_1_3 .row_3" class="gt_row gt_right">0.370</td>
+<td headers="stub_1_3 .row_4" class="gt_row gt_right">0.938</td></tr>
+    <tr><th id="stub_1_4" scope="row" class="gt_row gt_left gt_stub">Mean</th>
+<td headers="stub_1_4 .row_1" class="gt_row gt_right">0.075</td>
+<td headers="stub_1_4 .row_2" class="gt_row gt_right">0.126</td>
+<td headers="stub_1_4 .row_3" class="gt_row gt_right">0.313</td>
+<td headers="stub_1_4 .row_4" class="gt_row gt_right">0.728</td></tr>
+    <tr><th id="stub_1_5" scope="row" class="gt_row gt_left gt_stub">SD</th>
+<td headers="stub_1_5 .row_1" class="gt_row gt_right">0.144</td>
+<td headers="stub_1_5 .row_2" class="gt_row gt_right">0.173</td>
+<td headers="stub_1_5 .row_3" class="gt_row gt_right">0.189</td>
+<td headers="stub_1_5 .row_4" class="gt_row gt_right">0.220</td></tr>
+    <tr><th id="stub_1_6" scope="row" class="gt_row gt_left gt_stub">2.5%</th>
 <td headers="stub_1_6 .row_1" class="gt_row gt_right">0.000</td>
 <td headers="stub_1_6 .row_2" class="gt_row gt_right">0.000</td>
-<td headers="stub_1_6 .row_3" class="gt_row gt_right">0.050</td>
-<td headers="stub_1_6 .row_4" class="gt_row gt_right">0.288</td></tr>
-    <tr><th id="stub_1_7" scope="row" class="gt_row gt_left gt_stub">q50</th>
-<td headers="stub_1_7 .row_1" class="gt_row gt_right">0.008</td>
-<td headers="stub_1_7 .row_2" class="gt_row gt_right">0.050</td>
-<td headers="stub_1_7 .row_3" class="gt_row gt_right">0.310</td>
-<td headers="stub_1_7 .row_4" class="gt_row gt_right">0.802</td></tr>
-    <tr><th id="stub_1_8" scope="row" class="gt_row gt_left gt_stub">q97.5</th>
-<td headers="stub_1_8 .row_1" class="gt_row gt_right">0.531</td>
-<td headers="stub_1_8 .row_2" class="gt_row gt_right">0.611</td>
-<td headers="stub_1_8 .row_3" class="gt_row gt_right">0.748</td>
+<td headers="stub_1_6 .row_3" class="gt_row gt_right">0.055</td>
+<td headers="stub_1_6 .row_4" class="gt_row gt_right">0.252</td></tr>
+    <tr><th id="stub_1_7" scope="row" class="gt_row gt_left gt_stub">50%</th>
+<td headers="stub_1_7 .row_1" class="gt_row gt_right">0.007</td>
+<td headers="stub_1_7 .row_2" class="gt_row gt_right">0.045</td>
+<td headers="stub_1_7 .row_3" class="gt_row gt_right">0.276</td>
+<td headers="stub_1_7 .row_4" class="gt_row gt_right">0.747</td></tr>
+    <tr><th id="stub_1_8" scope="row" class="gt_row gt_left gt_stub">97.5%</th>
+<td headers="stub_1_8 .row_1" class="gt_row gt_right">0.598</td>
+<td headers="stub_1_8 .row_2" class="gt_row gt_right">0.668</td>
+<td headers="stub_1_8 .row_3" class="gt_row gt_right">0.734</td>
 <td headers="stub_1_8 .row_4" class="gt_row gt_right">1.000</td></tr>
   </tbody>
-
+  
 </table>
 </div><!--/html_preserve-->
 
@@ -6812,3 +7903,98 @@ for (i in seq_along(parts)) {
   gt::gtsave(parts[[i]], sprintf("overview-%d.docx", i))
 }
 ```
+
+## Export reporting tables to Excel
+
+Excel export requires no changes to crmPack. After running the examples above,
+use `report_table(..., format = "data.frame")` to obtain flat tables with the
+configured layout, labels and formatted cell contents. The optional
+[writexl package](https://docs.ropensci.org/writexl/reference/write_xlsx.html)
+writes a named list of data frames as separate worksheets in one workbook.
+Install it separately with `install.packages("writexl")` if needed. The export
+chunks below are not evaluated automatically because they write files.
+
+
+``` r
+writexl::write_xlsx(
+  list(
+    Scenarios = report_table(truths, format = "data.frame", digits = 3),
+    Prior = report_table(prior_table, format = "data.frame", digits = 3),
+    Trial_realizations = report_table(
+      data_table,
+      format = "data.frame",
+      digits = 3,
+      probability_labels = c(
+        underdosing = "P(UDS)",
+        target = "P(TDS)",
+        overdose = "P(ODS)"
+      )
+    ),
+    Bayer_OC = report_table(bayer, format = "data.frame"),
+    BI_OC = report_table(bi, format = "data.frame"),
+    PMDA_OC = report_table(pmda, format = "data.frame"),
+    Merck_detail = report_table(merck, format = "data.frame")
+  ),
+  path = "reporting-tables.xlsx"
+)
+```
+
+This is a reading-oriented export: numeric display values are rounded strings,
+including combined cells such as mean (SD) and min–max. Row and column groups
+are flattened into identifiers or labels; workbook writers do not automatically
+translate the reporting metadata into merged spanners, titles or footnotes.
+HTML borders, colors and other gt styling are also absent from this flat export.
+
+For calculations in Excel, export the unrounded source data instead. Prior
+summaries and `tidy(truths)` already have ordinary numeric columns. OC tables
+store numeric components in a `value` list column, which must be expanded before
+writing with writexl. `tidyr::unnest_longer()` puts each component in its own row;
+`component` records component names or positions. This also handles multi-value
+cells such as mean/SD and ranges without parsing their formatted strings.
+
+
+``` r
+writexl::write_xlsx(
+  list(
+    Prior_numeric = as.data.frame(prior_table),
+    Scenarios_numeric = as.data.frame(tidy(truths)),
+    Overview_numeric = tidyr::unnest_longer(
+      as.data.frame(pmda),
+      col = value,
+      indices_to = "component"
+    ),
+    Detail_numeric = tidyr::unnest_longer(
+      as.data.frame(merck),
+      col = value,
+      indices_to = "component"
+    )
+  ),
+  path = "reporting-values.xlsx"
+)
+```
+
+### Styled Excel export with gtxlsx
+
+`gt::gtsave()` does not provide a built-in `.xlsx` export. The request is tracked
+in the open [gt issue #240: Export table as excel](https://github.com/rstudio/gt/issues/240).
+An alternative is [gtxlsx](https://github.com/JanMarvin/gtxlsx), which writes gt
+tables into `openxlsx2` workbooks. Its documented support includes titles,
+spanners, row groups, footnotes and styling. It can be used directly with
+`report_table(..., format = "gt")`, without changing crmPack. Install the optional
+packages separately with `install.packages(c("gt", "gtxlsx", "openxlsx2"))`.
+
+
+``` r
+excel_table <- report_table(bayer, format = "gt")
+excel_table <- gt::tab_options(excel_table, row_group.as_column = TRUE)
+workbook <- openxlsx2::wb_workbook()$add_worksheet("Bayer OC")
+workbook <- gtxlsx::wb_add_gt(workbook, excel_table, dims = "A1")
+openxlsx2::wb_save(workbook, file = "reporting-styled.xlsx", overwrite = TRUE)
+```
+
+Check the resulting workbook against the HTML for the particular layouts used.
+gtxlsx can preserve numeric cells and their Excel number formats when the gt
+source is numeric, but it cannot recover the separate numeric components of
+crmPack's preformatted OC strings such as mean (SD). Use the numeric export
+above when those components are needed for calculations. Features drawn as
+pictures, such as gt images and nanoplots, are not preserved as ordinary cells.
