@@ -73,6 +73,7 @@ Suggests:
     data.tree,
     DiagrammeR,
     ggmcmc,
+    gt,
     quarto (>= 1.4),
     rmarkdown,
     stringr,
@@ -102,6 +103,13 @@ Collate:
     'Data-class.R'
     'helpers_data.R'
     'Data-methods.R'
+    'McmcOptions-validity.R'
+    'McmcOptions-class.R'
+    'McmcOptions-methods.R'
+    'Samples-validity.R'
+    'Samples-class.R'
+    'DataScenario-class.R'
+    'DataScenario-methods.R'
     'ModelParams-validity.R'
     'ModelParams-class.R'
     'Model-validity.R'
@@ -111,11 +119,6 @@ Collate:
     'TwoDrugsCombo-class.R'
     'Design-validity.R'
     'Design-class.R'
-    'McmcOptions-validity.R'
-    'McmcOptions-class.R'
-    'McmcOptions-methods.R'
-    'Samples-validity.R'
-    'Samples-class.R'
     'logger.R'
     'helpers_covr.R'
     'mcmc.R'
@@ -130,9 +133,14 @@ Collate:
     'HierarchicalDesign-validity.R'
     'HierarchicalDesign-class.R'
     'HierarchicalDesign-methods.R'
+    'OCStat.R'
     'fromQuantiles.R'
     'Samples-methods.R'
     'Simulations-methods.R'
+    'SimulationsSummaryList-class.R'
+    'SimulationsSummaryList-methods.R'
+    'ToxicityScenarios-class.R'
+    'ToxicityScenarios-methods.R'
     'crmPack-package.R'
     'helpers_backfill.R'
     'helpers_design.R'
@@ -151,6 +159,14 @@ Collate:
     'helpers_model.R'
     'helpers_samples.R'
     'helpers_simulations.R'
+    'report_data_scenarios.R'
+    'report_oc_detail.R'
+    'report_oc_overview.R'
+    'report_paginate.R'
+    'report_prob_summary.R'
+    'report_simulations.R'
+    'report_table.R'
+    'report_transpose.R'
     'utils-pipe.R'
     'utils.R'
 Config/roxygen2/version: 8.1.2

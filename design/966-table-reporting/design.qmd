@@ -181,13 +181,13 @@ object that can be tabulated, plotted, and used to drive the per-scenario
 ```{r}
 #| eval: false
 ToxicityScenarios(
-  scenarios = list(
-    # named list of truth functions,
-    "T1 (First)" = function(dose, ...) ..., # e.g. from probFunction()
-    "T5 (Safe)" = probFunction(model, alpha0 = -3, alpha1 = 1)
-  ),
-  dose_grid = emptydata@doseGrid,
-  target = c(0.2, 0.35) # optional target toxicity interval
+    scenarios = list(
+        # named list of truth functions,
+        "T1 (First)" = function(dose, ...) ..., # e.g. from probFunction()
+        "T5 (Safe)" = probFunction(model, alpha0 = -3, alpha1 = 1)
+    ),
+    dose_grid = emptydata@doseGrid,
+    target = c(0.2, 0.35) # optional target toxicity interval
 )
 ```
 
@@ -209,6 +209,32 @@ For dose *combinations* (`ComboSimulations` world), the same class can later be
 extended (`dose_grid` as a matrix / `DataCombo` grid, doses labelled
 "d1 + d2"); the tidy format simply gains the second dose column. This is out of
 scope for the first iteration but the tidy column naming should anticipate it.
+
+### Implemented single-agent example
+
+```{r}
+#| eval: false
+truths <- ToxicityScenarios(
+    scenarios = list(
+        "Low toxicity" = function(dose) plogis(-4 + log1p(dose)),
+        "High toxicity" = function(dose) plogis(-2 + log1p(dose))
+    ),
+    dose_grid = c(5, 10, 20, 40),
+    target = c(0.2, 0.35)
+)
+tidy(truths) # unrounded scenario / dose / prob tibble
+plot(truths)
+report_table(truths, format = "kable", digits = 2)
+report_table(tidy(truths), format = "gt", digits = 2)
+# Bare truths or tidy(truths) in a Quarto chunk render as markdown tables.
+```
+
+The dose grid must be finite, non-negative, and strictly increasing. Each
+uniquely named truth function must return one probability per dose; validation
+identifies failing scenarios by name. The optional target is an increasing
+pair in `[0, 1]`. `report_table()` defaults to the always-available kable path;
+`format = "gt"` requires the suggested `gt` package. The shared generic is
+introduced here; other reporting classes and pagination remain for later steps.
 
 ## Storing the truth on the simulation objects
 
@@ -296,28 +322,28 @@ objects produced by `scenario()`:
 ```{r}
 #| eval: false
 hypothetical_results <- list(
-  "1 (3 patients, 0 DLTs)" = scenario(
-    design,
-    data = data_scenario_1,
-    mcmcOptions = options
-  ),
-  "2 (3 patients, 1 DLT)" = scenario(
-    design,
-    data = data_scenario_2,
-    mcmcOptions = options
-  )
+    "1 (3 patients, 0 DLTs)" = scenario(
+        design,
+        data = data_scenario_1,
+        mcmcOptions = options
+    ),
+    "2 (3 patients, 1 DLT)" = scenario(
+        design,
+        data = data_scenario_2,
+        mcmcOptions = options
+    )
 )
 
 report_data_scenarios(
-  hypothetical_results,
-  # For a NextBest rule that returns all three categories:
-  probabilities = c("underdosing", "target", "overdose"),
-  probability_labels = c(
-    underdosing = "P(UDS)",
-    target = "P(TDS)",
-    overdose = "P(ODS)"
-  ),
-  format = c("tibble", "gt", "kable") # default "tibble"
+    hypothetical_results,
+    # For a NextBest rule that returns all three categories:
+    probabilities = c("underdosing", "target", "overdose"),
+    probability_labels = c(
+        underdosing = "P(UDS)",
+        target = "P(TDS)",
+        overdose = "P(ODS)"
+    ),
+    format = c("tibble", "gt", "kable") # default "tibble"
 )
 ```
 
@@ -351,6 +377,27 @@ results, historical and not-yet-open arms are retained and their state is taken
 from `result@stop` and `result@stop_reason` rather than inferred from missing
 dose values.
 
+### Implemented reporting example
+
+```{r}
+#| eval: false
+result <- scenario(design, data_scenario_1, options)
+result@next_dose$overall
+tidy(result)
+report_data_scenarios(list("Snapshot 1" = result))
+report_data_scenarios(result, format = "kable", dose_digits = 1)
+report_table(tidy(result),
+    format = "gt",
+    probability_labels = c(overdose = "P(ODS)")
+)
+```
+
+Dose list-columns have paired `*_display` columns. Supply `drug_names`, `units`,
+`dose_digits`, and `separator` through `tidy()` or `report_data_scenarios()` to
+control those labels; `column_labels` and `probability_labels` customize the
+rendered column headers. For hierarchical results, replace `$overall` in the
+slot accessor with the arm name.
+
 ## Decision probabilities and stopping
 
 For each arm, the reporting function extracts probabilities from
@@ -380,7 +427,8 @@ The `gt` renderer uses the screenshot's structure: row groups for scenarios,
 arm rows within scenarios, an **Observed data** spanner over dose/patient/DLT
 counts, and an **Interval probabilities of proposed next dose** spanner. When
 an arm contains observations at more than one dose, the decision cells are
-row-spanned in `gt` and displayed only on the first arm row in `kable`. The
+displayed only on the first arm row in both renderers. Native vertical cell
+spanning is deferred to rendering/export polish (step 9). The
 classed tibble has a `knit_print()` method delegating to `report_table()`, so
 the default tibble result can be placed directly in a Quarto chunk. Calling
 `report_data_scenarios(..., format = "gt")` or `"kable"` renders immediately.
@@ -405,13 +453,13 @@ New exported function:
 ```{r}
 #| eval: false
 report_prob_summary(
-  samples,
-  model,
-  data,
-  quantiles = c(0.025, 0.5, 0.975), # arbitrary quantiles
-  mean = TRUE,
-  sd = TRUE,
-  intervals = c(0, 0.16, 0.33, 1) # optional: P(prob in [a, b)) columns
+    samples,
+    model,
+    data,
+    quantiles = c(0.025, 0.5, 0.975), # arbitrary quantiles
+    mean = TRUE,
+    sd = TRUE,
+    intervals = c(0, 0.16, 0.33, 1) # optional: P(prob in [a, b)) columns
 )
 ```
 
@@ -455,6 +503,31 @@ curves (Bayer "Prior random draws plot" / "Figure 10-3"). Returns a `ggplot`.
 A separate function (rather than a `type = "draws"` option on
 `plot(samples, model, data)`) keeps the existing plot signature untouched and
 the new functionality easy to discover.
+
+### Implemented usage
+
+```{r}
+#| eval: false
+prior_summary <- report_prob_summary(
+    samples, model, empty_data,
+    intervals = c(0, 0.16, 0.33, 1)
+)
+report_table(prior_summary, format = "kable", digits = 3)
+report_table(prior_summary, format = "gt")
+plot(samples, model, empty_data,
+    statistic = "median", level = 0.9,
+    target = c(0.2, 0.35)
+)
+plot_prior_draws(samples, model, empty_data, n = 100, seed = 42)
+```
+
+These functions support single-agent models returning one toxicity probability
+per sample and dose. For hierarchical models, supply an arm's samples, model,
+and data. Draws are sampled without replacement, so `n` must not exceed the
+available sample count. A supplied seed preserves the caller's RNG state.
+The fit plot retains its existing central curve and dashed credible limits by
+default. The `gt` summary groups quantiles and interval probabilities under
+spanners; the kable renderer produces a plain pipe table.
 
 # Topic 4: Operating characteristics
 
@@ -503,12 +576,12 @@ S3) object:
 ```{r}
 #| eval: false
 OCStat(
-  label = "Mean number of patients", # row label (programmatic)
-  fun = function(sims, summary, scenario) {
-    # returns numeric vector
-    mean(summary@n_obs)
-  },
-  format = "%.1f" # sprintf or function
+    label = "Mean number of patients", # row label (programmatic)
+    fun = function(sims, summary, scenario) {
+        # returns numeric vector
+        mean(summary@n_obs)
+    },
+    format = "%.1f" # sprintf or function
 )
 ```
 
@@ -532,28 +605,83 @@ Users mix built-in names and custom `OCStat` objects in one `stats = list(...)`
 argument, and can relabel any row (`label` override), which fulfils the
 "add/remove statistics" and "programmatic headers/labels" requirements.
 
+### Implemented registry and summary collection
+
+`SimulationsSummaryList()` accepts named simulation arguments or one named list.
+It retains the simulations and caches `summary()` once per scenario, with the
+shared target and each simulation's stored truth. The initial implementation
+supports single-agent binary-toxicity `GeneralSimulations`, `Simulations`, and
+`DASimulations`; combination, hierarchical, pseudo and dual results are deferred.
+
+```{r}
+#| eval: false
+oc_summary <- SimulationsSummaryList(
+    "Scenario 1" = sims1, "Scenario 2" = sims2,
+    target = c(0.2, 0.35)
+)
+registry <- oc_stat_registry(oc_summary, sd = TRUE, quantiles = c(0.1, 0.9))
+names(registry)
+registry$n_pat_mean_sd$label <- "Total patients, mean (SD)"
+stat <- registry$n_pat_mean_sd
+values <- stat$fun(
+    oc_summary@simulations[[1]], oc_summary@summaries[[1]],
+    "Scenario 1"
+)
+# The later assembly layer applies stat$format to these numeric components.
+```
+
+`OCStat` is an S3 list with `label`, `fun`, and `format`. Its function returns a
+numeric vector for one cell (for example, mean and SD), or a uniquely named list
+of numeric vectors for multiple rows (for example, per-dose counts). A format
+string consumes the vector components as successive `sprintf()` arguments; a
+format function consumes the vector and returns one string. Raw numeric values
+remain available independently of display formatting. Scalar numeric derived
+statistics become registry candidates named `additional:<name>`; missing values
+propagate, and a candidate unavailable in a scenario yields `NA`.
+
+Default stopping categories now apply to `report_stop_reasons()` too:
+`StoppingLowestDoseHSRBeta` maps to **Toxicity**, `StoppingMinPatients` and
+`StoppingMinCohorts` to **Max patients**, and other bundled rules to **Other**.
+A missing dose alone does not establish toxicity; wrappers and composite rules
+also remain **Other**. Unknown classes and reports without class metadata keep
+their individual labels. Supply explicit `stop_categories` to override defaults,
+or `list()` for individual rules, and give rules readable `report_label`s.
+Categories count the union of rule activations in each trial. These may overlap
+and may include minimum-size gates within composite rules, so they do not
+establish mutually exclusive causes of termination. In particular, the maximum
+patients percentage does not itself mean that no MTD was recommended; use the
+MTD classification separately. Missing class metadata yields `NA` for default
+category statistics when the category cannot be identified.
+
+Per-dose selection includes all grid doses and no recommendation. A selection
+at the highest dose is not automatically called "highest dose safe"; a separate
+rule-based definition is needed before adding that special column. Duration
+uses recorded `DASimulations@trial_duration` values in their original units;
+other simulations yield unavailable duration rather than a cohort-based proxy.
+Overview assembly and rendering are implemented below; detail tables remain step 8.
+
 ## Overview table (PMDA-style, scenarios as columns)
 
 ```{r}
 #| eval: false
 oc_summary <- SimulationsSummaryList(
-  "Sc. 1 (DL1 toxic)" = sims1, # named Simulations arguments; each carries
-  "Sc. 2 (MTD = DL1)" = sims2, # its truth in the stored slot
-  target = c(0.2, 0.35),
-  stop_categories = NULL # NULL -> PMDA-style defaults (see above)
+    "Sc. 1 (DL1 toxic)" = sims1, # named Simulations arguments; each carries
+    "Sc. 2 (MTD = DL1)" = sims2, # its truth in the stored slot
+    target = c(0.2, 0.35),
+    stop_categories = NULL # NULL -> PMDA-style defaults (see above)
 )
 
 report_oc_overview(
-  oc_summary,
-  stats = c(
-    "n_pat_mean",
-    "n_dlt_mean",
-    "prop_stop_tox",
-    "prop_mtd_correct",
-    "prop_stop_max_patients",
-    "prop_mtd_over"
-  ),
-  format = c("tibble", "gt", "kable") # default "tibble"
+    oc_summary,
+    stats = c(
+        "n_pat_mean",
+        "n_dlt_mean",
+        "prop_stop_tox",
+        "prop_mtd_correct",
+        "prop_stop_max_patients",
+        "prop_mtd_over"
+    ),
+    format = c("tibble", "gt", "kable") # default "tibble"
 )
 ```
 
@@ -574,17 +702,66 @@ report_oc_overview(
   skeleton gains an `arm` column and the gt renderer nests
   scenario → arm spanners. Designed for now, implemented as a follow-up.
 
+### Implemented overview usage
+
+```{r}
+#| eval: false
+custom <- OCStat(
+    label = "Number of simulated trials",
+    fun = function(sims, summary, scenario) summary@nsim,
+    format = "%.0f"
+)
+overview <- report_oc_overview(
+    oc_summary,
+    stats = list("n_pat_mean_sd", "prop_mtd_correct", trials = custom),
+    labels = c(n_pat_mean_sd = "Patients, mean (SD)"),
+    scenario_labels = c("Sc. 1 (DL1 toxic)" = "Scenario 1"),
+    title = "Operating characteristics",
+    spanner = "Simulation results (target: 20-35%)"
+)
+report_table(overview, format = "kable")
+report_table(overview, format = "gt")
+# Or render directly with report_oc_overview(..., format = "kable" / "gt").
+```
+
+The default statistics are the six PMDA-style entries in the example above.
+`stats` also accepts scalar derived candidates such as `"additional:score"`.
+Optional names in `stats` assign stable statistic IDs, allowing repeated
+built-ins with different labels. Unnamed custom statistics receive IDs
+`custom1`, `custom2`, etc., using their position in `stats`.
+
+The long `tbl_OCOverview` skeleton contains `scenario`, `stat`, `label`,
+`value`, and `formatted`. `value` is a list-column of unrounded numeric vectors,
+so mean/SD and quantile components survive independently of their formatting.
+Multi-row statistics receive IDs `<statistic ID>::<row name>` and align across
+scenarios by name, in order of first appearance. The union of rows is retained;
+unavailable rows get `NA` and render as an em dash. An entirely missing scalar
+result may stand in for an unavailable multi-row statistic, but other mixtures
+of scalar and multi-row results are rejected. Missing components in an existing
+cell keep the statistic's own formatting (for example, `"1.0 (NA)"`).
+
+`labels` can override a statistic's label (the prefix for multiple rows) or an
+individual expanded row ID. `scenario_labels` changes display headers without
+changing scenario keys. Title, spanner, scenario headers, and row order are
+stored as tibble metadata; `report_table()` can override the headings later and
+renders stored cells without recalculating statistics. Reordering the skeleton
+does not change cell pairing or the configured display order. Duplicate cells,
+incomplete scenario/statistic grids, and inconsistent row labels are rejected.
+The gt renderer spans all scenario columns; pipe markdown combines the title
+and spanner in its caption because it cannot span cells. Bare overview tibbles
+in Quarto or R Markdown render through `knit_print()` using kable.
+
 ## Detail table (per-dose, scenarios as row groups)
 
 ```{r}
 #| eval: false
 report_oc_detail(
-  oc_summary,
-  stats = c("n_dlt_per_dose", "n_pat_per_dose", "prop_selected", "true_prob"),
-  sd = FALSE, # TRUE -> "mean (sd)" cells
-  sum_column = TRUE, # SUM only for patient-count rows
-  stop_columns = TRUE, # STOP / MAX columns only for the probability row
-  format = c("tibble", "gt", "kable")
+    oc_summary,
+    stats = c("n_dlt_per_dose", "n_pat_per_dose", "prop_selected", "true_prob"),
+    sd = FALSE, # TRUE -> "mean (sd)" cells
+    sum_column = TRUE, # SUM only for patient-count rows
+    stop_columns = TRUE, # STOP / MAX columns only for the probability row
+    format = c("tibble", "gt", "kable")
 )
 ```
 
@@ -593,6 +770,61 @@ where applicable), row groups are the scenarios, rows within each group are
 the selected per-dose statistics including the true P(DLT) row (evaluated from
 the stored `truth` slots).
 
+
+- SUM is only shown for only for rows regarding number of patients  (first two rows for each scenario)
+- STOP is early termination due to toxicity (only the probability row)
+- MAX is the max number of patients reached (only the probability row)
+
+
+### Implemented detail usage
+
+```{r}
+#| eval: false
+detail <- report_oc_detail(
+    oc_summary,
+    sd = TRUE,
+    labels = c(n_dlt_per_dose = "Patients with DLTs", n_pat_per_dose = "Patients"),
+    column_labels = c(SUM = "Total"),
+    title = "Per-dose simulation results"
+)
+report_table(detail, format = "kable")
+report_table(detail, format = "gt")
+```
+
+SUM is populated only for the two count statistics, using per-trial total
+patients or total patients with DLTs. With `sd = TRUE`, its SD is computed from
+those trial totals, not by adding dose-level SDs. STOP and MAX are populated
+only for `prop_selected` (also available as `dose_selection`): they use the
+configured **Toxicity** and **Max patients** categories from the collection,
+matching `prop_stop_tox` and `prop_stop_max_patients` in the overview registry.
+The stopping metadata record terminal rule activations; categories count the
+union of their rules and can overlap each other and dose recommendations.
+Accordingly, the probability row is not a partition that necessarily sums to
+100%. A missing recommendation alone is not evidence of toxicity stopping, and
+selecting the highest dose does not imply that maximum sample size was reached.
+When stopping metadata are unavailable, STOP/MAX remain missing.
+
+The `tbl_OCDetail` skeleton contains `scenario`, `stat`, `label`, `dose`,
+`column`, `value`, and `formatted`. Dose is numeric and missing for SUM/STOP/MAX;
+`column` is a stable character key. `value` retains unrounded numeric vectors,
+including mean/SD pairs. Dose columns use the sorted union of scenario grids;
+a dose absent from a scenario is missing rather than zero. All statistic and
+scenario combinations include all columns; inapplicable cells render as em
+dashes. Both special-column sets can be disabled with `sum_column = FALSE`
+and `stop_columns = FALSE`.
+
+The supported registry entries are `n_dlt_per_dose`, `n_pat_per_dose`,
+`prop_selected` / `dose_selection`, and `true_prob`. Custom `OCStat` functions
+can provide a named list of numeric vectors keyed by dose on each scenario's
+grid; omitted doses remain missing, and an entirely missing numeric vector
+marks an unavailable statistic. Optional names in `stats` assign stable row
+IDs. `labels`, `scenario_labels`, and `column_labels` change display text
+without changing keys. SUM/STOP/MAX are supplied only for their corresponding
+built-in statistics. Rendering consumes stored formatted cells without
+recalculating statistics, and reordering the skeleton preserves pairing and
+configured order. gt uses native scenario row groups; pipe markdown includes a
+Scenario column. Bare detail tibbles render through `knit_print()` using kable.
+
 ## Plots
 
 Mostly re-uses existing machinery, generalized to multiple scenarios:
@@ -600,6 +832,24 @@ Mostly re-uses existing machinery, generalized to multiple scenarios:
 - `plot(oc_summary, type = "doseSelected")` and `type = "nPatients"` — per-dose
   barplots as today, but faceted by scenario (`facet_wrap(~ scenario)`).
 - Existing single-`Simulations` plots stay untouched.
+
+### Implemented scenario-faceted plots
+
+```{r}
+#| eval: false
+plot(oc_summary, type = "doseSelected", ncol = 2)
+plot(oc_summary, type = "nPatients", scales = "free_x", axis_text_angle = 0)
+```
+
+Each call returns one ggplot with panels in scenario order. `doseSelected`
+shows percentages of all trials, including unvisited grid doses and a **None**
+category for trials without a recommendation. `nPatients` shows mean patients
+per dose across all trials (including zero counts and placebo). The plot's data
+retain original scenario keys, numeric doses, and unrounded values.
+`scenario_labels` relabels facet strips without merging scenarios. The default
+axes share the sorted dose union; `scales = "free_x"` uses each scenario's own
+grid, with a shared y-axis for comparison. These methods reuse the reporting
+accessors and do not recompute summaries or change existing simulation plots.
 
 # Rendering and export layer
 
@@ -620,10 +870,34 @@ report_table(x, format = c("gt", "kable"), ...)
 - **Markdown**: `format = "kable"` emits pipe-table markdown using only
   existing Imports.
 - **Pagination**: a helper `report_paginate(x, max_cols = 6, keep = "label")`
-  splits a wide table into a list of tables repeating the row-label column(s);
-  `report_table()` accepts the list and emits the parts in sequence. This
+  splits a wide table into a list of tables repeating the identifier column(s).
+  `max_cols` counts all rendered columns, including identifiers; `keep` can
+  repeat extra columns by their original keys. `report_table()` accepts the
+  list and knitr emits the parts in sequence. Physical page breaks depend on
+  the document layout. This
   covers "automatic page/table breaks if there are too many columns" for both
   many-scenario overview tables and many-dose detail tables.
+
+### Implemented rendering and export usage
+
+All current reporting table classes support `report_paginate()`, including
+probability summaries and hypothetical data scenarios. It returns a
+`report_tables` list of classed skeletons with stored values and layout metadata.
+Both the skeleton list and `report_table(pages)` render consecutively in knitr.
+For gt output, `report_table(pages, format = "gt")` returns a list of gt tables;
+export each part separately with `gt::gtsave()`. Word export needs `rmarkdown`
+and Pandoc in addition to gt. Bare reporting objects use portable pipe markdown
+in Word reports. The existing "Describing crmPack Objects" vignette documents
+these paths; the end-to-end "Reporting simulation results" vignette covers these alongside
+the simulation workflow.
+
+```{r}
+#| eval: false
+pages <- report_paginate(overview, max_cols = 4)
+report_table(pages)
+report_table(report_paginate(detail, max_cols = 6, keep = c("label", "SUM")))
+report_table(overview, format = "gt") |> gt::gtsave("overview.docx")
+```
 
 # Dependencies
 
@@ -640,31 +914,38 @@ report_table(x, format = c("gt", "kable"), ...)
 Sliced so that each step is an independently reviewable PR with tests
 (testthat + vdiffr for plots, snapshot tests for kable/gt output):
 
-1. **Store the truth**: add the `truth` slot to `GeneralSimulations`,
+1. Done: **Store the truth**: add the `truth` slot to `GeneralSimulations`,
    populate it in all `simulate()` methods, make the `truth` argument of
    `summary()` optional (defaulting to the stored slot), and record the
    stopping rule classes in the `stop_report` assembly (for the default
    `stop_categories`).
-2. **Data-layer accessors**: factor per-dose selection %, patients/DLTs per
+2. Done: **Data-layer accessors**: factor per-dose selection %, patients/DLTs per
    dose, stop-report percentages, sample-size summaries, and MTD
    classification out of `show`/`plot` into exported, documented, tested
    `report_*` functions returning tibbles. Refactor `show`/`plot` to use them
    (no behavior change).
-3. **`ToxicityScenarios`** class + `tidy`/`plot`/table methods.
-4. **`DataScenario`** return class for `scenario()`, plus
+3. Done: **`ToxicityScenarios`** class + `tidy`/`plot`/table methods.
+4. Done: **`DataScenario`** return class for `scenario()`, plus
    `report_data_scenarios()` and `tbl_DataScenario`/`tbl_DataScenarios` methods,
    including single-agent, combination, and hierarchical result flattening.
-5. **`report_prob_summary()`** + prior plot extensions (`target` overlay,
+5. Done: **`report_prob_summary()`** + prior plot extensions (`target` overlay,
    `statistic`/`level` options) + `plot_prior_draws()`.
-6. **Statistics registry + `SimulationsSummaryList`** (`OCStat`, built-in
+6. Done: **Statistics registry + `SimulationsSummaryList`** (`OCStat`, built-in
    registry, PMDA-style default `stop_categories`).
-7. **`report_oc_overview()`** table (tibble + kable + gt formats, programmatic
+7. Done: **`report_oc_overview()`** table (tibble + kable + gt formats, programmatic
    spanner/title).
-8. **`report_oc_detail()`** + scenario-faceted summary plots.
-9. **Rendering/export polish**: `report_table()` generic, `knit_print`
+8. Done: **`report_oc_detail()`** + scenario-faceted summary plots.
+9. Done: **Rendering/export polish**: `report_table()` generic, `knit_print`
    methods, `report_paginate()`, Word-export documentation.
-10. **Vignette** "Reporting simulation results" reproducing the hypothetical
-    data-scenario, Bayer, BI, Merck, and PMDA example tables end-to-end.
+10. Done: Implemented for available APIs: **Vignette** "Reporting simulation results"
+    (`vignettes/reporting-simulation-results.Rmd.orig`, with precomputed `.Rmd`)
+    covers hypothetical data scenarios and Bayer, BI, Merck, and PMDA-style
+    examples end-to-end. `table-discussion-review.qmd` follows the PDF chapter
+    order for sponsor review and is excluded from the package with `design/`.
+    Unavailable layouts and plots are flagged for separate work: hierarchical
+    OC arm columns, combination truth/prior tables, the native BI row layout,
+    paired mean/range cells, highest-dose-safe outcomes, and cohort-scaled
+    duration summaries.
 
 Extensions explicitly deferred (but anticipated in the tidy column layout):
 combo dose grids in true `ToxicityScenarios` and operating-characteristics
@@ -672,3 +953,44 @@ tables, arm sub-columns for `HierarchicalSimulations`, pseudo/dual simulation
 specifics (efficacy columns), `DASimulations` duration statistics beyond
 mean/SD. Combination and hierarchical `scenario()` results are already in
 scope for the hypothetical data-scenario table described in Topic 2.
+
+
+# Follow-up checklist from the table discussion
+
+Completed in the reporting follow-up:
+
+- [x] Bayer operating-characteristics row sections via `row_groups`, rendered
+  as native gt row groups (or a Group column in markdown).
+- [x] Bayer stopping reasons retain the supplied `report_label` values when
+  `stop_categories = list()` is used; PMDA category unions remain independent.
+- [x] Scenario-faceted per-dose patient boxplots and violins via
+  `plot(oc, type = "nPatients", plot_type = "boxplot" / "violin")`.
+- [x] BI prior-table spanners and PDF column order: interval probabilities,
+  mean, SD, quantiles.
+- [x] Hypothetical-data spanners and directly calculated underdose probabilities
+  for single-agent and combination `NextBestNCRM` evaluations.
+- [x] General `report_transpose()` for all reporting tables, retaining the source
+  and supporting both gt and markdown output.
+- [x] Merck detail-table scenario subsections through native gt row groups.
+- [x] Styled HTML examples with gt, retaining markdown fallback when unavailable.
+
+Flagged for later, requiring separate implementation or study inputs:
+
+- [ ] Arm-specific OC results and hierarchical arm subcolumns/rows.
+- [ ] Combination dose grids and arm-specific true-toxicity scenario tables.
+- [ ] Multi-arm/combination prior-summary tables matching BI Tables 9–10.
+- [ ] The exact BI two-arm hypothetical-data example (the reporter supports
+  hierarchical/combination results; a corresponding study setup is still needed).
+- [ ] BI paired mean (min–max) cells; current means and ranges are separate.
+- [ ] Rule-defined "highest planned dose safe" classification, including its
+  interpretation as a correct outcome when all planned doses are below target.
+- [ ] The Bayer example's five specific stopping rules (requires a study design
+  implementing them; the vignette uses its own explicitly labeled rules).
+- [ ] Cohort-scaled duration and duration min/max/quantiles; current duration
+  mean/SD requires recorded `DASimulations` durations in their original units.
+- [ ] Built-in above-target min/max and quantile entries (currently illustrated
+  with custom `OCStat` objects).
+- [ ] Plot comparisons across designs (such as BOIN versus CRM) and the PDF's
+  true-toxicity annotation strip.
+- [ ] Mutually exclusive terminal-outcome conventions for STOP/MAX/selection;
+  current stopping columns count possibly overlapping rule activations.

@@ -108,7 +108,7 @@ test_that("trial survival counts trials reaching each patient", {
   expect_equal(survival$scales$get_scales("y")$limits, c(0, 1))
   expect_equal(
     survival$scales$get_scales("y")$labels(c(0, 0.5, 1)),
-    c("0%", "50%", "100%")
+    c(0, 50, 100)
   )
   expect_equal(survival$scales$get_scales("x")$breaks, c(2L, 4L))
   expect_equal(survival$layers[[1L]]$geom_params$direction, "vh")
@@ -616,7 +616,7 @@ test_that("summary-GeneralSimulations fails gracefully with bad input", {
   myTruth <- function(x) plogis(x)
 
   # Test that missing truth function fails.
-  expect_error(summary(mySims), "\"truth\" is missing")
+  expect_error(summary(mySims), "No truth is stored")
 
   # Test ranges of target interval errors.
   expect_error(
@@ -800,6 +800,8 @@ test_that("summary-ComboSimulations works correctly", {
     }
   }
 
+  expect_error(summary(mySims), "No truth is stored")
+  mySims@truth <- myTruth
   result <- summary(mySims)
   expect_s4_class(result, "ComboSimulationsSummary")
   expect_equal(result@nsim, length(mySims@data))
@@ -1356,6 +1358,15 @@ test_that("plot-SimulationsSummary shows representative MTD selections", {
 
   mtd_plot <- plot(sim_summary, type = "doseSelected")
 
+  axis <- mtd_plot$scales$get_scales("y")
+  expect_equal(axis$limits, c(0, 100))
+  expect_equal(axis$get_labels(c(0, 10, 100)), c("0", "10", "100"))
+  sim_summary@dose_selected <- rep(1, 10)
+  sim_summary@true_mtd <- 1
+  marked <- ggplot_build(plot(sim_summary, type = "doseSelected"))
+  expect_equal(marked$data[[1]]$y, 100)
+  expect_equal(marked$data[[2]]$y, 105)
+
   expect_true(mtd_plot$scales$get_scales("x")$is_discrete())
   expect_equal(mtd_plot$theme$axis.text.x$angle, 45)
   expect_doppel(
@@ -1704,7 +1715,7 @@ test_that("plot-PseudoSimulationsSummary works correctly", {
 
   test_that("plot-ComboSimulationsSummary works correctly", {
     mySims <- .DefaultComboSimulations()
-    simSummary <- summary(mySims)
+    simSummary <- summary(mySims, truth = function(dose) rep(0.3, NROW(dose)))
 
     result <- plot(simSummary)
     expect_s3_class(result, "gtable")

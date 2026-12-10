@@ -1,6 +1,43 @@
 # Version 2.3.0.9000
 
-### Enhancements
+### New Features
+
+* Added `report_paginate()` to split wide reporting tables while repeating
+  identifier columns and preserving stored values and display metadata.
+  `report_table()` now accepts lists, with consecutive knitr rendering.
+  The object-description vignette documents pagination and Word export.
+
+* Added `report_oc_detail()` for per-dose operating-characteristics tables,
+  with tibble, markdown, and `gt` formats; scenario row groups; optional mean/SD
+  count summaries. `plot()` on `SimulationsSummaryList` now provides scenario-faceted dose selection and mean patient-count plots.
+
+* Added `report_oc_overview()` for operating-characteristics tables across
+  scenarios, with tibble, markdown, and `gt` output. Tables support
+  built-in and custom statistics, row and scenario labels, titles, and spanners,
+  and reuse cached simulation summaries.
+
+* Added `SimulationsSummaryList()` to cache summaries across named simulation
+  scenarios, and `OCStat()` / `oc_stat_registry()` for configurable operating
+  characteristics, per-dose rows, and scalar derived statistics. Stop reporting
+  retains provided rule labels by default, falling back to class-based
+  categories only when no labels are available.
+
+* Added `report_prob_summary()` to summarize prior or posterior toxicity
+  probabilities by dose, with optional means, standard deviations, quantiles,
+  and interval probabilities. Results support automatic knitr tables and
+  `report_table()` rendering as markdown or rich `gt` tables.
+
+* Added `plot_prior_draws()` to plot random prior or posterior dose-toxicity
+  curves, with an optional seed for reproducible draw selection.
+
+* Added `ToxicityScenarios` for named true dose-toxicity curves, with `tidy()`,
+  `plot()`, and automatic knitr tables. `report_table()` renders the object or
+  its tidy tibble as markdown or, with the suggested `gt` package, a rich table.
+
+* Added tibble accessors for simulation reporting: `report_dose_selection()`,
+  `report_patients_per_dose()`, `report_dlts_per_dose()`,
+  `report_stop_reasons()`, `report_sample_size()`, and
+  `report_mtd_classification()`.
 
 * `plot()` for `GeneralSimulations` gains `include_backfill`: `"pooled"`
   preserves the default, `"no"` excludes backfill patients, and `"separate"`
@@ -20,6 +57,10 @@
   0--100% axis. All three components are selected by default, with trial survival
   below the aligned trajectory and doses tried on the right. Placebo patients
   are excluded from both patient-based components.
+
+### Miscellaneous
+
+* Simulation calls no longer restore the caller's random number generator state.
 
 ### Bug Fixes
 
@@ -47,6 +88,13 @@
   layers instead of bars, and dose-grid or regularly spaced axis ticks.
 
 ### Enhancements
+
+* `NextBestNCRM` includes directly calculated underdose probabilities in its
+  single-agent and combination probability tables.
+
+* Dose-toxicity fit plots for `Samples` and `GeneralModel` now support
+  `statistic` (mean or median), `level` for the credible interval, and `target`
+  for a horizontal target line or shaded target interval.
 
 * `HierarchicalModel` now compiles exchangeable normal priors in non-centered
   form for JAGS, including analytic Cholesky transformations for correlated

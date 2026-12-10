@@ -107,14 +107,20 @@ test_that("TwoDrugsCombo likelihood helpers rewrite Bernoulli contribution", {
 
   expect_equal(replacement, quote(p_single[k, 2] <- p_drug2[k]))
   expect_true(transformed$found)
-  expect_match(deparse1(transformed$expr), "p_single\\[k, 2\\] <- p_drug2\\[k\\]")
+  expect_match(
+    deparse1(transformed$expr),
+    "p_single\\[k, 2\\] <- p_drug2\\[k\\]"
+  )
   expect_match(deparse1(transformed$expr), "logit\\(p_drug2\\[k\\]\\)")
 })
 
 test_that("TwoDrugsCombo model-fragment helpers generate expected JAGS", {
   model <- h_get_two_drugs_combo_diff_pars()
   x_mapping <- h_two_drugs_combo_x_mapping_model(2)
-  sample_alias <- h_two_drugs_combo_sample_alias_model(model@sample, model@single_models)
+  sample_alias <- h_two_drugs_combo_sample_alias_model(
+    model@sample,
+    model@single_models
+  )
   interaction <- h_two_drugs_combo_interaction_model(
     list(quote(x_drug1[i]), quote(x_drug2[i] / ref_dose_drug2))
   )

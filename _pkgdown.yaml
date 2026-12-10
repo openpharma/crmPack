@@ -40,6 +40,7 @@ articles:
       - trial_analysis
       - trial_sanity_checks
       - trial_simulation
+      - reporting-simulation-results
       - trial_backfill
   - title: Examples
     navbar: Examples
@@ -462,6 +463,7 @@ reference:
       - ComboSimulations-class
       - ComboSimulationsSummary-class
       - DataCombo-class
+      - DataScenario-class
       - IncrementsOrdinal-class
       - IncrementsComboCartesian-class
       - IncrementsComboOneDrugOnly-class
@@ -507,7 +509,9 @@ reference:
       - Simulations-class
       - Simulations
       - SimulationsSummary-class
+      - SimulationsSummaryList-class
       - StoppingOrdinal-class
+      - ToxicityScenarios-class
       - TwoDrugsCombo-class
       - approximate
       - assertions
@@ -555,6 +559,8 @@ reference:
       - plot,Samples,ModelTox-method
       - plot,Samples,TwoDrugsCombo-method
       - plot,SimulationsSummary,missing-method
+      - plot,SimulationsSummaryList,missing-method
+      - plot,ToxicityScenarios,missing-method
       - plotDualResponses
       - plotGain
       - plot.gtable
@@ -562,6 +568,7 @@ reference:
       - set_seed
       - show,ComboSimulations-method
       - show,ComboSimulationsSummary-method
+      - show,DataScenario-method
       - show,GeneralSimulations-method
       - show,HierarchicalData-method
       - show,HierarchicalDesign-method
@@ -593,6 +600,8 @@ reference:
       - summary,Simulations-method
       - summary,PseudoSimulations-method
       - tidy
+      - tidy,DataScenario-method
+      - tidy,ToxicityScenarios-method
       - update,DataCombo-method
       - update,HierarchicalData-method
       - windowLength
@@ -601,3 +610,17 @@ reference:
       - "&,StoppingAll,Stopping-method"
       - "and,Opening,Opening-method"
       - "or,Opening,Opening-method"
+  - title: Simulation Reporting
+    contents:
+      - OCStat
+      - oc_stat_registry
+      - get_simulation_truth
+      - plot_prior_draws
+      - report_data_scenarios
+      - report_oc_detail
+      - report_oc_overview
+      - report_prob_summary
+      - report_simulations
+      - report_table
+      - report_paginate
+      - report_transpose

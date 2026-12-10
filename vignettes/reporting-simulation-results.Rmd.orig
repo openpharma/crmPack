@@ -1,0 +1,781 @@
+---
+title: "Reporting simulation results"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Reporting simulation results}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+<!-- reporting-simulation-results.Rmd is generated from .Rmd.orig; edit the source. -->
+
+```{r reporting-setup, include=FALSE}
+library(crmPack)
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  error = FALSE,
+  dev = "svg",
+  fig.width = 7,
+  fig.height = 5,
+  fig.path = "reporting-simulation-results-figures/"
+)
+report_format <- if (
+  requireNamespace("gt", quietly = TRUE) && knitr::is_html_output()
+) {
+  "gt"
+} else {
+  "kable"
+}
+```
+
+## From a design to a report
+
+This example follows one study from prior and hypothetical-data evaluations to
+simulation tables and plots. The layouts address the Bayer, Boehringer Ingelheim
+(BI), and Merck examples collected during the table-reporting discussion,
+including a PMDA-style overview. Numerical simulation results are illustrative:
+the original sponsors' models and simulation inputs are not available.
+
+The reporting workflow has three parts: retain evaluated objects, assemble
+unrounded reporting tibbles, and render them with `report_table()`. Changing a
+label or rendering engine does not rerun MCMC. For HTML output we use `gt` when installed, showing native row sections and
+column spanners. Other output uses the always-available markdown renderer;
+`gt` remains optional.
+
+## Define the study
+
+We use four illustrative doses and a target DLT probability interval of 20–35%.
+The stopping rules have explicit report labels, including a rule that stops
+when the next-dose rule finds no admissible dose. This last event is reported
+separately from the beta-rule toxicity stop.
+
+```{r reporting-design}
+empty_data <- Data(doseGrid = c(50, 100, 200, 400))
+target <- c(0.20, 0.35)
+model <- LogisticLogNormal(
+  mean = c(-0.85, 1),
+  cov = matrix(c(1, -0.5, -0.5, 1), nrow = 2),
+  ref_dose = 200
+)
+design <- Design(
+  model = model,
+  nextBest = NextBestNCRM(
+    target = target,
+    overdose = c(target[2], 1),
+    max_overdose_prob = 0.25
+  ),
+  stopping = StoppingLowestDoseHSRBeta(
+    target = target[2],
+    prob = 0.90,
+    report_label = "Lowest dose unsafe"
+  ) |
+    StoppingMissingDose(report_label = "No admissible dose") |
+    StoppingMinPatients(nPatients = 18, report_label = "Maximum sample size"),
+  increments = IncrementsRelative(intervals = 0, increments = 1),
+  cohort_size = CohortSizeConst(3),
+  data = empty_data,
+  startingDose = 50
+)
+mcmc_options <- McmcOptions(burnin = 100, step = 1, samples = 500)
+```
+
+These short chains and the small simulation count below keep the example quick.
+A study report needs adequate posterior sampling, convergence assessment, and
+many more simulated trials to control Monte Carlo error.
+
+## Characterize the prior
+
+Sample once from the model with empty data. The BI-style prior table includes
+mean, SD, quantiles, and interval probabilities at each dose. Intervals are
+left-closed and right-open, with the final upper endpoint included. These are
+probabilities on a 0–1 scale, rather than percentages.
+
+```{r reporting-prior-samples}
+set.seed(966)
+prior_samples <- mcmc(empty_data, model, mcmc_options)
+```
+
+```{r reporting-prior-table}
+prior_table <- report_prob_summary(
+  prior_samples,
+  model,
+  empty_data,
+  quantiles = c(0.025, 0.5, 0.975),
+  intervals = c(0, target, 1)
+)
+report_table(prior_table, format = report_format, digits = 3)
+```
+
+The Bayer-style prior definition plot can show a mean or median and a chosen
+credible interval, with a target band or a single target rate. Random curves
+use a complete parameter draw across all doses.
+
+```{r reporting-prior-plot}
+plot(
+  prior_samples,
+  model,
+  empty_data,
+  statistic = "mean",
+  level = 0.95,
+  target = target
+)
+```
+
+```{r reporting-prior-draws}
+plot_prior_draws(prior_samples, model, empty_data, n = 100, seed = 967)
+```
+
+## Define the true toxicity scenarios
+
+These six rows reproduce the assumed DLT probabilities in Bayer's safety
+scenario table (Table 10-3 in the discussion notes). Dose amounts are illustrative.
+`approxfun()` supplies a truth function for each row; the same functions drive
+both the table and the simulations, preventing mismatched scenario definitions.
+
+```{r reporting-truths}
+true_probabilities <- rbind(
+  "T1 (First)" = c(0.30, 0.45, 0.50, 0.55),
+  "T2 (Early)" = c(0.25, 0.30, 0.45, 0.50),
+  "T3 (Late)" = c(0.05, 0.17, 0.30, 0.45),
+  "T4 (Last)" = c(0.17, 0.20, 0.25, 0.30),
+  "T5 (Safe)" = c(0.04, 0.06, 0.08, 0.10),
+  "T6 (Toxic)" = c(0.45, 0.50, 0.55, 0.60)
+)
+truth_functions <- lapply(seq_len(nrow(true_probabilities)), function(i) {
+  approxfun(empty_data@doseGrid, true_probabilities[i, ], rule = 2)
+})
+names(truth_functions) <- rownames(true_probabilities)
+truths <- ToxicityScenarios(
+  scenarios = truth_functions,
+  dose_grid = empty_data@doseGrid,
+  target = target
+)
+```
+
+```{r reporting-truth-table}
+report_table(truths, digits = 2)
+```
+
+```{r reporting-truth-plot}
+plot(truths)
+```
+
+This single-agent table also supplies the single-arm counterpart of BI's scenario
+definition table. Combination truth grids and hierarchical OC arm subcolumns
+are deferred; do not interpret these six curves as separate treatment arms.
+
+## Evaluate hypothetical trial data
+
+A hypothetical data scenario is an observed trial snapshot, distinct from a
+true toxicity scenario. Evaluate each snapshot with `scenario()` once, then bind
+the resulting `DataScenario` objects. This reproduces the BI trial-realizations
+layout for one arm, including current-dose overdose probability and posterior
+interval probabilities at the proposed next dose.
+
+```{r reporting-data-evaluate}
+hypothetical_data <- list(
+  "3 patients, 0 DLTs" = Data(
+    x = rep(50, 3),
+    y = c(0, 0, 0),
+    doseGrid = empty_data@doseGrid
+  ),
+  "3 patients, 1 DLT" = Data(
+    x = rep(50, 3),
+    y = c(0, 0, 1),
+    doseGrid = empty_data@doseGrid
+  ),
+  "3 patients, 3 DLTs" = Data(
+    x = rep(50, 3),
+    y = c(1, 1, 1),
+    doseGrid = empty_data@doseGrid
+  )
+)
+set.seed(968)
+evaluated_data <- lapply(hypothetical_data, function(data) {
+  scenario(design, data = data, mcmcOptions = mcmc_options)
+})
+```
+
+```{r reporting-data-table}
+data_table <- report_data_scenarios(
+  evaluated_data,
+  probabilities = c("underdosing", "target", "overdose")
+)
+report_table(
+  data_table,
+  format = report_format,
+  probability_labels = c(
+    underdosing = "P(UDS)",
+    target = "P(TDS)",
+    overdose = "P(ODS)"
+  ),
+  digits = 3
+)
+```
+
+`NextBestNCRM` reports underdose probability directly from posterior samples
+as P(toxicity < the lower target boundary), alongside target and overdose
+probabilities. With a target interval of 20–35% and overdose interval (35%, 1],
+these probabilities partition all draws. With other interval configurations
+there can be gaps; underdose probability is never inferred by subtraction.
+Only request probabilities returned by the chosen rule.
+For a stopped trial the rendered action is **Stop**, and proposed-dose
+probabilities are suppressed; the unrounded tibble retains the evaluated values.
+Combination and hierarchical `DataScenario` results can use this same reporter,
+which retains component doses and displays real arm names.
+
+## Simulate and cache the summaries
+
+Run the same design under each truth. `simulate()` stores its truth and stopping
+metadata; `SimulationsSummaryList()` computes and caches each scenario's summary.
+All subsequent tables and plots reuse this collection.
+
+```{r reporting-simulate}
+nsim <- 12L
+simulations <- lapply(seq_along(truth_functions), function(i) {
+  simulate(
+    design,
+    truth = truth_functions[[i]],
+    nsim = nsim,
+    seed = 970 + i,
+    mcmcOptions = mcmc_options,
+    parallel = FALSE
+  )
+})
+names(simulations) <- names(truth_functions)
+oc <- SimulationsSummaryList(
+  simulations,
+  target = target,
+  stop_categories = list(
+    Toxicity = "Lowest dose unsafe",
+    `Max patients` = "Maximum sample size",
+    Other = "No admissible dose"
+  )
+)
+```
+
+## Bayer: an extended operating-characteristics table
+
+Select statistics by registry name and control labels and headers
+programmatically. Here per-dose counts use mean (SD); set `sd = FALSE` for means
+only. Quantiles are the 10th and 90th percentiles.
+
+```{r reporting-bayer}
+# Supplied rule labels are used automatically.
+bayer_oc <- SimulationsSummaryList(
+  simulations,
+  target = target
+)
+bayer <- report_oc_overview(
+  bayer_oc,
+  stats = c(
+    "prop_stop_by_label",
+    "dose_selection",
+    "prop_mtd_correct",
+    "n_pat_mean_sd",
+    "n_pat_minmax",
+    "n_pat_quantiles",
+    "n_above_target_mean_sd",
+    "n_above_target_minmax",
+    "n_above_target_quantiles",
+    "n_cohorts_mean_sd",
+    "n_cohorts_minmax",
+    "n_cohorts_quantiles",
+    "n_pat_per_dose",
+    "n_dlt_per_dose"
+  ),
+  sd = TRUE,
+  quantiles = c(0.1, 0.9),
+  labels = c(
+    n_pat_mean_sd = "Mean (SD)",
+    n_pat_minmax = "Min–max",
+    n_pat_quantiles = "10th/90th percentiles",
+    n_above_target_mean_sd = "Mean (SD)",
+    n_above_target_minmax = "Min–max",
+    n_above_target_quantiles = "10th/90th percentiles",
+    n_cohorts_mean_sd = "Mean (SD)",
+    n_cohorts_minmax = "Min–max",
+    n_cohorts_quantiles = "10th/90th percentiles"
+  ),
+  row_groups = c(
+    prop_stop_by_label = "Stop reason (%)",
+    dose_selection = "Dose selection (%)",
+    prop_mtd_correct = "Correct dose selected (%)",
+    n_pat_mean_sd = "Total patients",
+    n_pat_minmax = "Total patients",
+    n_pat_quantiles = "Total patients",
+    n_above_target_mean_sd = "Patients above target",
+    n_above_target_minmax = "Patients above target",
+    n_above_target_quantiles = "Patients above target",
+    n_cohorts_mean_sd = "Duration proxy (escalation cohorts)",
+    n_cohorts_minmax = "Duration proxy (escalation cohorts)",
+    n_cohorts_quantiles = "Duration proxy (escalation cohorts)",
+    n_pat_per_dose = "Patients per dose, mean (SD)",
+    n_dlt_per_dose = "DLTs per dose, mean (SD)"
+  ),
+  title = "Bayer-style operating characteristics",
+  spanner = sprintf("%d trials per scenario; target 20–35%%", nsim)
+)
+bayer_table <- report_table(bayer, format = report_format)
+if (report_format == "gt") {
+  bayer_table <- gt::tab_options(bayer_table, row_group.as_column = TRUE)
+}
+bayer_table
+```
+
+The Bayer collection uses the default `stop_categories = NULL`, so each supplied
+`report_label` appears in the stop reasons. The PMDA collection explicitly maps
+labels to categories. `row_groups` maps statistic IDs to section labels;
+a nested named vector can override the group of an individual row. Grouped
+rows display their row names without repeating the statistic prefix.
+The gt option `row_group.as_column = TRUE` places group labels in the left stub,
+closer to the PDF's criterion/category layout; the default places section
+headings above the rows. Categories count the
+union of activated rules within each trial and can overlap. Dose selection is a
+percentage of all simulated trials, including **None**.
+
+The screenshot's special "highest planned dose safe" outcome requires a separate
+rule-based definition: selecting the highest dose alone does not establish it.
+Likewise, below-target scenarios are not automatically successful highest-dose
+selections. Recorded duration mean/SD is available as `duration_mean_sd` for
+`DASimulations`, in its recorded units; this ordinary `Design` has no elapsed-time
+measure. The table instead summarizes the number of non-backfill dose escalation
+cohorts as a duration proxy (`n_cohorts_mean_sd`, `n_cohorts_minmax`, and
+`n_cohorts_quantiles`). Each distinct cohort ID with non-backfill patients counts
+once, including successive cohorts at the same dose; this is not elapsed time.
+Patients above target and escalation cohorts use the same three summaries as
+total patients. The next example illustrates custom statistics; the above-target
+range and quantiles are also available directly as `n_above_target_minmax` and
+`n_above_target_quantiles`.
+
+```{r reporting-custom}
+above_range <- OCStat(
+  label = "Patients above target, min–max",
+  fun = function(sims, summary, scenario) range(summary@n_above_target),
+  format = "[%.0f–%.0f]"
+)
+above_quantiles <- OCStat(
+  label = "Patients above target, 10th/90th percentiles",
+  fun = function(sims, summary, scenario) {
+    quantile(summary@n_above_target, c(0.1, 0.9), names = FALSE)
+  },
+  format = "[%.1f–%.1f]"
+)
+report_oc_overview(
+  oc,
+  stats = list(
+    "n_above_target_mean_sd",
+    range = above_range,
+    quantiles = above_quantiles
+  ),
+  format = "kable"
+)
+```
+
+## BI: outcome classification and sample-size ranges
+
+BI's table reports selection below, within, and above the target interval,
+no final recommendation, and patient/DLT means and ranges. The percentages use
+all trials as denominator. `report_transpose()` places scenarios in rows, as in the BI screenshot.
+This is a single-arm counterpart; hierarchical OC arm subcolumns are not
+implemented. Means and min/max remain separate columns.
+
+```{r reporting-bi}
+bi <- report_oc_overview(
+  oc,
+  stats = c(
+    "prop_mtd_under",
+    "prop_mtd_correct",
+    "prop_mtd_over",
+    "prop_mtd_none",
+    "n_pat_mean",
+    "n_pat_minmax",
+    "n_dlt_mean",
+    "n_dlt_minmax"
+  ),
+  labels = c(prop_mtd_none = "No final recommendation (%)"),
+  title = "BI-style operating characteristics"
+)
+report_table(report_transpose(bi), format = report_format)
+```
+
+## Merck and PMDA: overview and per-dose detail
+
+The default overview supplies six PMDA-style metrics. The built-in
+`prop_stop_max_patients` counts maximum-size rule activations, even when a dose
+is recommended. To match the notes' narrower "maximum patients **without MTD**"
+row, calculate the joint event explicitly. Adding stopping-category percentages
+would double-count overlaps and would not calculate this event.
+
+```{r reporting-pmda}
+max_without_mtd <- OCStat(
+  label = "Maximum patients without MTD (%)",
+  fun = function(sims, summary, scenario) {
+    100 * mean(sims@stop_report[, "Maximum sample size"] & is.na(sims@doses))
+  },
+  format = "%.1f"
+)
+pmda <- report_oc_overview(
+  oc,
+  stats = list(
+    "n_pat_mean",
+    "n_dlt_mean",
+    "prop_stop_tox",
+    "prop_mtd_correct",
+    max_without_mtd = max_without_mtd,
+    "prop_mtd_over"
+  ),
+  title = "Merck / PMDA-style overview",
+  spanner = sprintf("Simulation results: %d trials; target 20–35%%", nsim)
+)
+report_table(pmda, format = report_format)
+```
+
+```{r reporting-merck}
+merck <- report_oc_detail(
+  oc,
+  sd = TRUE,
+  labels = c(
+    n_dlt_per_dose = "Patients with DLTs, mean (SD)",
+    n_pat_per_dose = "Patients, mean (SD)"
+  ),
+  title = "Merck-style per-dose operating characteristics"
+)
+report_table(merck, format = report_format)
+```
+
+**SUM** uses each trial's total for patient and DLT count rows. Its SD is the SD
+of those totals, rather than the sum of per-dose SDs. **STOP** and **MAX** appear
+only on the selection row and count toxicity and maximum-size rule activations.
+They can overlap with one another and with dose recommendations, so this row is
+not a partition summing to 100%. Selection and stopping entries are percentages;
+true P(DLT) remains on the 0–1 scale. Inapplicable cells display an em dash.
+
+## Plot selection and patients per dose
+
+The reporting collection gives scenario-faceted selection percentages and mean
+patient counts, including zero-count doses. These complement the tables.
+
+```{r reporting-selection-plot}
+plot(oc, type = "doseSelected", ncol = 2)
+```
+
+```{r reporting-patients-plot}
+plot(oc, type = "nPatients", ncol = 2)
+```
+
+Use `plot_type` to display the distribution of per-trial patient counts at each
+dose. Each trial contributes one count per grid dose, including zero when that
+dose was unvisited. These plots share the same scenario facets as the barplots.
+
+```{r reporting-patient-distributions}
+plot(oc, type = "nPatients", plot_type = "boxplot", ncol = 2)
+plot(oc, type = "nPatients", plot_type = "violin", ncol = 2)
+```
+
+## Reporting combined stopping rules
+
+A user-defined combination of existing crmPack rules uses the same reporting
+interface as a single rule. This separate example uses a dose grid containing
+10 and 80; it does not change the study simulated elsewhere in this document.
+Give each `StoppingSpecificDose` wrapper a meaningful `report_label`: the wrapper
+supplies the reported label, replacing the wrapped rule's label.
+
+```{r reporting-combined-rules}
+# Stop if highest dose 80 is safe.
+highest_dose_safe <- StoppingSpecificDose(
+  rule = StoppingTargetProb(target = c(0, 0.3), prob = 0.8),
+  dose = 80,
+  report_label = "Highest dose safe"
+)
+# Stop if lowest dose 10 is toxic.
+lowest_dose_toxic <- StoppingSpecificDose(
+  rule = StoppingTargetProb(target = c(0.3, 1), prob = 0.8),
+  dose = 10,
+  report_label = "Lowest dose toxic"
+)
+# The | operator constructs StoppingAny; & constructs StoppingAll.
+boundary_stop <- highest_dose_safe | lowest_dose_toxic
+boundary_stop@report_label <- "Either boundary condition"
+# Use an explicit list to retain the boundary composite as a nested rule.
+combined_stop <- StoppingAny(list(
+  boundary_stop,
+  StoppingMissingDose(report_label = "No admissible dose"),
+  StoppingMinPatients(nPatients = 18, report_label = "Maximum sample size")
+))
+combined_design <- design
+combined_design@data <- Data(doseGrid = c(10, 20, 40, 80))
+combined_design@startingDose <- 10
+combined_design@model <- LogisticLogNormal(
+  mean = c(-0.85, 1),
+  cov = matrix(c(1, -0.5, -0.5, 1), nrow = 2),
+  ref_dose = 40
+)
+combined_design@stopping <- combined_stop
+combined_sims <- simulate(
+  combined_design,
+  truth = function(dose) rep(0.5, length(dose)),
+  nsim = 10L,
+  seed = 980,
+  mcmcOptions = mcmc_options,
+  parallel = FALSE
+)
+# Show each labelled composite and component separately.
+report_stop_reasons(combined_sims, stop_categories = list())
+```
+
+Here "safe" means the posterior probability that the DLT probability at 80
+lies in [0, 0.3] is at least 0.8; "toxic" uses [0.3, 1] at dose 10.
+Neither rule requires patients to have been treated at that dose.
+The simulations above use an illustrative uniformly toxic truth. A missing-dose
+rule also stops the trial if the next-dose rule finds no admissible dose; the
+maximum sample size limits trial length.
+
+The stop report retains the labelled composite and its component activations
+at termination. `StoppingAny` is true when any child is true; `StoppingAll`
+is true only when all children are true. A child of an AND rule can therefore
+be reported as active even when that composite is false. These percentages
+are not mutually exclusive termination causes and need not sum to 100%.
+
+The default `report_stop_reasons()` categories put `StoppingSpecificDose` and
+composite rules in "Other": their classes alone cannot identify toxicity.
+Map the labels explicitly to distinguish the two boundary conditions:
+
+```{r reporting-combined-categories}
+combined_categories <- list(
+  Toxicity = "Lowest dose toxic",
+  `Highest dose safe` = "Highest dose safe",
+  `Max patients` = "Maximum sample size"
+)
+report_stop_reasons(combined_sims, stop_categories = combined_categories)
+```
+
+Unmapped labelled composites remain as additional rows. A category containing
+several labels counts trials where **any** mapped rule fired, once per trial;
+it does not implement an AND condition. To report an AND condition, label the
+`StoppingAll` composite and map that composite's label instead.
+For operating-characteristics tables, pass the same mapping to
+`SimulationsSummaryList(list(combined_sims), target = c(0.2, 0.3),
+stop_categories = combined_categories)` and use `prop_stop_by_label` in
+`report_oc_overview()`. The `prop_stop_tox` statistic uses the "Toxicity"
+category, so map only the toxic boundary condition there.
+
+## Reporting a rule-based 3+3 design
+
+Simulation reporting also works with single-agent binary-toxicity rule-based
+designs. This example runs the built-in `ThreePlusThreeDesign` under two true
+toxicity profiles, without a model or MCMC. The target interval is used to
+classify final dose recommendations for reporting; it does not change the
+3+3 decision rules. The small simulation count is illustrative.
+
+```{r reporting-threeplus-simulate}
+design_3plus3 <- ThreePlusThreeDesign(doseGrid = c(10, 20, 40, 80))
+truths_3plus3 <- list(
+  "Lower toxicity" = function(dose) dose / 200,
+  "Higher toxicity" = function(dose) dose / 100
+)
+sims_3plus3 <- lapply(truths_3plus3, function(truth_fun) {
+  simulate(
+    design_3plus3,
+    truth = truth_fun,
+    nsim = 100L,
+    seed = 966,
+    parallel = FALSE
+  )
+})
+oc_3plus3 <- SimulationsSummaryList(sims_3plus3, target = c(0.20, 0.35))
+```
+
+The overview can summarize patients, DLTs and the accuracy of the final dose
+recommendation. The per-dose table shows allocation, DLTs, selection percentages
+and the true toxicity probabilities, including doses not visited in a trial.
+
+```{r reporting-threeplus-overview}
+overview_3plus3 <- report_oc_overview(
+  oc_3plus3,
+  stats = c(
+    "n_pat_mean_sd",
+    "n_dlt_mean_sd",
+    "prop_mtd_correct",
+    "prop_mtd_none"
+  ),
+  title = "3+3 operating characteristics"
+)
+report_table(overview_3plus3, format = report_format)
+```
+
+"MTD none (%)" in the overview above means no final MTD
+recommendation; it is not an inferred toxicity stopping reason.
+
+As one limitation, `RuleDesign` simulations do
+not currently record a `stop_report`. Consequently, `report_stop_reasons()`
+cannot provide a labelled stopping-rule breakdown, and the toxicity and
+maximum-patient stopping statistics are unavailable (`NA`). We omit those
+statistics below and hide the detail table's STOP/MAX columns with
+`stop_columns = FALSE`:
+
+```{r reporting-threeplus-detail}
+detail_3plus3 <- report_oc_detail(
+  oc_3plus3,
+  stop_columns = FALSE,
+  title = "3+3 per-dose results"
+)
+report_table(detail_3plus3, format = report_format)
+```
+
+Similarly, the plots below visualize the dose selection and patient allocation across the simulated trials.
+
+```{r reporting-threeplus-selection}
+plot(oc_3plus3, type = "doseSelected")
+```
+
+```{r reporting-threeplus-patients}
+plot(oc_3plus3, type = "nPatients")
+```
+
+These tables support the same rendering, transposition, pagination and export
+functions as the CRM simulation tables.  
+
+Prior/posterior probability summaries require a model and samples and do not
+apply to this 3+3 design. The `scenario()` workflow used for hypothetical-data
+tables also has no `RuleDesign` method yet (but this could be added if needed).
+
+## Inspect, paginate, and export
+
+The default reporting return values are tibbles. OC cells retain their numeric
+components in `value` and display text in `formatted`. They can be inspected or
+post-processed without parsing rounded strings.
+
+```{r reporting-raw}
+as.data.frame(pmda)[1:3, c("scenario", "stat", "value", "formatted")]
+```
+
+Split wide tables while repeating identifiers. `max_cols` counts all rendered
+columns, including identifier columns. `keep` names original column keys.
+Pagination splits tables; physical page breaks depend on the output document.
+
+```{r reporting-pagination}
+report_table(report_paginate(pmda, max_cols = 4), format = report_format)
+report_table(
+  report_paginate(merck, max_cols = 6, keep = c("label", "SUM")),
+  format = report_format
+)
+```
+
+`report_transpose()` works on every reporting table type, independently of the
+rendering engine. It transposes a flat display table, combines multiple row
+identifiers with ` / `, and retains the unrounded source. Transposing twice
+returns that source unchanged. Row groups and spanners are flattened in the
+transposed view. For paginated tables, transpose the pages after splitting.
+
+```{r reporting-transpose}
+report_table(report_transpose(prior_table), format = report_format)
+```
+
+Bare reporting objects also render with `knit_print()` in R Markdown and Quarto.
+Use `format = "gt"` for spanners and native scenario row groups. The optional
+export examples below require `gt`; Word export also requires `rmarkdown` and
+Pandoc. They write to paths chosen by the report author.
+
+```{r reporting-export, eval=FALSE}
+report_table(pmda, format = "gt") |> gt::gtsave("overview.docx")
+report_table(merck, format = "gt") |> gt::gtsave("detail.html")
+parts <- report_table(report_paginate(pmda, max_cols = 4), format = "gt")
+for (i in seq_along(parts)) {
+  gt::gtsave(parts[[i]], sprintf("overview-%d.docx", i))
+}
+```
+
+## Export reporting tables to Excel
+
+Excel export requires no changes to crmPack. After running the examples above,
+use `report_table(..., format = "data.frame")` to obtain flat tables with the
+configured layout, labels and formatted cell contents. The optional
+[writexl package](https://docs.ropensci.org/writexl/reference/write_xlsx.html)
+writes a named list of data frames as separate worksheets in one workbook.
+Install it separately with `install.packages("writexl")` if needed. The export
+chunks below are not evaluated automatically because they write files.
+
+```{r reporting-excel-display, eval=FALSE}
+writexl::write_xlsx(
+  list(
+    Scenarios = report_table(truths, format = "data.frame", digits = 3),
+    Prior = report_table(prior_table, format = "data.frame", digits = 3),
+    Trial_realizations = report_table(
+      data_table,
+      format = "data.frame",
+      digits = 3,
+      probability_labels = c(
+        underdosing = "P(UDS)",
+        target = "P(TDS)",
+        overdose = "P(ODS)"
+      )
+    ),
+    Bayer_OC = report_table(bayer, format = "data.frame"),
+    BI_OC = report_table(bi, format = "data.frame"),
+    PMDA_OC = report_table(pmda, format = "data.frame"),
+    Merck_detail = report_table(merck, format = "data.frame")
+  ),
+  path = "reporting-tables.xlsx"
+)
+```
+
+This is a reading-oriented export: numeric display values are rounded strings,
+including combined cells such as mean (SD) and min–max. Row and column groups
+are flattened into identifiers or labels; workbook writers do not automatically
+translate the reporting metadata into merged spanners, titles or footnotes.
+HTML borders, colors and other gt styling are also absent from this flat export.
+
+For calculations in Excel, export the unrounded source data instead. Prior
+summaries and `tidy(truths)` already have ordinary numeric columns. OC tables
+store numeric components in a `value` list column, which must be expanded before
+writing with writexl. `tidyr::unnest_longer()` puts each component in its own row;
+`component` records component names or positions. This also handles multi-value
+cells such as mean/SD and ranges without parsing their formatted strings.
+
+```{r reporting-excel-numeric, eval=FALSE}
+writexl::write_xlsx(
+  list(
+    Prior_numeric = as.data.frame(prior_table),
+    Scenarios_numeric = as.data.frame(tidy(truths)),
+    Overview_numeric = tidyr::unnest_longer(
+      as.data.frame(pmda),
+      col = value,
+      indices_to = "component"
+    ),
+    Detail_numeric = tidyr::unnest_longer(
+      as.data.frame(merck),
+      col = value,
+      indices_to = "component"
+    )
+  ),
+  path = "reporting-values.xlsx"
+)
+```
+
+### Styled Excel export with gtxlsx
+
+`gt::gtsave()` does not provide a built-in `.xlsx` export. The request is tracked
+in the open [gt issue #240: Export table as excel](https://github.com/rstudio/gt/issues/240).
+An alternative is [gtxlsx](https://github.com/JanMarvin/gtxlsx), which writes gt
+tables into `openxlsx2` workbooks. Its documented support includes titles,
+spanners, row groups, footnotes and styling. It can be used directly with
+`report_table(..., format = "gt")`, without changing crmPack. Install the optional
+packages separately with `install.packages(c("gt", "gtxlsx", "openxlsx2"))`.
+
+```{r reporting-excel-styled, eval=FALSE}
+excel_table <- report_table(bayer, format = "gt")
+excel_table <- gt::tab_options(excel_table, row_group.as_column = TRUE)
+workbook <- openxlsx2::wb_workbook()$add_worksheet("Bayer OC")
+workbook <- gtxlsx::wb_add_gt(workbook, excel_table, dims = "A1")
+openxlsx2::wb_save(workbook, file = "reporting-styled.xlsx", overwrite = TRUE)
+```
+
+Check the resulting workbook against the HTML for the particular layouts used.
+gtxlsx can preserve numeric cells and their Excel number formats when the gt
+source is numeric, but it cannot recover the separate numeric components of
+crmPack's preformatted OC strings such as mean (SD). Use the numeric export
+above when those components are needed for calculations. Features drawn as
+pictures, such as gt images and nanoplots, are not preserved as ordinary cells.

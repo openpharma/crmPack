@@ -4,7 +4,9 @@
 %   R/helpers_knitr_GeneralData.R, R/helpers_knitr_GeneralModel.R,
 %   R/helpers_knitr_Increments.R, R/helpers_knitr_NextBest.R,
 %   R/helpers_knitr_Opening.R, R/helpers_knitr_Recruitment.R,
-%   R/helpers_knitr_SafetyWindow.R, R/helpers_knitr_Stopping.R
+%   R/helpers_knitr_SafetyWindow.R, R/helpers_knitr_Stopping.R,
+%   R/report_data_scenarios.R, R/report_oc_detail.R, R/report_oc_overview.R,
+%   R/report_prob_summary.R, R/report_table.R, R/report_transpose.R
 \name{knit_print.Backfill}
 \alias{knit_print.Backfill}
 \alias{knit_print}
@@ -105,6 +107,16 @@
 \alias{knit_print.StoppingPatientsNearDose}
 \alias{knit_print.StoppingCohortsNearDose}
 \alias{knit_print.StoppingMissingDose}
+\alias{knit_print.DataScenario}
+\alias{knit_print.tbl_DataScenario}
+\alias{knit_print.tbl_DataScenarios}
+\alias{knit_print.tbl_OCDetail}
+\alias{knit_print.tbl_OCOverview}
+\alias{knit_print.tbl_ProbSummary}
+\alias{knit_print.ToxicityScenarios}
+\alias{knit_print.tbl_ToxicityScenarios}
+\alias{knit_print.report_tables}
+\alias{knit_print.transposed_report}
 \title{Render a \code{CohortSizeConst} Object}
 \usage{
 \method{knit_print}{Backfill}(x, ..., asis = TRUE)
@@ -552,11 +564,31 @@
 \method{knit_print}{StoppingCohortsNearDose}(x, ..., dose_label = "the next best dose", asis = TRUE)
 
 \method{knit_print}{StoppingMissingDose}(x, ..., asis = TRUE)
+
+\method{knit_print}{DataScenario}(x, ..., options = NULL)
+
+\method{knit_print}{tbl_DataScenario}(x, ..., options = NULL)
+
+\method{knit_print}{tbl_DataScenarios}(x, ..., options = NULL)
+
+\method{knit_print}{tbl_OCDetail}(x, ..., options = NULL)
+
+\method{knit_print}{tbl_OCOverview}(x, ..., options = NULL)
+
+\method{knit_print}{tbl_ProbSummary}(x, ..., options = NULL)
+
+\method{knit_print}{ToxicityScenarios}(x, ..., options = NULL)
+
+\method{knit_print}{tbl_ToxicityScenarios}(x, ..., options = NULL)
+
+\method{knit_print}{report_tables}(x, ..., options = NULL)
+
+\method{knit_print}{transposed_report}(x, ..., options = NULL)
 }
 \arguments{
-\item{x}{(\code{ModelParamsNormal})\cr the object to be rendered}
+\item{x}{An object to render.}
 
-\item{...}{passed to \code{\link[knitr:kable]{knitr::kable()}}}
+\item{...}{Additional arguments passed to the relevant rendering method.}
 
 \item{asis}{(\code{flag})\cr Not used at present}
 
@@ -629,6 +661,8 @@ word used as the written representation of the nth ordinal number.}
 
 \item{fmt_string}{(\code{character})\cr the character string that defines the format
 of the output}
+
+\item{options}{Knitr chunk options, used for collections of reporting tables.}
 }
 \value{
 a character string that represents the object in markdown.
@@ -838,6 +872,16 @@ crmPack objects in Markdown and Quarto files
 
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 }
+\section{Simulation reporting objects}{
+
+Reporting objects and their classed tables are rendered with \code{\link[=report_table]{report_table()}}.
+Arguments in \code{...} are passed to that function. For \code{report_tables} lists,
+\code{...} and \code{options} are passed to each table's \code{knit_print()} method; the
+rendered tables are combined with their knitr metadata. For the other
+reporting methods, \code{options} is unused. The result is wrapped in
+\code{knitr::asis_output()}.
+}
+
 \section{Usage Notes}{
 
 \code{label} describes the trial's participants.
