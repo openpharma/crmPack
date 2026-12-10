@@ -35,7 +35,7 @@ mg_next_best <- NextBestMaxGain(
 )
 
 # doselimit is the maximum allowable dose level to be given to subjects.
-dose_recommendation <- recommend(
+dose_recommendation <- nextBest(
   nextBest = mg_next_best,
   doselimit = 300,
   model = my_model_dlt,
