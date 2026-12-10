@@ -129,12 +129,12 @@ report_table.tbl_DataScenarios <- function(
   for (column in c("current_overdose_prob", probs)) {
     display[[column]] <- ifelse(
       is.na(display[[column]]),
-      "—",
+      "\u2014",
       formatC(display[[column]], format = "f", digits = digits)
     )
   }
   display[!first, decision] <- ""
-  display[is.na(display)] <- "—"
+  display[is.na(display)] <- "\u2014"
   if (!hierarchical) {
     display$arm <- NULL
   }

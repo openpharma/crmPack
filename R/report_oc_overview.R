@@ -246,9 +246,9 @@ h_oc_scenario_layout <- function(quantiles = c(0.1, 0.9)) {
   variants <- c(
     mean = "Mean",
     mean_sd = "Mean (SD)",
-    minmax = "Min–Max",
+    minmax = "Min\u2013Max",
     quantiles = sprintf(
-      "%g–%g%% quantiles",
+      "%g\u2013%g%% quantiles",
       quantiles[1] * 100,
       quantiles[2] * 100
     )
@@ -493,7 +493,7 @@ report_table.tbl_OCOverview <- function(
       wide,
       display,
       identifiers = seq_len(ncol(wide) - length(columns)),
-      title = paste(c(title, spanner), collapse = " — "),
+      title = paste(c(title, spanner), collapse = " \u2014 "),
       column_label = if (scenario_rows) "Statistic" else "Scenario"
     ))
   }
