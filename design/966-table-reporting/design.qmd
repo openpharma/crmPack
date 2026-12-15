@@ -957,6 +957,152 @@ scope for the hypothetical data-scenario table described in Topic 2.
 
 # Follow-up checklist from the table discussion
 
+## Planned: semantic cell highlighting
+
+Add optional highlighting at the assembly layer and carry its meaning through
+the reporting tibble to each renderer. This is a proposed follow-up, not an
+implemented API. The motivating spreadsheet highlights selected dose cells in
+some statistic sections while leaving stop reasons and overall summaries
+uncoloured. Highlighting must not change numerical results or their formatting.
+
+### User interface and scope
+
+Add `highlight = NULL` to `report_oc_overview()` and, subsequently,
+`report_oc_detail()`. The default preserves existing output. Use a named list
+keyed by selected statistic IDs, including user-assigned aliases, with a named
+semantic rule as each value. For example:
+
+```{r highlighting-proposal, eval=FALSE}
+overview <- report_oc_overview(
+    oc,
+    stats = c("dose_selection", "n_pat_per_dose", "n_dlt_per_dose"),
+    highlight = list(
+        dose_selection = "target_dose",
+        n_pat_per_dose = "target_dose"
+    )
+)
+report_table(overview, format = "gt")
+```
+
+Only the requested sections receive highlighting. A rule identifies cells;
+it does not contain CSS or engine-specific functions. Renderers provide a
+default appearance (pale green fill and bold text) and may accept a shared
+style specification such as fill colour, text colour and boldface. Keep rule
+selection separate from presentation so the same report can use different
+styles in different documents.
+
+Initially support `target_dose` for built-in dose-indexed statistics, such as
+`dose_selection`, `n_pat_per_dose`, `n_dlt_per_dose`, and detail-table
+`true_prob` and selection statistics. Validate eligibility against explicit
+statistic metadata rather than parsing display labels. Verify the overview
+registry before offering `true_prob` there; adding a missing statistic is a
+separate change. Preset wrappers must forward highlighting without selecting
+statistics the caller did not request. Unknown IDs, unknown rules, and rules
+applied to ineligible scalar statistics produce informative errors.
+
+### Meaning of target-dose highlighting
+
+Reuse the existing target classification logic used by
+`report_mtd_classification()` and the simulation summaries. Do not implement a
+second definition of the MTD in the renderer. Resolve classifications from
+unrounded true probabilities on each scenario's own dose grid and the summary
+collection's target, never from rounded text, dose labels, or selection rates.
+
+- For an interval target, highlight all doses within its inclusive bounds.
+- For a single target, highlight the highest grid dose whose true probability
+  is at or below target, following the existing classification convention.
+- For an all-toxic scenario, no dose is a target dose. In a selection section
+  with a `None` row, highlight that row as the correct no-recommendation
+  decision. Do not highlight a dose merely because it is the least toxic.
+- For an all-safe scenario with an interval target, no dose lies in target.
+  Do not silently substitute the highest dose. A separate highest-dose-safe
+  convention remains deferred; a single target already selects the highest
+  qualifying dose under the existing definition.
+- Unavailable cells are never highlighted. Missing truth or target information
+  needed by an explicitly requested rule produces an informative error.
+
+### Other highlighting rules
+
+In other statistics we will want to highlight the row in the given scenario with the largest/smallest value. That is a different rule from true target-dose
+highlighting. It could be called `highest` or `lowest` and is needed.
+
+Do not mix these rules implicitly. 
+
+### Metadata and cell identity
+
+Keep the existing long tibble and numeric list-column unchanged. Store the
+requested specification and a resolved annotation table in documented
+attributes, consistent with the current layout metadata. For `tbl_OCOverview`,
+resolved entries use `(scenario, stat)` where `stat` is the existing unique
+expanded ID; entries also carry a semantic role such as `target_dose` or
+`correct_no_recommendation`. Detail tables use their existing complete cell
+keys, including the dose-column key. Never store display row/column numbers
+or use renamed labels as identity.
+
+Add structured dose identity and rule eligibility to the statistic assembly
+contract. Built-in expanded rows must retain numeric doses and a distinct
+no-recommendation marker alongside their row keys. The current string-based
+expanded IDs alone should not be treated as a general dose-metadata API.
+Custom `OCStat` objects remain ineligible until they can explicitly supply
+equivalent metadata; do not infer meaning from custom row names.
+
+Resolve annotations while the builder still has the source summaries. The
+renderer consumes them without recalculating statistics or needing simulation
+objects. A shared helper validates keys and intersects annotations with retained
+cells after filtering and pagination. Stale annotations for removed cells are
+discarded; duplicate or ambiguous cell keys are rejected. Arbitrary user
+transformations that replace identities or strip attributes cannot promise to
+preserve highlighting and must be documented.
+
+### Rendering and export
+
+Map semantic cell keys to display coordinates once in the shared display
+assembly, then let each backend translate the style. Both overview layouts,
+pagination and `report_transpose()` must preserve the same logical cells.
+The transposition path currently captures a flat data frame, so extend its
+display metadata to carry cell annotations and transpose their coordinates;
+retaining only the original source object is insufficient for styling the
+transposed display. Transposing twice must recover the original annotations.
+
+- HTML/gt: apply `tab_style()` with fill and text helpers after assembly.
+- Pipe markdown/kable: preserve values and metadata; omit unsupported cell
+  styling and document that limitation. Do not inject HTML or CSS into values.
+- Data-frame output: retain annotations as metadata for downstream consumers,
+  without adding markup to numeric or formatted values.
+- Editable Word and Excel: provide dedicated backend adapters, for example `flextable` and `openxlsx2`. Both consume the same resolved
+  annotations. Do not promise that exporting an HTML-styled gt object preserves
+  these styles; verify supported features for each actual export route.
+
+Document format capabilities explicitly. A renderer creating a styled gt
+object cannot know which export route the caller will choose later. Export
+helpers should report unsupported requested styles when the destination is
+known. Image export can preserve appearance but is not an editable table.
+
+### Implementation sequence and acceptance checks
+
+1. Establish the structured dose metadata and shared classification resolver;
+   add the optional highlighting specification and resolved annotations to the
+   overview builder. Document every new function, including internal helpers,
+   with roxygen2 headers.
+2. Implement shared annotation-to-display mapping and HTML/gt styling. Cover
+   both overview layouts, relabelling, reordered tibbles, pagination and
+   transposition before exposing the feature through preset wrappers.
+3. Reuse the contract for detail tables and, later, toxicity-scenario tables;
+   avoid separate classification or styling implementations for each class.
+4. Add a review-document example using target-dose highlights and explain
+   all-safe/all-toxic behaviour. Keep unhighlighted sections in the example to
+   demonstrate selective application.
+5. Add editable Word/Excel adapters, with
+   artifact checks of native cell fill and bold properties in exported files.
+
+Meaningful tests check exact annotated cell identities for interval and single
+targets, boundary values, multiple qualifying doses, all-safe/all-toxic
+scenarios, no recommendation, unavailable values, aliases and invalid rules.
+Verify that highlights follow cell identities through layout transformations
+and never change values, denominators or formatted text. Test backend style
+metadata rather than relying on large visual snapshots. Run Air after editing
+R, R Markdown or Quarto files.
+
 Completed in the reporting follow-up:
 
 - [x] Bayer operating-characteristics row sections via `row_groups`, rendered
