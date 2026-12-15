@@ -55,7 +55,14 @@ report_table(x, format = c("kable", "gt", "data.frame"), ...)
 
 \method{report_table}{ToxicityScenarios}(x, format = c("kable", "gt", "data.frame"), ...)
 
-\method{report_table}{tbl_ToxicityScenarios}(x, format = c("kable", "gt", "data.frame"), ..., digits = 3L)
+\method{report_table}{tbl_ToxicityScenarios}(
+  x,
+  format = c("kable", "gt", "data.frame"),
+  ...,
+  digits = 3L,
+  scenario_column_label = "Scenario",
+  dose_labels = paste("Dose", unique(x$dose))
+)
 
 \method{report_table}{list}(x, format = c("kable", "gt", "data.frame"), ...)
 
@@ -85,6 +92,15 @@ stored metadata where available. Use \code{NULL} to remove a stored heading.}
 
 \item{row_groups, layout}{Grouping and layout overrides as in \code{\link[=report_oc_overview]{report_oc_overview()}},
 defaulting to stored values. Changing layout only affects rendering.}
+
+\item{scenario_column_label}{Heading for the scenario column in toxicity
+scenario tables. Defaults to \code{"Scenario"}.}
+
+\item{dose_labels}{Character headings for toxicity scenario doses, in their
+displayed order. Defaults to \code{paste("Dose", unique(x$dose))}. For paginated
+tables, name the vector by dose so each page selects its own headings.
+Alternatively, supply a function that takes the doses and returns headings;
+it is called separately for each page.}
 }
 \value{
 A \code{knitr_kable}, \code{gt_tbl}, or formatted data frame. For a list of reporting
@@ -134,6 +150,11 @@ The source tibble retains its original column names and unrounded values;
 use \code{dplyr::rename()} before rendering to customize individual labels.
 }
 
+\examples{
+truths <- ToxicityScenarios(dose_grid = c(5, 10), scenarios = list(Low = function(dose) dose / 20))
+report_table(truths, scenario_column_label = "Setting",
+  dose_labels = c("5 mg", "10 mg"))
+}
 \seealso{
 \code{\link[=report_paginate]{report_paginate()}}, \code{\link[gt:gtsave]{gt::gtsave()}}
 }

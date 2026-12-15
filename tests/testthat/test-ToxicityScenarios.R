@@ -99,6 +99,75 @@ test_that("toxicity tables preserve pairing and support both renderers", {
   expect_equal(rendered[["_data"]][[2]], c(.05, .1))
 })
 
+test_that("toxicity column headings can be customized", {
+  x <- toxicity_test_scenarios()
+  labels <- function(dose) paste(dose, "mg")
+  display <- report_table(
+    x,
+    "data.frame",
+    scenario_column_label = "Setting",
+    dose_labels = labels
+  )
+  expect_equal(names(display), c("Setting", "5 mg", "10 mg", "20 mg"))
+  expect_equal(
+    names(report_table(x, "data.frame", dose_labels = c("A", "B", "C"))),
+    c("Scenario", "A", "B", "C")
+  )
+  expect_match(
+    paste(
+      report_table(x, scenario_column_label = "Setting", dose_labels = labels),
+      collapse = "\n"
+    ),
+    "Setting.*5 mg.*10 mg.*20 mg"
+  )
+  pages <- report_table(
+    report_paginate(x, max_cols = 3),
+    "data.frame",
+    scenario_column_label = "Setting",
+    dose_labels = labels
+  )
+  expect_equal(names(pages[[2]]), c("Setting", "20 mg"))
+  named_pages <- report_table(
+    report_paginate(x, max_cols = 3),
+    "data.frame",
+    dose_labels = c(`5` = "A", `10` = "B", `20` = "C")
+  )
+  expect_equal(names(named_pages[[1]]), c("Scenario", "A", "B"))
+  expect_equal(names(named_pages[[2]]), c("Scenario", "C"))
+  expect_error(report_table(x, dose_labels = c("A", "B")), "Dose labels")
+  expect_error(report_table(x, dose_labels = c(`5` = "A")), "Dose labels")
+  expect_equal(
+    report_table(
+      report_transpose(
+        x,
+        scenario_column_label = "Setting",
+        dose_labels = labels
+      ),
+      "data.frame"
+    )[[1]],
+    c("5 mg", "10 mg", "20 mg")
+  )
+  expect_error(
+    report_table(x, dose_labels = function(dose) rep("same", length(dose))),
+    "unique"
+  )
+  expect_error(
+    report_table(x, dose_labels = function(dose) NA_character_),
+    "Dose labels"
+  )
+  if (requireNamespace("gt", quietly = TRUE)) {
+    expect_equal(
+      names(report_table(
+        x,
+        "gt",
+        scenario_column_label = "Setting",
+        dose_labels = labels
+      )[["_data"]]),
+      names(display)
+    )
+  }
+})
+
 test_that("toxicity plots show the curves and optional target interval", {
   x <- toxicity_test_scenarios()
   p <- plot(x)

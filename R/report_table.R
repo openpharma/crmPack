@@ -11,6 +11,13 @@
 #'   display table with rounded strings and identifier metadata.
 #' @param ... Arguments passed to the renderer, such as `caption` for kable.
 #' @param digits Non-negative number of decimal places used for display.
+#' @param scenario_column_label Heading for the scenario column in toxicity
+#'   scenario tables. Defaults to `"Scenario"`.
+#' @param dose_labels Character headings for toxicity scenario doses, in their
+#'   displayed order. Defaults to `paste("Dose", unique(x$dose))`. For paginated
+#'   tables, name the vector by dose so each page selects its own headings.
+#'   Alternatively, supply a function that takes the doses and returns headings;
+#'   it is called separately for each page.
 #' @param title,spanner Optional title and result-column heading, defaulting to
 #'   stored metadata where available. Use `NULL` to remove a stored heading.
 #' @param scenario_labels,column_labels,probability_labels Optional named display-label overrides.
@@ -24,6 +31,10 @@
 #'   `report_table(x, format = "gt") |> gt::gtsave("table.docx")`. This
 #'   requires `gt`, `rmarkdown`, and Pandoc. Save each rendered part separately
 #'   when exporting a paginated table.
+#' @examples
+#' truths <- ToxicityScenarios(dose_grid = c(5, 10), scenarios = list(Low = function(dose) dose / 20))
+#' report_table(truths, scenario_column_label = "Setting",
+#'   dose_labels = c("5 mg", "10 mg"))
 #' @seealso [report_paginate()], [gt::gtsave()]
 #' @export
 report_table <- function(x, format = c("kable", "gt", "data.frame"), ...) {
@@ -46,12 +57,40 @@ report_table.tbl_ToxicityScenarios <- function(
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
-  digits = 3L
+  digits = 3L,
+  scenario_column_label = "Scenario",
+  dose_labels = paste("Dose", unique(x$dose))
 ) {
   format <- match.arg(format)
   assert_count(digits)
   scenarios <- unique(x$scenario)
   doses <- unique(x$dose)
+  assert_string(scenario_column_label, min.chars = 1L)
+  headers <- if (is.function(dose_labels)) {
+    dose_labels(doses)
+  } else if (is.character(dose_labels) && !is.null(names(dose_labels))) {
+    if (
+      anyNA(names(dose_labels)) ||
+        any(!nzchar(names(dose_labels))) ||
+        anyDuplicated(names(dose_labels))
+    ) {
+      stop("Named dose labels must have unique, nonempty dose names.")
+    }
+    unname(dose_labels[match(as.character(doses), names(dose_labels))])
+  } else {
+    dose_labels
+  }
+  if (
+    !is.character(headers) ||
+      length(headers) != length(doses) ||
+      anyNA(headers) ||
+      any(!nzchar(trimws(headers))) ||
+      anyDuplicated(c(scenario_column_label, headers))
+  ) {
+    stop(
+      "Dose labels must be nonempty, unique character headings, distinct from the scenario column label."
+    )
+  }
   # Index explicitly so reordering the long tibble does not change cell pairing.
   keys <- paste(match(x$scenario, scenarios), match(x$dose, doses), sep = ":")
   if (
@@ -61,9 +100,10 @@ report_table.tbl_ToxicityScenarios <- function(
       "The toxicity scenario table requires exactly one row per scenario and dose."
     )
   }
-  wide <- data.frame(Scenario = scenarios, check.names = FALSE)
+  wide <- data.frame(scenarios, check.names = FALSE)
+  names(wide) <- scenario_column_label
   for (i in seq_along(doses)) {
-    wide[[paste0("Dose ", doses[i])]] <- x$prob[
+    wide[[headers[i]]] <- x$prob[
       match(paste(seq_along(scenarios), i, sep = ":"), keys)
     ]
   }
