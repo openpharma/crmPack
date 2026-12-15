@@ -18,6 +18,7 @@ report_oc_overview(
   row_groups = NULL,
   layout = c("statistics", "scenarios"),
   highlight = NULL,
+  toxicity_scenarios = NULL,
   ...
 )
 }
@@ -74,6 +75,13 @@ expanded rows within each statistic and scenario, including no recommendation
 for selection statistics. All ties are highlighted; missing values are omitted.
 Scalar statistics cannot be highlighted. See \code{\link[=report_export]{report_export()}} for editable
 Word and Excel output and \code{\link[=report_table]{report_table()}} for appearance controls.}
+
+\item{toxicity_scenarios}{Optional \code{\link[=ToxicityScenarios]{ToxicityScenarios()}} supplying a leading
+\verb{True dose toxicity} section (dose columns in the scenarios layout). Scenario
+names must match \code{x}, regardless of order, and the dose grid must match every
+simulation grid. Probabilities use two decimal places. Labels, row groups and
+highlighting can refer to \code{true_toxicity}; target highlighting uses the
+supplied scenarios and their target.}
 
 \item{...}{Arguments passed to \code{\link[=report_table]{report_table()}} when rendering.}
 }

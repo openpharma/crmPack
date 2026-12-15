@@ -660,3 +660,59 @@ test_that("scenario headers cover count variants and keep explicit groups", {
     c("Scenario", "Sample size Mean", "Mean")
   )
 })
+
+test_that("optional true toxicity aligns by name and follows both layouts", {
+  sims <- oc_test_sims()
+  x <- SimulationsSummaryList(A = sims, B = sims)
+  truths <- ToxicityScenarios(
+    scenarios = list(B = function(dose) dose / 5, A = function(dose) dose / 10),
+    dose_grid = c(1, 2, 4),
+    target = .2
+  )
+  out <- report_oc_overview(
+    x,
+    stats = "n_pat_mean",
+    toxicity_scenarios = truths,
+    highlight = list(true_toxicity = "target_dose")
+  )
+  expect_equal(
+    unique(out$stat),
+    c(paste0("true_toxicity::", c(1, 2, 4)), "n_pat_mean")
+  )
+  expect_equal(
+    out$formatted[1:6],
+    c("0.10", "0.20", "0.40", "0.20", "0.40", "0.80")
+  )
+  expect_equal(
+    attr(out, "cell_annotations")$stat,
+    c("true_toxicity::2", "true_toxicity::1")
+  )
+  wide <- report_table(out, format = "data.frame")
+  expect_equal(wide[[1]][1:3], rep("True dose toxicity", 3))
+  transposed <- report_table(out, layout = "scenarios", format = "data.frame")
+  expect_equal(transposed[[2]], c("0.10", "0.20"))
+  for (wrapper in list(
+    report_oc_overview_comprehensive,
+    report_oc_overview_recommendation,
+    report_oc_overview_trial_outcomes
+  )) {
+    report <- wrapper(x, toxicity_scenarios = truths)
+    expect_equal(unique(report$stat)[1], "true_toxicity::1")
+    expect_s3_class(report_table(report, format = "gt"), "gt_tbl")
+  }
+  expect_error(
+    report_oc_overview(x, toxicity_scenarios = 1),
+    "ToxicityScenarios"
+  )
+  wrong <- truths
+  names(wrong@scenarios) <- c("A", "C")
+  expect_error(
+    report_oc_overview(x, toxicity_scenarios = wrong),
+    "names must match"
+  )
+  wrong <- ToxicityScenarios(scenarios = truths@scenarios, dose_grid = c(1, 2))
+  expect_error(
+    report_oc_overview(x, toxicity_scenarios = wrong),
+    "dose grid must match"
+  )
+})

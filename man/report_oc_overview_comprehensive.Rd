@@ -23,7 +23,8 @@ report_oc_detail_mean_sd(x, title = NULL, ...)
 \item{spanner}{Optional heading spanning result columns.}
 
 \item{...}{Additional arguments to \code{\link[=report_oc_overview]{report_oc_overview()}} or
-\code{\link[=report_oc_detail]{report_oc_detail()}}, such as \code{format}, \code{scenario_labels}, and \code{highlight}. Arguments
+\code{\link[=report_oc_detail]{report_oc_detail()}}, such as \code{format}, \code{scenario_labels}, and \code{highlight}. Overview wrappers also
+accept \code{toxicity_scenarios} to include true dose toxicity probabilities. Arguments
 fixed by the chosen configuration cannot be supplied again here.}
 }
 \value{

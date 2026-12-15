@@ -438,6 +438,27 @@ columns and gt spanners/footnotes are not transferred. Excel cells retain
 formatted display strings, including mean/SD summaries; use the source tibble
 for unrounded analysis values. Pagination and transposition preserve highlights.
 
+## True toxicity probabilities in the overview
+
+Pass `toxicity_scenarios = truths` to prepend the true probabilities, displayed
+with two decimal places. Scenarios align by their original names, and dose grids
+must match the simulations. The wrappers forward this argument through `...`.
+In the scenarios layout, the probabilities become the first group of dose columns.
+Target highlighting for `true_toxicity` uses the supplied scenarios' target.
+
+```{r reporting-overview-truths}
+with_truths <- report_oc_overview_comprehensive(
+    bayer_oc,
+    toxicity_scenarios = truths,
+    highlight = list(true_toxicity = "target_dose", dose_selection = "target_dose")
+)
+report_table(with_truths, format = report_format)
+report_table(
+    report_oc_overview_recommendation(oc, toxicity_scenarios = truths),
+    format = report_format
+)
+```
+
 ## Plots
 
 PDF pp. 4–5: selection percentages and patient counts.

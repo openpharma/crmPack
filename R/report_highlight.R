@@ -119,11 +119,18 @@ h_oc_highlight <- function(result, highlight, selected, x) {
       if (rule == "target_dose") {
         sims <- x@simulations[[scenario]]
         grid <- h_report_dose_grid(sims)
-        target <- x@target
+        truths <- attr(result, "toxicity_scenarios")
+        supplied_truth <- !detail && id == "true_toxicity" && !is.null(truths)
+        target <- if (supplied_truth) truths@target else x@target
         if (!length(target)) {
           stop("Target-dose highlighting requires a target.")
         }
-        probs <- h_toxicity_prob(get_simulation_truth(sims), grid, scenario)
+        truth <- if (supplied_truth) {
+          truths@scenarios[[scenario]]
+        } else {
+          get_simulation_truth(sims)
+        }
+        probs <- h_toxicity_prob(truth, grid, scenario)
         target_doses <- h_true_mtd(grid, probs, target)
         info <- metadata[
           metadata$scenario == scenario & metadata$stat %in% ids,

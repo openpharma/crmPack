@@ -49,6 +49,12 @@
 #'   for selection statistics. All ties are highlighted; missing values are omitted.
 #'   Scalar statistics cannot be highlighted. See [report_export()] for editable
 #'   Word and Excel output and [report_table()] for appearance controls.
+#' @param toxicity_scenarios Optional [ToxicityScenarios()] supplying a leading
+#'   `True dose toxicity` section (dose columns in the scenarios layout). Scenario
+#'   names must match `x`, regardless of order, and the dose grid must match every
+#'   simulation grid. Probabilities use two decimal places. Labels, row groups and
+#'   highlighting can refer to `true_toxicity`; target highlighting uses the
+#'   supplied scenarios and their target.
 #' @param ... Arguments passed to [report_table()] when rendering.
 #'
 #' @return A `tbl_OCOverview` tibble with columns `scenario`, `stat`, `label`,
@@ -103,6 +109,7 @@ report_oc_overview <- function(
   row_groups = NULL,
   layout = c("statistics", "scenarios"),
   highlight = NULL,
+  toxicity_scenarios = NULL,
   ...
 ) {
   assert_class(x, "SimulationsSummaryList")
@@ -140,6 +147,19 @@ report_oc_overview <- function(
       row_groups <- defaults$groups[sources]
       names(row_groups) <- names(selected)
       row_groups <- row_groups[!is.na(row_groups)]
+    }
+  }
+  if (!is.null(toxicity_scenarios)) {
+    truth_stat <- h_oc_truth_stat(toxicity_scenarios, x)
+    if ("true_toxicity" %in% names(selected)) {
+      stop(
+        "Statistic ID 'true_toxicity' is reserved when toxicity_scenarios is supplied."
+      )
+    }
+    selected <- c(list(true_toxicity = truth_stat), selected)
+    sources <- c(true_toxicity = NA_character_, sources)
+    if (!"true_toxicity" %in% names(row_groups)) {
+      row_groups <- c(true_toxicity = "True dose toxicity", row_groups)
     }
   }
   scenarios <- names(x@simulations)
@@ -232,6 +252,7 @@ report_oc_overview <- function(
     }
   ))
   attr(result, "cell_metadata") <- h_oc_cell_metadata(result, selected, x)
+  attr(result, "toxicity_scenarios") <- toxicity_scenarios
   result <- h_oc_highlight(result, highlight, selected, x)
   if (format == "tibble") {
     return(result)
@@ -626,4 +647,35 @@ h_oc_row_groups <- function(ids, groups, validate = TRUE) {
   specific <- ids %in% names(groups)
   out[specific] <- groups[ids[specific]]
   stats::setNames(unname(out), ids)
+}
+
+#' Build the Optional True Toxicity Overview Statistic
+#' @param truths Supplied toxicity scenarios.
+#' @param x Simulation summary collection to align with the scenarios.
+#' @return A dose-indexed statistic with cached true probabilities.
+#' @keywords internal
+#' @noRd
+h_oc_truth_stat <- function(truths, x) {
+  assert_class(truths, "ToxicityScenarios")
+  validObject(truths)
+  if (!setequal(names(truths@scenarios), names(x@simulations))) {
+    stop("toxicity_scenarios names must match the simulation scenario names.")
+  }
+  for (sims in x@simulations) {
+    if (!identical(as.numeric(h_report_dose_grid(sims)), truths@dose_grid)) {
+      stop(
+        "toxicity_scenarios dose grid must match every simulation dose grid."
+      )
+    }
+  }
+  probabilities <- tidy(truths)
+  OCStat(
+    "True dose toxicity",
+    function(sims, summary, scenario) {
+      rows <- probabilities[probabilities$scenario == scenario, ]
+      stats::setNames(as.list(rows$prob), as.character(rows$dose))
+    },
+    format = "%.2f",
+    dose_rows = TRUE
+  )
 }
