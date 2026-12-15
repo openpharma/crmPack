@@ -718,7 +718,7 @@ report_table(merck, format = report_format)
 
 These additions go beyond the screenshot layouts: reversible transposition,
 unrounded cell inspection,
-automatic column pagination, markdown rendering, and optional gt/Word export.
+automatic column pagination, markdown rendering, and Word/Excel/HTML export.
 See the package vignette for export prerequisites.
 
 ## Transpose tables
@@ -754,22 +754,48 @@ report_table(
 )
 ```
 
-## Export tables to Word and HTML
+## Export tables to Word, Excel and HTML
 
-Export the overview to Word and the detailed table to HTML using `gt` and
-`gt::gtsave()`. The loop exports each paginated overview part to its own Word
-file. This chunk is shown but not executed automatically because it writes
-files. To run it manually, install `gt` and its Word-export dependency
-`rmarkdown`; Word export also requires Pandoc.
+Use `report_export()` on the reporting object, before rendering it with
+`report_table()`, to create editable Word or Excel tables. Word requires the
+optional `flextable` package; Excel requires `openxlsx2`. Install them separately
+with `install.packages(c("flextable", "openxlsx2"))` if needed. These examples
+are not evaluated automatically because they write files; existing files at
+the chosen paths are overwritten.
 
 ```{r reporting-export, eval=FALSE}
-report_table(pmda, format = "gt") |> gt::gtsave("overview.docx")
-report_table(merck, format = "gt") |> gt::gtsave("detail.html")
-parts <- report_table(report_paginate(pmda, max_cols = 4), format = "gt")
-for (i in seq_along(parts)) {
-    gt::gtsave(parts[[i]], sprintf("overview-%d.docx", i))
-}
+report_export(pmda, "overview.docx")
+report_export(merck, "detail.xlsx")
+report_export(highlighted_bayer, "highlighted-overview.docx")
+report_export(highlighted_bayer, "highlighted-overview.xlsx")
 ```
+
+The Office exports retain titles, display labels, formatted values and the
+semantic highlights selected by `highlight`. Use `highlight_style` to change
+the appearance. Export the same reporting object to HTML with `gt::gtsave()`
+when the optional `gt` package is installed:
+
+```{r reporting-export-html, eval=FALSE}
+report_table(highlighted_bayer, format = "gt") |>
+    gt::gtsave("highlighted-overview.html")
+```
+
+Pass paginated reports directly to `report_export()`: each part becomes a table
+in one Word document or a worksheet in one Excel workbook. Transposed reports
+are also supported, and highlights follow their cells in both cases.
+
+```{r reporting-export-pages, eval=FALSE}
+pages <- report_paginate(highlighted_bayer, max_cols = 4)
+report_export(pages, "overview-pages.docx")
+report_export(pages, "overview-pages.xlsx")
+report_export(report_transpose(highlighted_bayer), "overview-transposed.xlsx")
+```
+
+These exports use the flat display layout: row groups become identifier
+columns, and native gt spanners and footnotes are not transferred. Arbitrary
+styles added directly to a rendered gt table are not carried over. Excel cells
+contain formatted display strings, including mean (SD) and min–max summaries.
+Use the unrounded source values for calculations, as shown below.
 
 ## Reporting combined stopping rules
 
@@ -941,50 +967,30 @@ tables also has no `RuleDesign` method currently yet (but this could be added if
 
 ## Export reporting tables to Excel
 
-Excel export requires no changes to crmPack. After running the examples above,
-use `report_table(..., format = "data.frame")` to obtain flat tables with the
-configured layout, labels and formatted cell contents. The optional
-[writexl package](https://docs.ropensci.org/writexl/reference/write_xlsx.html)
-writes a named list of data frames as separate worksheets in one workbook.
-Install it separately with `install.packages("writexl")` if needed. The export
-chunks below are not evaluated automatically because they write files.
+Use `report_export()` to collect different report types in one workbook.
+Each list element is written to its own worksheet, named `Table 1`, `Table 2`,
+and so on. Display options such as `digits` are passed to each table renderer;
+for different options per table, export those tables separately.
 
 ```{r reporting-excel-display, eval=FALSE}
-writexl::write_xlsx(
-    list(
-        Scenarios = report_table(truths, format = "data.frame", digits = 3),
-        Prior = report_table(prior_table, format = "data.frame", digits = 3),
-        Trial_realizations = report_table(
-            data_table,
-            format = "data.frame",
-            digits = 3,
-            probability_labels = c(
-                underdosing = "P(UDS)",
-                target = "P(TDS)",
-                overdose = "P(ODS)"
-            )
-        ),
-        Bayer_OC = report_table(bayer, format = "data.frame"),
-        BI_OC = report_table(bi, format = "data.frame"),
-        PMDA_OC = report_table(pmda, format = "data.frame"),
-        Merck_detail = report_table(merck, format = "data.frame")
-    ),
-    path = "reporting-tables.xlsx"
+report_export(
+    list(truths, prior_table, data_table, highlighted_bayer, bi, pmda, merck),
+    "reporting-tables.xlsx"
 )
 ```
 
-This is a reading-oriented export: numeric display values are rounded strings,
-including combined cells such as mean (SD) and min–max. Row and column groups
-are flattened into identifiers or labels; workbook writers do not automatically
-translate the reporting metadata into merged spanners, titles or footnotes.
-HTML borders, colors and other gt styling are also absent from this flat export.
+### Unrounded numeric data for calculations
 
-For calculations in Excel, export the unrounded source data instead. Prior
-summaries and `tidy(truths)` already have ordinary numeric columns. OC tables
-store numeric components in a `value` list column, which must be expanded before
-writing with writexl. `tidyr::unnest_longer()` puts each component in its own row;
-`component` records component names or positions. This also handles multi-value
-cells such as mean/SD and ranges without parsing their formatted strings.
+The presentation export above retains highlights and readable summaries.
+For calculations in Excel, export the unrounded source data instead. The
+following alternative uses the optional `writexl` and `tidyr` packages; install
+them separately with `install.packages(c("writexl", "tidyr"))` if needed.
+Prior summaries and `tidy(truths)` already have ordinary numeric columns. OC
+reports store numeric components in a `value` list column, which must be
+expanded before writing with writexl. `tidyr::unnest_longer()` puts each
+component in its own row; `component` records component names or positions.
+This handles mean/SD and ranges without parsing formatted strings. This raw
+numeric export does not apply reporting highlights or display formatting.
 
 ```{r reporting-excel-numeric, eval=FALSE}
 writexl::write_xlsx(
@@ -1005,28 +1011,3 @@ writexl::write_xlsx(
     path = "reporting-values.xlsx"
 )
 ```
-
-### Styled Excel export with gtxlsx
-
-`gt::gtsave()` does not provide a built-in `.xlsx` export. The request is tracked
-in the open [gt issue #240: Export table as excel](https://github.com/rstudio/gt/issues/240).
-An alternative is [gtxlsx](https://github.com/JanMarvin/gtxlsx), which writes gt
-tables into `openxlsx2` workbooks. Its documented support includes titles,
-spanners, row groups, footnotes and styling. It can be used directly with
-`report_table(..., format = "gt")`, without changing crmPack. Install the optional
-packages separately with `install.packages(c("gt", "gtxlsx", "openxlsx2"))`.
-
-```{r reporting-excel-styled, eval=FALSE}
-excel_table <- report_table(bayer, format = "gt")
-excel_table <- gt::tab_options(excel_table, row_group.as_column = TRUE)
-workbook <- openxlsx2::wb_workbook()$add_worksheet("Bayer OC")
-workbook <- gtxlsx::wb_add_gt(workbook, excel_table, dims = "A1")
-openxlsx2::wb_save(workbook, file = "reporting-styled.xlsx", overwrite = TRUE)
-```
-
-Check the resulting workbook against the HTML for the particular layouts used.
-gtxlsx can preserve numeric cells and their Excel number formats when the gt
-source is numeric, but it cannot recover the separate numeric components of
-crmPack's preformatted OC strings such as mean (SD). Use the numeric export
-above when those components are needed for calculations. Features drawn as
-pictures, such as gt images and nanoplots, are not preserved as ordinary cells.
