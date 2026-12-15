@@ -300,11 +300,21 @@ individual renaming uses a nested list, for example
 Stop rows count rule activations and can overlap, so their percentages need
 not sum to 100.
 
+Each example shows the manual configuration alongside the equivalent exported
+package wrapper. The manual calls are shown without evaluation; the wrapper
+calls build the tables. The shared reporting functions keep their existing
+defaults.
+
 ```{r reporting-bayer}
 bayer_oc <- SimulationsSummaryList(
     simulations,
     target = target
 )
+```
+
+The equivalent manual call is:
+
+```{r bayer-manual, eval=FALSE}
 bayer <- report_oc_overview(
     bayer_oc,
     stats = c(
@@ -353,6 +363,16 @@ bayer <- report_oc_overview(
         n_pat_per_dose = "Patients per dose, mean (SD)",
         n_dlt_per_dose = "DLTs per dose, mean (SD)"
     ),
+    title = "Bayer-style operating characteristics",
+    spanner = sprintf("%d trials per scenario; target 20–35%%", nsim)
+)
+```
+
+Using the package wrapper:
+
+```{r bayer-wrapper}
+bayer <- report_oc_overview_comprehensive(
+    bayer_oc,
     title = "Bayer-style operating characteristics",
     spanner = sprintf("%d trials per scenario; target 20–35%%", nsim)
 )
@@ -507,7 +527,9 @@ short statistic labels, grouped column headers in `gt`, and a footnote defining
 "Stopped" as no final MTD recommendation. The same layout is used for the
 Merck overview below; `stats` determines which results to include.
 
-```{r reporting-bi}
+The equivalent manual call is:
+
+```{r bi-manual, eval=FALSE}
 bi <- report_oc_overview(
     oc,
     layout = "scenarios",
@@ -515,6 +537,15 @@ bi <- report_oc_overview(
         "prop_mtd_under", "prop_mtd_correct", "prop_mtd_over", "prop_mtd_none",
         "n_pat_mean", "n_pat_minmax", "n_dlt_mean", "n_dlt_minmax"
     ),
+    title = "BI-style operating characteristics"
+)
+```
+
+Using the package wrapper:
+
+```{r bi-wrapper}
+bi <- report_oc_overview_recommendation(
+    oc,
     title = "BI-style operating characteristics"
 )
 report_table(bi, format = report_format)
@@ -539,7 +570,9 @@ of zero means that no trial activated the mapped toxicity rule.
 Combine mean patient and DLT counts with the four trial percentages. Keep
 scenarios in rows and group the last four columns under "% of trials with".
 
-```{r reporting-pmda}
+The equivalent manual call is:
+
+```{r pmda-manual, eval=FALSE}
 pmda <- report_oc_overview(
     oc,
     layout = "scenarios",
@@ -565,6 +598,16 @@ pmda <- report_oc_overview(
         max_without_mtd = "% of trials with",
         prop_mtd_over = "% of trials with"
     ),
+    title = "Merck / PMDA-style overview",
+    spanner = sprintf("Simulation results: %d trials; target 20–35%%", nsim)
+)
+```
+
+Using the package wrapper:
+
+```{r pmda-wrapper}
+pmda <- report_oc_overview_trial_outcomes(
+    oc,
     title = "Merck / PMDA-style overview",
     spanner = sprintf("Simulation results: %d trials; target 20–35%%", nsim)
 )
@@ -603,7 +646,9 @@ Build a detailed operating-characteristics table with dose columns and
 scenario groups. Request SDs for per-dose patient and DLT counts, assign
 readable count labels, and render the result with the selected table engine.
 
-```{r reporting-merck}
+The equivalent manual call is:
+
+```{r merck-manual, eval=FALSE}
 merck <- report_oc_detail(
     oc,
     sd = TRUE,
@@ -611,6 +656,15 @@ merck <- report_oc_detail(
         n_dlt_per_dose = "Patients with DLTs, mean (SD)",
         n_pat_per_dose = "Patients, mean (SD)"
     ),
+    title = "Merck-style per-dose operating characteristics"
+)
+```
+
+Using the package wrapper:
+
+```{r merck-wrapper}
+merck <- report_oc_detail_mean_sd(
+    oc,
     title = "Merck-style per-dose operating characteristics"
 )
 report_table(merck, format = report_format)
