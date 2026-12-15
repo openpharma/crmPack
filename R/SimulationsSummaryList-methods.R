@@ -7,7 +7,7 @@ NULL
 #' patient-count distributions, with a panel for each scenario. Counts include placebo
 #' and unvisited doses (zero patients).
 #' Selection percentages use all trials as their denominator, including trials
-#' without a recommendation, which appear as `None`. No summaries or MCMC are
+#' without a recommendation, which appear as `None` before the dose values. No summaries or MCMC are
 #' recomputed. Existing single-simulation plotting methods are unaffected.
 #'
 #' @param x A `SimulationsSummaryList`.
@@ -75,7 +75,7 @@ setMethod(
     }))
     levels <- as.character(sort(unique(values$dose[!is.na(values$dose)])))
     if (type == "doseSelected") {
-      levels <- c(levels, "None")
+      levels <- c("None", levels)
     }
     values$dose_label <- factor(
       ifelse(is.na(values$dose), "None", as.character(values$dose)),

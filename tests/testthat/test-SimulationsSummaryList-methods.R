@@ -13,7 +13,7 @@ test_that("faceted selection plots include unused doses and absent recommendatio
   expect_equal(axis$limits, c(0, 100))
   expect_equal(axis$get_labels(c(0, 10, 100)), c("0", "10", "100"))
   expect_equal(levels(p$data$scenario), c("Z first", "A second"))
-  expect_equal(levels(p$data$dose_label), c("1", "2", "4", "None"))
+  expect_equal(levels(p$data$dose_label), c("None", "1", "2", "4"))
   expect_equal(p$data$value, c(100 / 3, 100 / 3, 0, 100 / 3, 0, 0, 100, 0))
   built <- ggplot_build(p)
   expect_equal(
@@ -53,8 +53,14 @@ test_that("facets handle scenario-specific grids with shared y scales", {
   x <- SimulationsSummaryList(A = sims, B = general)
   p <- plot(x, scales = "free_x", scenario_labels = c(A = "Same", B = "Same"))
   built <- ggplot_build(p)
-  expect_equal(length(built$layout$panel_scales_x[[1]]$get_breaks()), 4L)
-  expect_equal(length(built$layout$panel_scales_x[[2]]$get_breaks()), 3L)
+  expect_equal(
+    as.character(built$layout$panel_scales_x[[1]]$get_breaks()),
+    c("None", "1", "2", "4")
+  )
+  expect_equal(
+    as.character(built$layout$panel_scales_x[[2]]$get_breaks()),
+    c("None", "2", "8")
+  )
   expect_equal(built$layout$layout$SCALE_Y, c(1L, 1L))
   expect_equal(length(unique(p$data$scenario)), 2L)
   expect_equal(p$data$value[p$data$scenario == "B"], c(0, 50, 50))
