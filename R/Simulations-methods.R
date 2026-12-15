@@ -1366,9 +1366,10 @@ setMethod(
 #'   stored simulation truth; supply explicitly for older objects.
 #' @param target (`numeric`)\cr the target toxicity interval (default: 20-35%)
 #'   or a single target toxicity rate. For a single rate, the true MTD is the
-#'   highest dose on the dose grid with true toxicity strictly below the target;
+#'   highest dose on the dose grid with true toxicity at or below the target;
 #'   if no dose qualifies, there is no true MTD. Selection success is the
-#'   proportion of all trials selecting that dose.
+#'   proportion of all trials selecting that dose, or making no recommendation
+#'   when all grid doses exceed the target.
 #' @param ... additional arguments can be supplied here for `truth`.
 #'
 #' @return An object of class [`GeneralSimulationsSummary`].
@@ -1399,13 +1400,8 @@ setMethod(
     true_tox <- truth(dose_grid, ...)
 
     # Identify the true MTD(s) on the dose grid. An interval can contain several
-    # target doses, whereas a scalar target uses the highest dose strictly below it.
-    true_mtd <- if (length(target) == 2L) {
-      dose_grid[true_tox >= target[1L] & true_tox <= target[2L]]
-    } else {
-      eligible_doses <- dose_grid[true_tox < target]
-      if (length(eligible_doses)) max(eligible_doses) else numeric()
-    }
+    # target doses, whereas a scalar target uses the highest dose at or below it.
+    true_mtd <- h_true_mtd(dose_grid, true_tox, target)
 
     # Find dose interval corresponding to target tox interval.
     target_dose_interval <- sapply(
@@ -1545,7 +1541,11 @@ setMethod(
     # Proportion of trials selecting target MTD.
     tox_at_doses <- truth(dose_selected, ...)
     prop_at_target <- if (length(target) == 1L) {
-      mean(!is.na(object@doses) & object@doses %in% true_mtd)
+      if (length(true_mtd)) {
+        mean(!is.na(object@doses) & object@doses %in% true_mtd)
+      } else {
+        mean(is.na(object@doses))
+      }
     } else {
       mean((tox_at_doses > target[1]) & (tox_at_doses < target[2]))
     }
@@ -1807,9 +1807,10 @@ setMethod(
 #'   stored simulation truth; supply explicitly for older objects.
 #' @param target (`numeric`)\cr the target toxicity interval (default: 20-35%)
 #'   or a single target toxicity rate. For a single rate, the true MTD is the
-#'   highest dose on the dose grid with true toxicity strictly below the target;
+#'   highest dose on the dose grid with true toxicity at or below the target;
 #'   if no dose qualifies, there is no true MTD. Selection success is the
-#'   proportion of all trials selecting that dose.
+#'   proportion of all trials selecting that dose, or making no recommendation
+#'   when all grid doses exceed the target.
 #' @param ... additional arguments can be supplied here for `truth`.
 #'
 #' @return An object of class [`SimulationsSummary`].
@@ -2890,7 +2891,7 @@ setMethod(
 #'     across trials. A selected dose of zero indicates that the trial stopped
 #'     because all doses in the dose grid appeared too toxic. Red triangles mark
 #'     dose-grid levels whose true toxicity is within the target interval, or
-#'     the highest dose with true toxicity strictly below a single target rate.}
+#'     the highest dose with true toxicity at or below a single target rate.}
 #'   \item{`"propDLTs"`}{The distribution of the percentage of patients with
 #'     dose-limiting toxicities (DLTs). For trials with a placebo, this is the
 #'     percentage among patients assigned to an active dose.}

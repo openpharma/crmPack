@@ -51,7 +51,7 @@ an active dose are included.}
 across trials. A selected dose of zero indicates that the trial stopped
 because all doses in the dose grid appeared too toxic. Red triangles mark
 dose-grid levels whose true toxicity is within the target interval, or
-the highest dose with true toxicity strictly below a single target rate.}
+the highest dose with true toxicity at or below a single target rate.}
 \item{\code{"propDLTs"}}{The distribution of the percentage of patients with
 dose-limiting toxicities (DLTs). For trials with a placebo, this is the
 percentage among patients assigned to an active dose.}

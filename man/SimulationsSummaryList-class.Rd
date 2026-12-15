@@ -12,7 +12,8 @@ SimulationsSummaryList(..., target = c(0.2, 0.35), stop_categories = NULL)
 \arguments{
 \item{...}{Uniquely named simulation objects, or one named list of objects.}
 
-\item{target}{Shared increasing length-two target toxicity interval.}
+\item{target}{Shared target toxicity probability or increasing length-two interval.
+See \code{\link[=report_mtd_classification]{report_mtd_classification()}} for scalar-target classification.}
 
 \item{stop_categories}{Named list mapping categories to report labels, shared
 across scenarios. \code{NULL} keeps provided report labels, falling back to
@@ -35,7 +36,8 @@ different dose grids. Counts include placebo observations.
 
 \item{\code{summaries}}{Named list of cached per-scenario summary objects.}
 
-\item{\code{target}}{Shared increasing length-two target toxicity interval.}
+\item{\code{target}}{Shared target toxicity probability or increasing length-two interval.
+See \code{\link[=report_mtd_classification]{report_mtd_classification()}} for scalar-target classification.}
 
 \item{\code{stop_categories}}{Named list of resolved stopping-category mappings, one
 per scenario. Rules without class metadata remain individual labels.}

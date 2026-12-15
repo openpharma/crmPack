@@ -614,14 +614,15 @@ DualSimulations <- function(rho_est, sigma2w_est, fit_biomarker, ...) {
 #' @slot target_dose_interval (`numeric`)\cr corresponding target dose interval
 #'   or continuous dose at a single target rate (not necessarily on the dose grid)
 #' @slot true_mtd (`numeric`)\cr dose-grid level(s) whose true toxicity lies in
-#'   the target interval, or the highest dose with true toxicity strictly below a scalar target
+#'   the target interval, or the highest dose with true toxicity at or below a scalar target
 #'   (empty if no dose qualifies)
 #' @slot nsim (`integer`)\cr number of simulations
 #' @slot prop_dlts (`ANY`)\cr A numeric array (multi-dimensional) or list representing proportions of DLTs in the trials
 #' @slot mean_tox_risk (`numeric`)\cr mean toxicity risks for the patients
 #' @slot dose_selected (`numeric`)\cr doses selected as MTD
 #' @slot tox_at_doses_selected (`numeric`)\cr true toxicity at doses selected
-#' @slot prop_at_target (`numeric`)\cr Proportion of trials selecting target MTD
+#' @slot prop_at_target (`numeric`)\cr Proportion of trials selecting target MTD;
+#'   for scalar targets with no true MTD, proportion making no recommendation
 #' @slot dose_most_selected (`numeric`)\cr dose most often selected as MTD
 #' @slot obs_tox_rate_at_dose_most_selected (`numeric`)\cr observed toxicity rate at dose most often selected
 #' @slot n_obs (`ANY`)\cr A numeric array (multi-dimensional) or list representing number of patients overall.

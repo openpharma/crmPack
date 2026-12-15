@@ -26,7 +26,7 @@ function is provided for this class.
 or continuous dose at a single target rate (not necessarily on the dose grid)}
 
 \item{\code{true_mtd}}{(\code{numeric})\cr dose-grid level(s) whose true toxicity lies in
-the target interval, or the highest dose with true toxicity strictly below a scalar target
+the target interval, or the highest dose with true toxicity at or below a scalar target
 (empty if no dose qualifies)}
 
 \item{\code{nsim}}{(\code{integer})\cr number of simulations}
@@ -39,7 +39,8 @@ the target interval, or the highest dose with true toxicity strictly below a sca
 
 \item{\code{tox_at_doses_selected}}{(\code{numeric})\cr true toxicity at doses selected}
 
-\item{\code{prop_at_target}}{(\code{numeric})\cr Proportion of trials selecting target MTD}
+\item{\code{prop_at_target}}{(\code{numeric})\cr Proportion of trials selecting target MTD;
+for scalar targets with no true MTD, proportion making no recommendation}
 
 \item{\code{dose_most_selected}}{(\code{numeric})\cr dose most often selected as MTD}
 

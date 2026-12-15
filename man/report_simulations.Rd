@@ -29,7 +29,12 @@ with a matrix \code{stop_report} slot.}
 
 \item{quantiles}{Numeric probabilities at which to summarize sample size.}
 
-\item{target}{Increasing length-two toxicity interval, including both bounds.}
+\item{target}{Target toxicity probability or increasing length-two interval,
+including both bounds. For a scalar, the correct MTD is the highest grid
+dose with true DLT probability at or below target. Lower doses are
+underestimated and higher doses overestimated. If all grid doses exceed
+target, every dose is overestimated and no recommendation is correct.
+If all qualify, the highest grid dose is correct.}
 
 \item{stop_categories}{Optional named list mapping category names to stopping
 rule report labels. Categories count trials where any mapped rule fired,
@@ -57,7 +62,9 @@ quantile columns named \verb{q<percent>}. SD is \code{NA} for one trial.
 or categories need not sum to 100. Missing stop outcomes propagate.
 \item MTD classification has \code{classification}, \code{n}, \code{percent}, with categories
 \code{correct}, \code{overestimated}, \code{underestimated}, \code{none}. Only missing final
-recommendations count as \code{none}; truth is evaluated only at selected doses.
+recommendations count as \code{none}. For scalar targets with all doses above
+target, these also count as \code{correct}, so the categories overlap.
+Percentages always use all trials as their denominator.
 }
 }
 \description{

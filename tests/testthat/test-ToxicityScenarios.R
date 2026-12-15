@@ -32,7 +32,18 @@ test_that("toxicity scenario validation rejects malformed inputs and curves", {
   for (grid in list(numeric(), c(2, 1), c(1, 1), c(1, Inf), c(NA, 1), -1)) {
     expect_error(ToxicityScenarios(list(a = fun), grid), "dose_grid")
   }
-  for (target in list(.2, c(.3, .2), c(.2, .2), c(0, 2), c(NA, .3))) {
+  for (target in list(
+    -.1,
+    1.1,
+    NA_real_,
+    Inf,
+    c(.1, .2, .3),
+    matrix(.2),
+    c(.3, .2),
+    c(.2, .2),
+    c(0, 2),
+    c(NA, .3)
+  )) {
     expect_error(ToxicityScenarios(list(a = fun), 1:3, target), "target")
   }
   for (value in list(
@@ -133,4 +144,14 @@ test_that("gt rendering gives an actionable missing-dependency error", {
     report_table(toxicity_test_scenarios(), format = "gt"),
     "Package 'gt' is required"
   )
+})
+
+test_that("scalar toxicity targets draw a horizontal reference line", {
+  for (target in c(0, .3, 1)) {
+    x <- toxicity_test_scenarios(target)
+    expect_equal(x@target, target)
+    expect_equal(ggplot_build(plot(x))$data[[1]]$yintercept, target)
+    expect_equal(tidy(x)$prob, tidy(toxicity_test_scenarios(NULL))$prob)
+    expect_equal(report_table(x), report_table(toxicity_test_scenarios(NULL)))
+  }
 })

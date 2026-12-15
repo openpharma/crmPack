@@ -26,8 +26,8 @@ Log scaling requires strictly positive doses.}
 or place ticks and grid lines at \code{"dosegrid"} values.}
 }
 \value{
-A \code{ggplot} with one curve per scenario and an optional shaded target
-interval. Points identify the supplied dose grid; lines join those points.
+A \code{ggplot} with one curve per scenario and an optional target
+line (single probability) or shaded interval. Points identify the supplied dose grid; lines join those points.
 }
 \description{
 Plot True Toxicity Scenarios

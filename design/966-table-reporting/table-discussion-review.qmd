@@ -189,6 +189,25 @@ oc <- SimulationsSummaryList(
 )
 ```
 
+## Single-probability targets
+
+A single target DLT probability is also supported, for example `target = 0.30`,
+in both `ToxicityScenarios` and `SimulationsSummaryList`. For a single target,
+the correct MTD is the **highest dose on the scenario's dose grid whose true DLT
+probability is at or below target**. Lower doses are classified as under and
+higher doses as over. Thus, if 20 mg has 25% DLT probability and 30 mg has 31%,
+a 30% target makes 20 mg correct and 30 mg over. A dose exactly at 30% qualifies.
+If all doses are at or below target, the highest dose is correct. If all doses
+exceed target, all dose recommendations are over and no recommendation is the
+correct decision. Correct-decision percentages use all simulated trials as the
+denominator. No recommendation is also reported separately, so it overlaps with
+correct decisions in the all-toxic case; those percentages need not sum to 100.
+For interval targets, classification continues to use the true probability
+relative to the inclusive interval bounds. Scenario plots show a horizontal
+line for a single target and a shaded band for an interval; `NULL` omits the
+reference in `ToxicityScenarios`. Targets must be supplied separately to the
+scenario container and the simulation summary collection.
+
 # Bayer
 
 ## Prior definition plot

@@ -14,7 +14,7 @@ ToxicityScenarios(scenarios, dose_grid, target = NULL)
 
 \item{dose_grid}{Finite, non-negative, strictly increasing numeric dose grid.}
 
-\item{target}{Optional length-two target toxicity interval, or \code{NULL}.}
+\item{target}{Optional target toxicity probability, increasing length-two interval, or \code{NULL}.}
 }
 \value{
 A \code{ToxicityScenarios} object.
@@ -32,7 +32,7 @@ Combination dose grids are not supported.
 
 \item{\code{dose_grid}}{Finite, non-negative, strictly increasing numeric dose grid.}
 
-\item{\code{target}}{Optional target interval, stored as an empty numeric vector
+\item{\code{target}}{Optional target probability or interval, stored as an empty numeric vector
 when absent.}
 }}
 

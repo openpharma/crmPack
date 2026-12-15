@@ -45,12 +45,15 @@ v_simulations_summary_list <- function(object) {
       }
       assert_numeric(
         object@target,
-        len = 2L,
+        min.len = 1L,
+        max.len = 2L,
         lower = 0,
         upper = 1,
         any.missing = FALSE
       )
-      if (object@target[1L] >= object@target[2L]) {
+      if (
+        length(object@target) == 2L && object@target[1L] >= object@target[2L]
+      ) {
         stop("target must be strictly increasing.")
       }
       for (sims in object@simulations) {
@@ -71,7 +74,8 @@ v_simulations_summary_list <- function(object) {
 #'
 #' @slot simulations Named list of original simulation objects.
 #' @slot summaries Named list of cached per-scenario summary objects.
-#' @slot target Shared increasing length-two target toxicity interval.
+#' @slot target Shared target toxicity probability or increasing length-two interval.
+#'   See [report_mtd_classification()] for scalar-target classification.
 #' @slot stop_categories Named list of resolved stopping-category mappings, one
 #'   per scenario. Rules without class metadata remain individual labels.
 #' @export
@@ -89,7 +93,8 @@ v_simulations_summary_list <- function(object) {
 
 #' @rdname SimulationsSummaryList-class
 #' @param ... Uniquely named simulation objects, or one named list of objects.
-#' @param target Shared increasing length-two target toxicity interval.
+#' @param target Shared target toxicity probability or increasing length-two interval.
+#'   See [report_mtd_classification()] for scalar-target classification.
 #' @param stop_categories Named list mapping categories to report labels, shared
 #'   across scenarios. `NULL` keeps provided report labels, falling back to
 #'   class-based defaults only when no labels are available. Explicit mappings
@@ -116,8 +121,15 @@ SimulationsSummaryList <- function(
     simulations <- simulations[[1L]]
   }
   h_oc_names(simulations)
-  assert_numeric(target, len = 2L, lower = 0, upper = 1, any.missing = FALSE)
-  if (target[1L] >= target[2L]) {
+  assert_numeric(
+    target,
+    min.len = 1L,
+    max.len = 2L,
+    lower = 0,
+    upper = 1,
+    any.missing = FALSE
+  )
+  if (length(target) == 2L && target[1L] >= target[2L]) {
     stop("target must be strictly increasing.")
   }
   categories <- lapply(simulations, function(sims) {

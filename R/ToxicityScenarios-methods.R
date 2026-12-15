@@ -33,8 +33,8 @@ setMethod("tidy", signature(x = "ToxicityScenarios"), function(x, ...) {
 #' @inheritParams h_prob_dose_axis
 #' @param y Unused.
 #' @param ... Unused.
-#' @return A `ggplot` with one curve per scenario and an optional shaded target
-#'   interval. Points identify the supplied dose grid; lines join those points.
+#' @return A `ggplot` with one curve per scenario and an optional target
+#'   line (single probability) or shaded interval. Points identify the supplied dose grid; lines join those points.
 #' @export
 setMethod(
   "plot",
@@ -58,7 +58,9 @@ setMethod(
         group = .data$scenario
       )
     )
-    if (length(x@target)) {
+    if (length(x@target) == 1L) {
+      p <- p + geom_hline(yintercept = x@target, linetype = "dashed")
+    } else if (length(x@target) == 2L) {
       p <- p +
         annotate(
           "rect",

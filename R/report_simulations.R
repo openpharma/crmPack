@@ -10,7 +10,12 @@
 #'   observations. `report_stop_reasons()` also accepts a simulation summary
 #'   with a matrix `stop_report` slot.
 #' @param quantiles Numeric probabilities at which to summarize sample size.
-#' @param target Increasing length-two toxicity interval, including both bounds.
+#' @param target Target toxicity probability or increasing length-two interval,
+#'   including both bounds. For a scalar, the correct MTD is the highest grid
+#'   dose with true DLT probability at or below target. Lower doses are
+#'   underestimated and higher doses overestimated. If all grid doses exceed
+#'   target, every dose is overestimated and no recommendation is correct.
+#'   If all qualify, the highest grid dose is correct.
 #' @param stop_categories Optional named list mapping category names to stopping
 #'   rule report labels. Categories count trials where any mapped rule fired,
 #'   rather than adding percentages. Unmapped labels remain as individual rows.
@@ -36,7 +41,9 @@
 #'     or categories need not sum to 100. Missing stop outcomes propagate.
 #'   - MTD classification has `classification`, `n`, `percent`, with categories
 #'     `correct`, `overestimated`, `underestimated`, `none`. Only missing final
-#'     recommendations count as `none`; truth is evaluated only at selected doses.
+#'     recommendations count as `none`. For scalar targets with all doses above
+#'     target, these also count as `correct`, so the categories overlap.
+#'     Percentages always use all trials as their denominator.
 #'
 #' @examples
 #' sims <- GeneralSimulations(
@@ -177,30 +184,57 @@ report_sample_size <- function(sims, quantiles = c(0.025, 0.5, 0.975)) {
 #' @rdname report_simulations
 #' @export
 report_mtd_classification <- function(sims, target) {
-  h_report_dose_grid(sims)
-  assert_numeric(target, len = 2L, lower = 0, upper = 1, any.missing = FALSE)
-  if (target[1L] >= target[2L]) {
+  grid <- h_report_dose_grid(sims)
+  assert_numeric(
+    target,
+    min.len = 1L,
+    max.len = 2L,
+    lower = 0,
+    upper = 1,
+    any.missing = FALSE
+  )
+  if (length(target) == 2L && target[1L] >= target[2L]) {
     stop("target must be strictly increasing.")
   }
   truth <- get_simulation_truth(sims)
   assert_function(truth)
   selected <- !is.na(sims@doses)
-  probs <- if (any(selected)) truth(sims@doses[selected]) else numeric()
-  assert_numeric(
-    probs,
-    len = sum(selected),
-    lower = 0,
-    upper = 1,
-    any.missing = FALSE
-  )
   category <- rep("none", length(selected))
-  category[selected] <- ifelse(
-    probs < target[1L],
-    "underestimated",
-    ifelse(probs > target[2L], "overestimated", "correct")
-  )
+  no_mtd <- FALSE
+  if (length(target) == 1L) {
+    probs <- h_toxicity_prob(truth, grid, "truth")
+    eligible <- h_true_mtd(grid, probs, target)
+    no_mtd <- !length(eligible)
+    category[selected] <- if (no_mtd) {
+      "overestimated"
+    } else {
+      mtd <- eligible
+      ifelse(
+        sims@doses[selected] < mtd,
+        "underestimated",
+        ifelse(sims@doses[selected] > mtd, "overestimated", "correct")
+      )
+    }
+  } else {
+    probs <- if (any(selected)) truth(sims@doses[selected]) else numeric()
+    assert_numeric(
+      probs,
+      len = sum(selected),
+      lower = 0,
+      upper = 1,
+      any.missing = FALSE
+    )
+    category[selected] <- ifelse(
+      probs < target[1L],
+      "underestimated",
+      ifelse(probs > target[2L], "overestimated", "correct")
+    )
+  }
   levels <- c("correct", "overestimated", "underestimated", "none")
   n <- tabulate(match(category, levels), nbins = length(levels))
+  if (no_mtd) {
+    n[1L] <- sum(!selected)
+  }
   tibble::tibble(
     classification = levels,
     n = n,

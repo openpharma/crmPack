@@ -169,3 +169,28 @@ test_that("stop reports without labels or class metadata remain supported", {
   )
   expect_true(is.na(report_stop_reasons(sims)$percent))
 })
+
+test_that("scalar MTD classifications agree with cached summaries", {
+  sims <- report_test_sims()
+  sims@doses <- c(1, 2, 4)
+  for (target in c(.2, .3)) {
+    expect_equal(report_mtd_classification(sims, target)$n, c(1L, 1L, 1L, 0L))
+  }
+  expect_equal(report_mtd_classification(sims, .5)$n, c(1L, 0L, 2L, 0L))
+  sims@doses <- c(1, 2, NA_real_)
+  for (target in c(0, .2, 1)) {
+    oc <- SimulationsSummaryList(Example = sims, target = target)
+    expect_true(validObject(oc))
+    result <- report_mtd_classification(sims, target)
+    expect_equal(result$percent[1] / 100, oc@summaries$Example@prop_at_target)
+    expect_equal(result$n[4], 1L)
+    if (target == 0) {
+      expect_equal(result$n, c(1L, 2L, 0L, 1L))
+    }
+    stat <- oc_stat_registry(oc)$prop_mtd_correct
+    expect_equal(
+      stat$fun(sims, oc@summaries$Example, "Example"),
+      result$percent[1]
+    )
+  }
+})

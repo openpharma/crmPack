@@ -35,6 +35,23 @@ h_toxicity_prob <- function(fun, dose_grid, label) {
   as.numeric(value)
 }
 
+#' Identify True MTD Grid Doses
+#'
+#' @param dose_grid Numeric dose grid.
+#' @param probabilities True DLT probabilities on the grid.
+#' @param target A target probability or increasing target interval.
+#' @return Grid doses in the inclusive interval, or the highest dose at or below
+#'   a scalar target; an empty vector when no dose qualifies.
+#' @keywords internal
+#' @noRd
+h_true_mtd <- function(dose_grid, probabilities, target) {
+  if (length(target) == 2L) {
+    return(dose_grid[probabilities >= target[1L] & probabilities <= target[2L]])
+  }
+  eligible <- dose_grid[probabilities <= target]
+  if (length(eligible)) max(eligible) else numeric()
+}
+
 #' Validate True Toxicity Scenarios
 #'
 #' @param object A `ToxicityScenarios` object.
@@ -72,15 +89,15 @@ v_toxicity_scenarios <- function(object) {
   target <- object@target
   if (
     length(target) &&
-      (length(target) != 2L ||
+      (!length(target) %in% c(1L, 2L) ||
         !is.null(dim(target)) ||
         anyNA(target) ||
         any(!is.finite(target)) ||
         any(target < 0 | target > 1) ||
-        target[1] >= target[2])
+        (length(target) == 2L && target[1] >= target[2]))
   ) {
     return(
-      "target must be empty or an increasing pair of probabilities in [0, 1]"
+      "target must be empty, a probability, or an increasing pair in [0, 1]"
     )
   }
   tryCatch(
@@ -103,7 +120,7 @@ v_toxicity_scenarios <- function(object) {
 #'
 #' @slot scenarios Named list of vectorized truth functions.
 #' @slot dose_grid Finite, non-negative, strictly increasing numeric dose grid.
-#' @slot target Optional target interval, stored as an empty numeric vector
+#' @slot target Optional target probability or interval, stored as an empty numeric vector
 #'   when absent.
 #' @export
 .ToxicityScenarios <- setClass(
@@ -116,7 +133,7 @@ v_toxicity_scenarios <- function(object) {
 #' @rdname ToxicityScenarios-class
 #' @param scenarios Named list of vectorized truth functions.
 #' @param dose_grid Finite, non-negative, strictly increasing numeric dose grid.
-#' @param target Optional length-two target toxicity interval, or `NULL`.
+#' @param target Optional target toxicity probability, increasing length-two interval, or `NULL`.
 #' @return A `ToxicityScenarios` object.
 #' @examples
 #' truths <- ToxicityScenarios(
