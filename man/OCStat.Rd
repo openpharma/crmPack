@@ -4,7 +4,7 @@
 \alias{OCStat}
 \title{Define an Operating Characteristic}
 \usage{
-OCStat(label, fun, format = "\%.1f")
+OCStat(label, fun, format = "\%.1f", dose_rows = FALSE)
 }
 \arguments{
 \item{label}{A nonempty row label. For multiple rows it prefixes each name.}
@@ -16,9 +16,17 @@ for multiple rows. A vector can hold, for example, a mean and SD.}
 \item{format}{A \code{sprintf()} format string, or a function taking a numeric
 vector and returning one character string per cell. A string is applied
 using the vector elements as successive \code{sprintf()} arguments.}
+
+\item{dose_rows}{Logical flag indicating dose-indexed results. With TRUE,
+\code{fun} must return a named list keyed by \code{as.character(dose)} for doses on
+the scenario's grid; omitted doses remain missing. An optional \code{"none"} row
+denotes no recommendation in overview tables. Entirely missing numeric
+results are also allowed for unavailable statistics. This flag enables
+\code{"target_dose"} highlighting; \code{"highest"} and \code{"lowest"} do not require it.}
 }
 \value{
-An \code{OCStat} S3 object with components \code{label}, \code{fun}, and \code{format}.
+An \code{OCStat} S3 object with components \code{label}, \code{fun}, \code{format}, and
+\code{dose_rows}.
 }
 \description{
 Statistics contain calculation and display instructions, independently of a

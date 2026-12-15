@@ -26,7 +26,7 @@
 #' @param title Optional table title.
 #' @param spanner Optional heading spanning result columns.
 #' @param ... Additional arguments to [report_oc_overview()] or
-#'   [report_oc_detail()], such as `format` and `scenario_labels`. Arguments
+#'   [report_oc_detail()], such as `format`, `scenario_labels`, and `highlight`. Arguments
 #'   fixed by the chosen configuration cannot be supplied again here.
 #' @return A `tbl_OCOverview` or `tbl_OCDetail` tibble by default, or the
 #'   rendered table when a `format` is supplied via `...`.

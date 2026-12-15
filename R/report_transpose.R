@@ -48,6 +48,7 @@ report_transpose <- function(x, ...) {
 #' @param title Optional title or caption.
 #' @param digits Optional decimal places for numeric data cells.
 #' @param column_label Label for the original column axis after transposition.
+#' @param annotations Optional display cell coordinates and semantic roles.
 #' @return A character data frame with display labels and identifier metadata.
 #' @keywords internal
 #' @noRd
@@ -57,7 +58,8 @@ h_report_display <- function(
   identifiers,
   title = NULL,
   digits = NULL,
-  column_label = "Column"
+  column_label = "Column",
+  annotations = NULL
 ) {
   data <- as.data.frame(data)
   for (i in seq_along(data)) {
@@ -73,6 +75,7 @@ h_report_display <- function(
   names(data) <- make.unique(labels)
   attr(data, "display_labels") <- labels
   attr(data, "identifiers") <- identifiers
+  attr(data, "cell_annotations") <- annotations
   attr(data, "column_label") <- column_label
   attr(data, "title") <- if (!is.null(title) && nzchar(title)) title else NULL
   data
@@ -84,7 +87,8 @@ report_table.transposed_report <- function(
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
-  title = attr(x$display, "title")
+  title = attr(x$display, "title"),
+  highlight_style = list(fill = "#E2F0D9", color = "#000000", bold = TRUE)
 ) {
   format <- match.arg(format)
   data <- x$display
@@ -110,13 +114,20 @@ report_table.transposed_report <- function(
     )
   }
   headers <- c(attr(data, "column_label"), row_labels)
+  annotations <- attr(data, "cell_annotations")
+  if (!is.null(annotations) && nrow(annotations) > 0L) {
+    original_row <- annotations$row
+    annotations$row <- match(annotations$column, columns)
+    annotations$column <- original_row + 1L
+  }
   if (format == "data.frame") {
     return(h_report_display(
       wide,
       headers,
       1L,
       title = title,
-      column_label = paste(labels[identifiers], collapse = " / ")
+      column_label = paste(labels[identifiers], collapse = " / "),
+      annotations = annotations
     ))
   }
   if (format == "kable") {
@@ -141,7 +152,7 @@ report_table.transposed_report <- function(
   if (!is.null(title) && nzchar(title)) {
     table <- gt::tab_header(table, title = title)
   }
-  table
+  h_highlight_gt(table, annotations, names(wide), highlight_style)
 }
 
 #' @rdname knit_print

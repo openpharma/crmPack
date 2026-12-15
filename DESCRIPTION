@@ -72,8 +72,10 @@ Suggests:
     covr,
     data.tree,
     DiagrammeR,
+    flextable,
     ggmcmc,
     gt,
+    openxlsx2,
     quarto (>= 1.4),
     rmarkdown,
     stringr,
@@ -160,6 +162,8 @@ Collate:
     'helpers_samples.R'
     'helpers_simulations.R'
     'report_data_scenarios.R'
+    'report_export.R'
+    'report_highlight.R'
     'report_oc_detail.R'
     'report_oc_overview.R'
     'report_oc_presets.R'

@@ -11,7 +11,14 @@
 #' @param format A `sprintf()` format string, or a function taking a numeric
 #'   vector and returning one character string per cell. A string is applied
 #'   using the vector elements as successive `sprintf()` arguments.
-#' @return An `OCStat` S3 object with components `label`, `fun`, and `format`.
+#' @param dose_rows Logical flag indicating dose-indexed results. With TRUE,
+#'   `fun` must return a named list keyed by `as.character(dose)` for doses on
+#'   the scenario's grid; omitted doses remain missing. An optional `"none"` row
+#'   denotes no recommendation in overview tables. Entirely missing numeric
+#'   results are also allowed for unavailable statistics. This flag enables
+#'   `"target_dose"` highlighting; `"highest"` and `"lowest"` do not require it.
+#' @return An `OCStat` S3 object with components `label`, `fun`, `format`, and
+#'   `dose_rows`.
 #' @examples
 #' OCStat("Mean number of patients", function(sims, summary, scenario) {
 #'   mean(summary@n_obs)
@@ -20,16 +27,20 @@
 #'   c(mean(summary@n_obs), sd(summary@n_obs))
 #' }, format = "%.1f (%.1f)")
 #' @export
-OCStat <- function(label, fun, format = "%.1f") {
+OCStat <- function(label, fun, format = "%.1f", dose_rows = FALSE) {
   assert_string(label, min.chars = 1L)
   if (!nzchar(trimws(label))) {
     stop("label must be nonempty.")
   }
   assert_function(fun)
+  assert_flag(dose_rows)
   if (!is.function(format)) {
     assert_string(format, min.chars = 1L)
   }
-  structure(list(label = label, fun = fun, format = format), class = "OCStat")
+  structure(
+    list(label = label, fun = fun, format = format, dose_rows = dose_rows),
+    class = "OCStat"
+  )
 }
 
 #' Evaluate and Format One Operating Characteristic
@@ -60,6 +71,18 @@ h_eval_oc_stat <- function(stat, sims, summary, scenario) {
     stop(
       "OCStat functions must return a numeric vector or a named list of numeric vectors."
     )
+  }
+  if (isTRUE(stat$dose_rows)) {
+    allowed <- c("none", as.character(h_report_dose_grid(sims)))
+    unavailable <- !multiple && all(is.na(unlist(result)))
+    if (
+      (!multiple && !unavailable) ||
+        (multiple && !all(names(result) %in% allowed))
+    ) {
+      stop(
+        "Dose-row statistics must return a named list keyed by grid doses or 'none'."
+      )
+    }
   }
   formatted <- vapply(
     result,
@@ -172,7 +195,8 @@ oc_stat_registry <- function(x = NULL, sd = FALSE, quantiles = c(0.1, 0.9)) {
         as.list(values$percent),
         ifelse(is.na(values$dose), "none", as.character(values$dose))
       )
-    }
+    },
+    dose_rows = TRUE
   )
   registry$duration_mean_sd <- OCStat(
     "Trial duration, mean (SD)",
@@ -196,7 +220,8 @@ oc_stat_registry <- function(x = NULL, sd = FALSE, quantiles = c(0.1, 0.9)) {
         as.character(grid)
       )
     },
-    "%.3f"
+    "%.3f",
+    dose_rows = TRUE
   )
   if (!is.null(x)) {
     candidates <- unique(unlist(
@@ -319,7 +344,8 @@ h_oc_per_dose_stat <- function(quantity, sd) {
         as.character(values$dose)
       )
     },
-    if (sd) "%.1f (%.1f)" else "%.1f"
+    if (sd) "%.1f (%.1f)" else "%.1f",
+    dose_rows = TRUE
   )
 }
 

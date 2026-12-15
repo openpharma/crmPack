@@ -957,11 +957,11 @@ scope for the hypothetical data-scenario table described in Topic 2.
 
 # Follow-up checklist from the table discussion
 
-## Planned: semantic cell highlighting
+## Semantic cell highlighting
 
 Add optional highlighting at the assembly layer and carry its meaning through
-the reporting tibble to each renderer. This is a proposed follow-up, not an
-implemented API. The motivating spreadsheet highlights selected dose cells in
+the reporting tibble to each renderer. The overview and detail reporting
+functions now implement this API, including native Word and Excel exports. The motivating spreadsheet highlights selected dose cells in
 some statistic sections while leaving stop reasons and overall summaries
 uncoloured. Highlighting must not change numerical results or their formatting.
 
@@ -986,8 +986,8 @@ report_table(overview, format = "gt")
 
 Only the requested sections receive highlighting. A rule identifies cells;
 it does not contain CSS or engine-specific functions. Renderers provide a
-default appearance (pale green fill and bold text) and may accept a shared
-style specification such as fill colour, text colour and boldface. Keep rule
+default appearance (pale green fill and bold text) and accept a shared
+`highlight_style` specification such as fill colour, text colour and boldface. Keep rule
 selection separate from presentation so the same report can use different
 styles in different documents.
 
@@ -1023,8 +1023,13 @@ collection's target, never from rounded text, dose labels, or selection rates.
 
 ### Other highlighting rules
 
-In other statistics we will want to highlight the row in the given scenario with the largest/smallest value. That is a different rule from true target-dose
-highlighting. It could be called `highest` or `lowest` and is needed.
+The `highest` and `lowest` rules highlight extrema across the other dimension
+within each statistic and scenario, independent of display orientation. Compare
+the first numeric component (for example the mean in a mean/SD cell), omit
+missing values, and highlight all ties. Overview selection rows include `None`;
+detail-table extrema compare dose cells and exclude SUM/STOP/MAX. These rules
+also support custom multi-row statistics without interpreting their row names
+as doses.
 
 Do not mix these rules implicitly. 
 
@@ -1043,8 +1048,10 @@ Add structured dose identity and rule eligibility to the statistic assembly
 contract. Built-in expanded rows must retain numeric doses and a distinct
 no-recommendation marker alongside their row keys. The current string-based
 expanded IDs alone should not be treated as a general dose-metadata API.
-Custom `OCStat` objects remain ineligible until they can explicitly supply
-equivalent metadata; do not infer meaning from custom row names.
+Custom `OCStat` objects opt in with `dose_rows = TRUE`. Their named results
+use `as.character(dose)` for grid doses and optionally `"none"` for no
+recommendation in overviews. Validate these keys against the scenario grid;
+no additional metadata needs to be supplied by the caller.
 
 Resolve annotations while the builder still has the source summaries. The
 renderer consumes them without recalculating statistics or needing simulation
@@ -1140,3 +1147,24 @@ Flagged for later, requiring separate implementation or study inputs:
   true-toxicity annotation strip.
 - [ ] Mutually exclusive terminal-outcome conventions for STOP/MAX/selection;
   current stopping columns count possibly overlapping rule activations.
+
+
+### Highlighting implementation status
+
+Implemented `highlight` on overview/detail builders and forwarding through the
+existing presets. `cell_metadata` stores structured built-in dose identity;
+`highlight` stores requested rules; `cell_annotations` stores resolved semantic
+keys and roles. Display data frames carry row/column coordinates under the same
+annotation attribute. HTML/gt, both overview layouts, pagination, transposition,
+and flat native Word/Excel exports share these resolved selections.
+
+`report_export()` writes `.docx` through `flextable` or `.xlsx` through
+`openxlsx2`, both optional dependencies. These adapters retain titles, display
+labels, formatted strings and highlights. Row groups become columns; native gt
+spanners and footnotes are not transferred. Excel exports are presentation
+strings rather than raw analysis values. Existing files are overwritten.
+
+Toxicity-scenario table highlighting remains a later extension. The overview
+registry already provides `true_prob`, so it can be highlighted without a new
+statistic. Tests exercise semantic rules, transformation identity and native
+Office XML cell styling; the review companion demonstrates selective highlights.

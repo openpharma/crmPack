@@ -17,6 +17,7 @@ report_oc_overview(
   quantiles = c(0.1, 0.9),
   row_groups = NULL,
   layout = c("statistics", "scenarios"),
+  highlight = NULL,
   ...
 )
 }
@@ -64,6 +65,15 @@ custom statistics keep their own labels. Explicit \code{labels} override the
 short labels; \code{row_groups} replaces automatic groups (\code{NULL} disables them).
 Layout is stored for subsequent \code{\link[=report_table]{report_table()}} calls; numeric values
 are unchanged.}
+
+\item{highlight}{Optional named list mapping selected statistic IDs to
+\code{"target_dose"}, \code{"highest"}, or \code{"lowest"}. Target highlighting requires
+dose metadata (\code{dose_rows = TRUE} in \code{\link[=OCStat]{OCStat()}}). Extremes compare the first
+numeric component across
+expanded rows within each statistic and scenario, including no recommendation
+for selection statistics. All ties are highlighted; missing values are omitted.
+Scalar statistics cannot be highlighted. See \code{\link[=report_export]{report_export()}} for editable
+Word and Excel output and \code{\link[=report_table]{report_table()}} for appearance controls.}
 
 \item{...}{Arguments passed to \code{\link[=report_table]{report_table()}} when rendering.}
 }

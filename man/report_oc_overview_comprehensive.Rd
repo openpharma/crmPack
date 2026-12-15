@@ -23,7 +23,7 @@ report_oc_detail_mean_sd(x, title = NULL, ...)
 \item{spanner}{Optional heading spanning result columns.}
 
 \item{...}{Additional arguments to \code{\link[=report_oc_overview]{report_oc_overview()}} or
-\code{\link[=report_oc_detail]{report_oc_detail()}}, such as \code{format} and \code{scenario_labels}. Arguments
+\code{\link[=report_oc_detail]{report_oc_detail()}}, such as \code{format}, \code{scenario_labels}, and \code{highlight}. Arguments
 fixed by the chosen configuration cannot be supplied again here.}
 }
 \value{

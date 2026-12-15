@@ -394,6 +394,50 @@ with the requested `quantiles` probabilities.
 
 **Limitations:** `gt` doesn't support merging the two label cells for "Correct dose selected" horizontally for just one row. (See [GH issue](https://github.com/rstudio/gt/issues/1496))
 
+## Selective cell highlighting
+
+Highlight target doses only in requested statistic sections. Here dose-selection
+and patient-allocation cells use true target-dose classifications; DLT cells
+instead highlight the largest mean within each scenario. Other sections keep
+ordinary formatting. Extreme-value rules compare the first unrounded numeric
+component (the mean in a mean/SD cell) across rows within the same statistic and
+scenario, including all ties. Layout changes do not change that comparison.
+
+```{r reporting-highlight}
+highlighted_bayer <- report_oc_overview_comprehensive(
+    bayer_oc,
+    highlight = list(
+        dose_selection = "target_dose",
+        n_pat_per_dose = "target_dose",
+        n_dlt_per_dose = "highest"
+    )
+)
+report_table(highlighted_bayer, format = report_format)
+```
+
+For an interval target, all doses inside the inclusive target interval are
+highlighted. All-safe scenarios have no target dose. All-toxic scenarios
+highlight `None` in the selection section as the correct no-recommendation
+decision, with no dose cells highlighted. For a single target, the highest
+qualifying dose is highlighted, including the highest dose in an all-safe
+scenario. Highlighting does not alter any percentages or their denominators.
+
+HTML/gt uses pale green shading and bold text by default; pass
+`highlight_style = list(fill = "#DDEEFF", bold = TRUE)` to `report_table()`
+to change the appearance. Pipe markdown omits these styles. Native editable
+Word and Excel exports apply the same annotations using optional `flextable`
+and `openxlsx2` dependencies, respectively:
+
+```{r reporting-highlight-export, eval=FALSE}
+report_export(highlighted_bayer, "highlighted-overview.docx")
+report_export(highlighted_bayer, "highlighted-overview.xlsx")
+```
+
+These exports use the flat display layout: row groups become identifier
+columns and gt spanners/footnotes are not transferred. Excel cells retain
+formatted display strings, including mean/SD summaries; use the source tibble
+for unrounded analysis values. Pagination and transposition preserve highlights.
+
 ## Plots
 
 PDF pp. 4–5: selection percentages and patient counts.

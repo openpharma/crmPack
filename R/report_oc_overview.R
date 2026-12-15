@@ -41,6 +41,14 @@
 #'   are unchanged.
 #' @param sd,quantiles Passed to [oc_stat_registry()] for per-dose SDs and
 #'   quantile variants. Custom `OCStat` objects retain their own settings.
+#' @param highlight Optional named list mapping selected statistic IDs to
+#'   `"target_dose"`, `"highest"`, or `"lowest"`. Target highlighting requires
+#'   dose metadata (`dose_rows = TRUE` in [OCStat()]). Extremes compare the first
+#'   numeric component across
+#'   expanded rows within each statistic and scenario, including no recommendation
+#'   for selection statistics. All ties are highlighted; missing values are omitted.
+#'   Scalar statistics cannot be highlighted. See [report_export()] for editable
+#'   Word and Excel output and [report_table()] for appearance controls.
 #' @param ... Arguments passed to [report_table()] when rendering.
 #'
 #' @return A `tbl_OCOverview` tibble with columns `scenario`, `stat`, `label`,
@@ -94,6 +102,7 @@ report_oc_overview <- function(
   quantiles = c(0.1, 0.9),
   row_groups = NULL,
   layout = c("statistics", "scenarios"),
+  highlight = NULL,
   ...
 ) {
   assert_class(x, "SimulationsSummaryList")
@@ -215,6 +224,15 @@ report_oc_overview <- function(
   attr(result, "spanner") <- spanner
   attr(result, "layout") <- layout
   attr(result, "stat_sources") <- sources
+  attr(result, "stat_parents") <- unlist(lapply(
+    seq_along(results),
+    function(i) {
+      ids <- unique(results[[i]]$stat)
+      stats::setNames(rep(names(selected)[i], length(ids)), ids)
+    }
+  ))
+  attr(result, "cell_metadata") <- h_oc_cell_metadata(result, selected, x)
+  result <- h_oc_highlight(result, highlight, selected, x)
   if (format == "tibble") {
     return(result)
   }
@@ -412,7 +430,8 @@ report_table.tbl_OCOverview <- function(
   spanner = attr(x, "spanner"),
   scenario_labels = NULL,
   row_groups = attr(x, "row_groups"),
-  layout = attr(x, "layout")
+  layout = attr(x, "layout"),
+  highlight_style = list(fill = "#E2F0D9", color = "#000000", bold = TRUE)
 ) {
   format <- match.arg(format)
   if (is.null(layout)) {
@@ -488,11 +507,19 @@ report_table.tbl_OCOverview <- function(
     wide <- cbind(.group = unname(groups[ids]), wide)
     display <- c("Group", display)
   }
+  annotations <- h_highlight_overview(
+    x,
+    scenarios,
+    ids,
+    scenario_rows,
+    ncol(wide) - length(columns)
+  )
   if (format == "data.frame") {
     return(h_report_display(
       wide,
       display,
       identifiers = seq_len(ncol(wide) - length(columns)),
+      annotations = annotations,
       title = paste(c(title, spanner), collapse = " \u2014 "),
       column_label = if (scenario_rows) "Statistic" else "Scenario"
     ))
@@ -568,7 +595,7 @@ report_table.tbl_OCOverview <- function(
         gt::opt_footnote_marks(marks = "standard")
     }
   }
-  table
+  h_highlight_gt(table, annotations, names(wide), highlight_style)
 }
 
 #' @rdname knit_print

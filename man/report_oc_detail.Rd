@@ -15,6 +15,7 @@ report_oc_detail(
   scenario_labels = NULL,
   column_labels = NULL,
   title = NULL,
+  highlight = NULL,
   ...
 )
 }
@@ -53,6 +54,11 @@ the necessary metadata yield unavailable stop percentages.}
 Dose keys are \code{as.character(dose)}.}
 
 \item{title}{Optional table title (caption for pipe markdown).}
+
+\item{highlight}{As in \code{\link[=report_oc_overview]{report_oc_overview()}}. Extremes compare the first
+component across dose cells within each statistic and scenario; SUM/STOP/MAX
+are excluded. Target-dose highlighting never interprets STOP as a missing
+recommendation, since stopping and recommendation are different outcomes.}
 
 \item{...}{Arguments passed to \code{\link[=report_table]{report_table()}} when rendering.}
 }

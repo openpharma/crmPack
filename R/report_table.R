@@ -9,6 +9,15 @@
 #' @param format Renderer: `"kable"` (pipe markdown, the default) or `"gt"`
 #'   (requires the suggested package `gt`), or `"data.frame"` for a flat
 #'   display table with rounded strings and identifier metadata.
+#' @param highlight_style For overview, detail and transposed reports, a named
+#'   list with `fill`, `color` (six-digit hexadecimal colours), and `bold`.
+#'   Defaults to pale green fill and bold black text. Used by HTML/gt rendering;
+#'   pipe markdown omits cell styling and data frames retain annotations in the
+#'   `cell_annotations` attribute. These display coordinates include identifier
+#'   columns. Source reports store semantic keys instead, in `cell_annotations`,
+#'   the requested rules in `highlight`, and dose identity in
+#'   `cell_metadata`. Preserve these attributes and cell identities when editing
+#'   reports; arbitrary transformations that strip metadata lose highlighting.
 #' @param ... Arguments passed to the renderer, such as `caption` for kable.
 #' @param digits Non-negative number of decimal places used for display.
 #' @param scenario_column_label Heading for the scenario column in toxicity
@@ -27,9 +36,11 @@
 #'   tables, a `report_tables` list of rendered tables, displayed consecutively
 #'   by knitr. See [report_paginate()] to split wide tables.
 #' @details Bare reporting objects in R Markdown or Quarto use pipe markdown,
-#'   including for Word output. For a styled standalone Word table, use
+#'   including for Word output. Standalone Word tables can also be saved using
 #'   `report_table(x, format = "gt") |> gt::gtsave("table.docx")`. This
-#'   requires `gt`, `rmarkdown`, and Pandoc. Save each rendered part separately
+#'   requires `gt`, `rmarkdown`, and Pandoc. Cell styles from `tab_style()` are
+#'   HTML-specific; use [report_export()] for editable Word or Excel exports
+#'   preserving semantic highlights. Save each rendered part separately
 #'   when exporting a paginated table.
 #' @examples
 #' truths <- ToxicityScenarios(dose_grid = c(5, 10), scenarios = list(Low = function(dose) dose / 20))

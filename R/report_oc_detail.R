@@ -30,6 +30,10 @@
 #' @param column_labels Optional named dose/SUM/STOP/MAX display-label overrides.
 #'   Dose keys are `as.character(dose)`.
 #' @param title Optional table title (caption for pipe markdown).
+#' @param highlight As in [report_oc_overview()]. Extremes compare the first
+#'   component across dose cells within each statistic and scenario; SUM/STOP/MAX
+#'   are excluded. Target-dose highlighting never interprets STOP as a missing
+#'   recommendation, since stopping and recommendation are different outcomes.
 #' @param ... Arguments passed to [report_table()] when rendering.
 #' @return A `tbl_OCDetail` tibble with `scenario`, `stat`, `label`, `dose`,
 #'   `column`, `value`, and `formatted`, or a `knitr_kable` / `gt_tbl`.
@@ -60,6 +64,7 @@ report_oc_detail <- function(
   scenario_labels = NULL,
   column_labels = NULL,
   title = NULL,
+  highlight = NULL,
   ...
 ) {
   assert_class(x, "SimulationsSummaryList")
@@ -127,6 +132,9 @@ report_oc_detail <- function(
         }
         values
       }
+      # The detail-specific validation below also checks SUM/STOP/MAX cells
+      # added by this wrapper; the original selected statistic keeps its flag.
+      stat$dose_rows <- FALSE
       values <- h_eval_oc_scenario(
         stat,
         sims,
@@ -187,6 +195,8 @@ report_oc_detail <- function(
     overrides = column_labels
   )
   attr(result, "title") <- title
+  attr(result, "cell_metadata") <- h_oc_cell_metadata(result, selected, x)
+  result <- h_oc_highlight(result, highlight, selected, x)
   if (format == "tibble") {
     return(result)
   }
@@ -252,7 +262,8 @@ report_table.tbl_OCDetail <- function(
   ...,
   title = attr(x, "title"),
   scenario_labels = NULL,
-  column_labels = NULL
+  column_labels = NULL,
+  highlight_style = list(fill = "#E2F0D9", color = "#000000", bold = TRUE)
 ) {
   format <- match.arg(format)
   if (!is.null(title)) {
@@ -311,12 +322,14 @@ report_table.tbl_OCDetail <- function(
     values <- x$formatted[match(wanted, keys)]
     wide[[cells[i]]] <- ifelse(is.na(values), "\u2014", values)
   }
+  annotations <- h_highlight_detail(x, scenarios, ids, columns)
   if (format == "data.frame") {
     wide$.scenario <- unname(groups[wide$.scenario])
     return(h_report_display(
       wide,
       c("Scenario", "Statistic", unname(headers)),
       identifiers = 1:2,
+      annotations = annotations,
       title = title,
       column_label = "Dose / summary"
     ))
@@ -367,7 +380,7 @@ report_table.tbl_OCDetail <- function(
   if (!is.null(title)) {
     table <- gt::tab_header(table, title = title)
   }
-  table
+  h_highlight_gt(table, annotations, names(wide), highlight_style)
 }
 
 #' Preserve Configured Order for Retained Keys

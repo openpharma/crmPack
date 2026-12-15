@@ -35,7 +35,8 @@
   ...,
   title = attr(x, "title"),
   scenario_labels = NULL,
-  column_labels = NULL
+  column_labels = NULL,
+  highlight_style = list(fill = "#E2F0D9", color = "#000000", bold = TRUE)
 )
 
 \method{report_table}{tbl_OCOverview}(
@@ -46,7 +47,8 @@
   spanner = attr(x, "spanner"),
   scenario_labels = NULL,
   row_groups = attr(x, "row_groups"),
-  layout = attr(x, "layout")
+  layout = attr(x, "layout"),
+  highlight_style = list(fill = "#E2F0D9", color = "#000000", bold = TRUE)
 )
 
 \method{report_table}{tbl_ProbSummary}(x, format = c("kable", "gt", "data.frame"), ..., digits = 3L)
@@ -70,7 +72,8 @@ report_table(x, format = c("kable", "gt", "data.frame"), ...)
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
-  title = attr(x$display, "title")
+  title = attr(x$display, "title"),
+  highlight_style = list(fill = "#E2F0D9", color = "#000000", bold = TRUE)
 )
 }
 \arguments{
@@ -89,6 +92,16 @@ display table with rounded strings and identifier metadata.}
 stored metadata where available. Use \code{NULL} to remove a stored heading.}
 
 \item{scenario_labels, column_labels, probability_labels}{Optional named display-label overrides.}
+
+\item{highlight_style}{For overview, detail and transposed reports, a named
+list with \code{fill}, \code{color} (six-digit hexadecimal colours), and \code{bold}.
+Defaults to pale green fill and bold black text. Used by HTML/gt rendering;
+pipe markdown omits cell styling and data frames retain annotations in the
+\code{cell_annotations} attribute. These display coordinates include identifier
+columns. Source reports store semantic keys instead, in \code{cell_annotations},
+the requested rules in \code{highlight}, and dose identity in
+\code{cell_metadata}. Preserve these attributes and cell identities when editing
+reports; arbitrary transformations that strip metadata lose highlighting.}
 
 \item{row_groups, layout}{Grouping and layout overrides as in \code{\link[=report_oc_overview]{report_oc_overview()}},
 defaulting to stored values. Changing layout only affects rendering.}
@@ -114,9 +127,11 @@ are rounded only for display. Use \code{\link[=tidy]{tidy()}} to obtain unrounde
 }
 \details{
 Bare reporting objects in R Markdown or Quarto use pipe markdown,
-including for Word output. For a styled standalone Word table, use
+including for Word output. Standalone Word tables can also be saved using
 \code{report_table(x, format = "gt") |> gt::gtsave("table.docx")}. This
-requires \code{gt}, \code{rmarkdown}, and Pandoc. Save each rendered part separately
+requires \code{gt}, \code{rmarkdown}, and Pandoc. Cell styles from \code{tab_style()} are
+HTML-specific; use \code{\link[=report_export]{report_export()}} for editable Word or Excel exports
+preserving semantic highlights. Save each rendered part separately
 when exporting a paginated table.
 }
 \section{Render Per-Dose Operating Characteristics}{

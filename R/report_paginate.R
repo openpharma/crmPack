@@ -99,6 +99,9 @@ report_paginate.tbl_OCOverview <- function(
         keys <- unique(c(sub("::.*$", "", selected), selected))
         attr(part, "row_groups") <- groups[names(groups) %in% keys]
       }
+      if (!is.null(attr(part, "cell_annotations"))) {
+        attr(part, "cell_annotations") <- h_highlight_retained(part)
+      }
       part
     }
   )
@@ -120,6 +123,9 @@ report_paginate.tbl_OCDetail <- function(
     subset = function(selected) {
       part <- x[x$column %in% selected, ]
       attr(part, "columns") <- selected
+      if (!is.null(attr(part, "cell_annotations"))) {
+        attr(part, "cell_annotations") <- h_highlight_retained(part)
+      }
       part
     }
   )
