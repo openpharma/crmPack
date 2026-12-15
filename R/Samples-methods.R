@@ -240,7 +240,12 @@ setGeneric(
 #' @param points at which dose levels is the fit requested? default is the dose
 #' grid
 #' @param quantiles the quantiles to be calculated (default: 0.025 and
-#' 0.975)
+#' 0.975). For the `Samples` / `GeneralModel` / `Data` method, a numeric
+#' matrix with two columns specifies one interval per row. The result contains
+#' one list column per interval, named from the matrix row names or, if absent,
+#' `interval1`, `interval2`, etc. Each entry contains the lower and upper
+#' quantiles for that dose. A numeric pair retains the `lower` and `upper`
+#' columns.
 #' @param middle the function for computing the middle point. Default:
 #' \code{\link{mean}}
 #'
@@ -265,7 +270,37 @@ setMethod(
     ...
   ) {
     ## some checks
-    assert_probability_range(quantiles)
+    multiple <- is.matrix(quantiles)
+    if (multiple) {
+      assert_matrix(
+        quantiles,
+        mode = "numeric",
+        ncols = 2L,
+        min.rows = 1L,
+        any.missing = FALSE
+      )
+      interval_names <- rownames(quantiles)
+      if (is.null(interval_names)) {
+        interval_names <- paste0("interval", seq_len(nrow(quantiles)))
+      }
+      if (
+        anyNA(interval_names) ||
+          any(!nzchar(interval_names)) ||
+          anyDuplicated(interval_names) ||
+          any(interval_names %in% c("dose", "middle"))
+      ) {
+        stop(
+          "Interval row names must be nonempty, unique, and different from 'dose' and 'middle'."
+        )
+      }
+      for (i in seq_len(nrow(quantiles))) {
+        assert_probability_range(quantiles[i, ])
+      }
+      probabilities <- as.vector(t(quantiles))
+    } else {
+      assert_probability_range(quantiles)
+      probabilities <- quantiles
+    }
     assert_numeric(points)
 
     ## first we have to get samples from the dose-tox
@@ -291,15 +326,32 @@ setMethod(
     middleCurve <- apply(probSamples, 2L, FUN = middle)
 
     ## extract quantiles
-    quantCurve <- apply(probSamples, 2L, quantile, prob = quantiles)
-
-    ## now create the data frame
-    data.frame(
-      dose = points,
-      middle = middleCurve,
-      lower = quantCurve[1, ],
-      upper = quantCurve[2, ]
+    quantCurve <- apply(
+      probSamples,
+      2L,
+      quantile,
+      probs = probabilities,
+      names = FALSE
     )
+
+    result <- if (multiple) {
+      result <- data.frame(dose = points, middle = middleCurve)
+      result[interval_names] <- lapply(seq_len(nrow(quantiles)), function(i) {
+        rows <- 2L * i - 1:0
+        lapply(seq_along(points), function(j) {
+          setNames(quantCurve[rows, j], c("lower", "upper"))
+        })
+      })
+      result
+    } else {
+      data.frame(
+        dose = points,
+        middle = middleCurve,
+        lower = quantCurve[1, ],
+        upper = quantCurve[2, ]
+      )
+    }
+    result
   }
 )
 
@@ -641,7 +693,10 @@ setMethod(
 #' @param showLegend should the legend be shown? (default)
 #' @inheritParams h_prob_dose_axis
 #' @param statistic Central estimate: mean (default) or median.
-#' @param level Credible interval probability, strictly between zero and one.
+#' @param style Interval display: lines (default) or ribbons.
+#' @param ribbon_colour Fill colour for credible interval ribbons (default blue).
+#' @param level One or more distinct credible interval probabilities, strictly
+#'   between zero and one.
 #' @param target Optional target probability or increasing pair of probabilities.
 #' @param \dots Arguments passed to [fit()].
 #' @return This returns the \code{\link[ggplot2]{ggplot}}
@@ -664,6 +719,8 @@ setMethod(
     ylab = "Probability of DLT [%]",
     showLegend = TRUE,
     statistic = c("mean", "median"),
+    style = c("line", "ribbon"),
+    ribbon_colour = "blue",
     level = 0.95,
     target = NULL,
     dose_scale = c("auto", "linear", "log"),
@@ -673,8 +730,16 @@ setMethod(
     ## check args
     assert_logical(showLegend)
     statistic <- match.arg(statistic)
-    assert_number(level, lower = 0, upper = 1)
-    if (level <= 0 || level >= 1) {
+    style <- match.arg(style)
+    assert_numeric(
+      level,
+      lower = 0,
+      upper = 1,
+      any.missing = FALSE,
+      min.len = 1,
+      unique = TRUE
+    )
+    if (any(level <= 0 | level >= 1)) {
       stop("'level' must be strictly between zero and one.")
     }
     if (!is.null(target)) {
@@ -690,80 +755,125 @@ setMethod(
         stop("'target' must be increasing.")
       }
     }
+    level <- sort(level, decreasing = TRUE)
     interval_label <- paste0(
-      format(100 * level, trim = TRUE),
+      format(100 * level, trim = TRUE, scientific = FALSE),
       "% Credible Interval"
     )
 
-    ## get the fit
+    intervals <- cbind((1 - level) / 2, (1 + level) / 2)
+    rownames(intervals) <- interval_label
     plotData <- fit(
       x,
       model = y,
       data = data,
-      quantiles = c((1 - level) / 2, (1 + level) / 2),
+      quantiles = if (length(level) == 1L) intervals[1, ] else intervals,
       middle = match.fun(statistic),
       ...
     )
-
-    ## make the plot
-    gdata <-
-      with(
-        plotData,
+    bounds <- if (length(level) > 1L) {
+      lapply(interval_label, function(label) plotData[[label]])
+    } else {
+      list(Map(c, lower = plotData$lower, upper = plotData$upper))
+    }
+    interval_data <- do.call(
+      rbind,
+      lapply(seq_along(level), function(i) {
         data.frame(
-          x = rep(dose, 3),
-          y = c(middle, lower, upper) * 100,
-          group = rep(c("mean", "lower", "upper"), each = nrow(plotData)),
-          Type = factor(
-            c(
-              rep(
-                "Estimate",
-                nrow(plotData)
-              ),
-              rep(
-                interval_label,
-                nrow(plotData) * 2
-              )
-            ),
-            levels = c(
-              "Estimate",
-              interval_label
-            )
-          )
+          x = plotData$dose,
+          lower = vapply(bounds[[i]], `[[`, numeric(1), 1L) * 100,
+          upper = vapply(bounds[[i]], `[[`, numeric(1), 2L) * 100,
+          Type = factor(interval_label[i], levels = interval_label)
         )
+      })
+    )
+    gdata <- rbind(
+      data.frame(
+        x = plotData$dose,
+        y = plotData$middle * 100,
+        group = "mean",
+        Type = "Estimate"
+      ),
+      data.frame(
+        x = interval_data$x,
+        y = interval_data$lower,
+        group = paste0("lower", interval_data$Type),
+        Type = interval_data$Type
+      ),
+      data.frame(
+        x = interval_data$x,
+        y = interval_data$upper,
+        group = paste0("upper", interval_data$Type),
+        Type = interval_data$Type
       )
+    )
+    gdata$Type <- factor(gdata$Type, levels = c("Estimate", interval_label))
 
-    ret <- gdata %>%
-      ggplot() +
-      geom_line(
-        aes(
-          x = x,
-          y = y,
-          group = group,
-          linetype = Type,
-        ),
-        colour = I("red"),
-      ) +
-      geom_point(
-        data = gdata[gdata$x %in% data@doseGrid, ],
-        aes(x = x, y = y, group = group),
-        colour = I("red")
-      ) +
+    ret <- ggplot(gdata)
+    if (style == "line") {
+      # The standard five dashed styles are followed by distinct dash patterns.
+      n_intervals <- length(level)
+      extra <- if (n_intervals > 5L) {
+        vapply(
+          seq_len(n_intervals - 5L),
+          function(i) {
+            digits <- ((i - 1L) %/% c(3375, 225, 15, 1)) %% 15 + 1
+            paste0(as.character(as.hexmode(digits)), collapse = "")
+          },
+          character(1)
+        )
+      } else {
+        character()
+      }
+      ret <- ret +
+        geom_line(
+          aes(x = x, y = y, group = group, linetype = Type),
+          colour = I("red")
+        ) +
+        geom_point(
+          data = gdata[gdata$x %in% data@doseGrid, ],
+          aes(x = x, y = y, group = group),
+          colour = I("red")
+        ) +
+        scale_linetype_manual(
+          breaks = c("Estimate", interval_label),
+          values = c(
+            "solid",
+            head(
+              c("dashed", "dotted", "dotdash", "longdash", "twodash"),
+              n_intervals
+            ),
+            extra
+          ),
+          guide = if (showLegend) "legend" else "none"
+        )
+    } else {
+      ret <- ret +
+        geom_ribbon(
+          data = interval_data,
+          aes(x = x, ymin = lower, ymax = upper, group = Type, alpha = Type),
+          fill = ribbon_colour
+        ) +
+        geom_line(
+          data = gdata[gdata$group == "mean", ],
+          aes(x = x, y = y),
+          colour = I("red")
+        ) +
+        geom_point(
+          data = gdata[gdata$group == "mean" & gdata$x %in% data@doseGrid, ],
+          aes(x = x, y = y),
+          colour = I("red")
+        ) +
+        scale_alpha_manual(
+          breaks = interval_label,
+          values = seq(0.15, 0.35, length.out = length(level)),
+          guide = if (showLegend) "legend" else "none"
+        )
+    }
+    ret <- ret +
       dose_axis +
       coord_cartesian(ylim = c(0, 100)) +
-      labs(
-        x = xlab,
-        y = ylab,
-      )
-
-    ret <- ret +
-      scale_linetype_manual(
-        breaks = c(
-          "Estimate",
-          interval_label
-        ),
-        values = c(1, 2),
-        guide = ifelse(showLegend, "legend", "none")
-      )
+      labs(x = xlab, y = ylab)
     if (length(target) == 1L) {
       ret <- ret + geom_hline(yintercept = target * 100, colour = "blue")
     }

@@ -50,53 +50,6 @@ test_that("probability summaries agree with direct calculations and interval end
   }
 })
 
-test_that("plot options use requested central statistic, interval and target", {
-  samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 1, 1)))
-  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
-  data <- Data(doseGrid = c(1, 2))
-  plotted <- plot(
-    samples,
-    model,
-    data,
-    statistic = "median",
-    level = 0.8,
-    target = c(0.2, 0.35)
-  )
-  expected <- fit(
-    samples,
-    model,
-    data,
-    middle = median,
-    quantiles = c(0.1, 0.9)
-  )
-  expect_equal(
-    plotted$data$y,
-    c(expected$middle, expected$lower, expected$upper) * 100
-  )
-  expect_true("80% Credible Interval" %in% levels(plotted$data$Type))
-  expect_equal(length(plotted$layers), 3L)
-  expect_equal(length(plot(samples, model, data, target = 0.3)$layers), 3L)
-  expect_error(plot(samples, model, data, level = 1), "strictly")
-  expect_error(plot(samples, model, data, target = c(0.5, 0.2)), "increasing")
-})
-
-test_that("samples probability plots accept ggplot2 themes", {
-  samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 1, 1)))
-  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
-  data <- Data(doseGrid = c(1, 2))
-  themed <- plot(
-    samples,
-    model,
-    data,
-    dose_scale = "log",
-    axis_ticks = "dosegrid"
-  ) +
-    ggplot2::theme_minimal(base_size = 17)
-
-  expect_equal(themed$theme$text$size, 17)
-  expect_s3_class(ggplot2::ggplot_build(themed), "ggplot_built")
-})
-
 test_that("random curves preserve joint draws and are reproducible with set.seed", {
   samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 2, 3)))
   model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)

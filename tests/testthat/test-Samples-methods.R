@@ -153,6 +153,102 @@ test_that("get-Samples returns correct values", {
 
 ## Samples-GeneralModel ----
 
+test_that("general fit calculates multiple intervals in list columns", {
+  samples <- h_as_samples(list(alpha0 = c(-2, -1, 0, 1, 2), alpha1 = rep(1, 5)))
+  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
+  data <- Data(doseGrid = c(1, 2))
+  intervals <- rbind(wide = c(0.025, 0.975), narrow = c(0.1, 0.9))
+  result <- fit(samples, model, data, quantiles = intervals)
+  expect_named(result, c("dose", "middle", "wide", "narrow"))
+  for (name in rownames(intervals)) {
+    single <- fit(samples, model, data, quantiles = intervals[name, ])
+    expect_named(single, c("dose", "middle", "lower", "upper"))
+    expect_equal(result$middle, single$middle)
+    expect_equal(
+      vapply(result[[name]], `[[`, numeric(1), "lower"),
+      single$lower
+    )
+    expect_equal(
+      vapply(result[[name]], `[[`, numeric(1), "upper"),
+      single$upper
+    )
+  }
+  single_dose <- fit(samples, model, data, points = 1, quantiles = intervals)
+  expect_equal(single_dose$wide[[1]], result$wide[[1]])
+  unnamed <- fit(samples, model, data, quantiles = unname(intervals))
+  expect_named(unnamed, c("dose", "middle", "interval1", "interval2"))
+  one_interval <- fit(
+    samples,
+    model,
+    data,
+    quantiles = intervals[1, , drop = FALSE]
+  )
+  expect_named(one_interval, c("dose", "middle", "wide"))
+  expect_equal(one_interval$wide, result$wide)
+  expect_error(fit(
+    samples,
+    model,
+    data,
+    quantiles = matrix(1, nrow = 1, ncol = 3)
+  ))
+  expect_error(fit(samples, model, data, quantiles = rbind(c(0, 2), c(0, 1))))
+  expect_error(
+    fit(samples, model, data, quantiles = rbind(dose = c(0, 1))),
+    "row names"
+  )
+})
+
+test_that("general fit retains numeric-pair results and supports custom intervals", {
+  samples <- h_as_samples(list(alpha0 = c(-2, 0, 1, 3), alpha1 = c(1, 1, 1, 1)))
+  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
+  data <- Data(doseGrid = c(1, 2))
+  points <- c(1, 1.5, 2)
+  intervals <- rbind(full = c(0, 1), inner = c(0.25, 0.75))
+  multiple <- fit(
+    samples,
+    model,
+    data,
+    points = points,
+    quantiles = intervals,
+    middle = median
+  )
+  default <- fit(samples, model, data, points = points)
+  explicit <- fit(
+    samples,
+    model,
+    data,
+    points = points,
+    quantiles = c(0.025, 0.975)
+  )
+  expect_identical(default, explicit)
+  expect_named(default, c("dose", "middle", "lower", "upper"))
+  expect_equal(multiple$dose, points)
+  for (i in seq_along(points)) {
+    probabilities <- prob(points[i], model, samples)
+    expect_equal(multiple$middle[i], median(probabilities))
+    expect_equal(
+      unname(multiple$full[[i]]),
+      unname(quantile(probabilities, c(0, 1)))
+    )
+    expect_equal(
+      unname(multiple$inner[[i]]),
+      unname(quantile(probabilities, c(0.25, 0.75)))
+    )
+    expect_equal(default$middle[i], mean(probabilities))
+    expect_equal(
+      c(default$lower[i], default$upper[i]),
+      unname(quantile(probabilities, c(0.025, 0.975)))
+    )
+  }
+  expect_error(
+    fit(samples, model, data, quantiles = rbind(a = c(0.8, 0.2))),
+    "sorted"
+  )
+  expect_error(
+    fit(samples, model, data, quantiles = rbind(a = c(0, 1), a = c(0.1, 0.9))),
+    "row names"
+  )
+})
 test_that("fit-Samples fails gracefully with bad inputs", {
   mcmcOptions <- McmcOptions(samples = 3)
   samples <- Samples(
@@ -640,6 +736,128 @@ test_that("Approximate fails gracefully with bad input", {
     plot(x = samples, y = model, data = data, showLegend = "NotLogical"),
     "Assertion on 'showLegend' failed: Must be of type 'logical', not 'character'."
   )
+})
+
+test_that("plot options use requested central statistic, interval and target", {
+  samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 1, 1)))
+  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
+  data <- Data(doseGrid = c(1, 2))
+  plotted <- plot(
+    samples,
+    model,
+    data,
+    statistic = "median",
+    level = 0.8,
+    target = c(0.2, 0.35)
+  )
+  expected <- fit(
+    samples,
+    model,
+    data,
+    middle = median,
+    quantiles = c(0.1, 0.9)
+  )
+  expect_equal(
+    plotted$data$y,
+    c(expected$middle, expected$lower, expected$upper) * 100
+  )
+  expect_true("80% Credible Interval" %in% levels(plotted$data$Type))
+  expect_equal(length(plotted$layers), 3L)
+  expect_equal(length(plot(samples, model, data, target = 0.3)$layers), 3L)
+  expect_error(plot(samples, model, data, level = 1), "strictly")
+  expect_error(plot(samples, model, data, target = c(0.5, 0.2)), "increasing")
+})
+
+test_that("samples probability plots accept ggplot2 themes", {
+  samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 1, 1)))
+  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
+  data <- Data(doseGrid = c(1, 2))
+  themed <- plot(
+    samples,
+    model,
+    data,
+    dose_scale = "log",
+    axis_ticks = "dosegrid"
+  ) +
+    ggplot2::theme_minimal(base_size = 17)
+
+  expect_equal(themed$theme$text$size, 17)
+  expect_s3_class(ggplot2::ggplot_build(themed), "ggplot_built")
+})
+
+test_that("samples plots display each requested credible interval", {
+  samples <- h_as_samples(list(alpha0 = c(-2, -1, 0, 1, 2), alpha1 = rep(1, 5)))
+  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
+  data <- Data(doseGrid = c(1, 2))
+  levels <- c(0.8, 0.9, 0.95)
+  labels <- paste0(
+    format(100 * sort(levels, decreasing = TRUE), trim = TRUE),
+    "% Credible Interval"
+  )
+
+  lines <- plot(samples, model, data, level = levels)
+  built_lines <- ggplot2::ggplot_build(lines)
+  expect_equal(
+    as.character(built_lines$plot$scales$get_scales("linetype")$get_breaks()),
+    c("Estimate", labels)
+  )
+  expect_length(unique(built_lines$data[[1]]$linetype), 4L)
+  for (i in seq_along(levels)) {
+    expected <- fit(
+      samples,
+      model,
+      data,
+      quantiles = c((1 - levels[i]) / 2, (1 + levels[i]) / 2)
+    )
+    label <- paste0(format(100 * levels[i], trim = TRUE), "% Credible Interval")
+    actual <- lines$data[as.character(lines$data$Type) == label, ]
+    expect_equal(actual$y, c(expected$lower, expected$upper) * 100)
+  }
+
+  ribbon <- plot(samples, model, data, style = "ribbon", level = levels)
+  built_ribbon <- ggplot2::ggplot_build(ribbon)
+  expect_true(all(built_ribbon$data[[1]]$fill == "blue"))
+  expect_true(all(built_ribbon$data[[2]]$colour == "red"))
+  custom_ribbon <- plot(
+    samples,
+    model,
+    data,
+    style = "ribbon",
+    level = levels,
+    ribbon_colour = "forestgreen"
+  )
+  expect_true(all(
+    ggplot2::ggplot_build(custom_ribbon)$data[[1]]$fill == "forestgreen"
+  ))
+  expect_equal(
+    as.character(built_ribbon$plot$scales$get_scales("alpha")$get_breaks()),
+    labels
+  )
+  expect_length(unique(built_ribbon$data[[1]]$alpha), 3L)
+  for (label in labels) {
+    expected <- lines$data[as.character(lines$data$Type) == label, ]
+    actual <- ribbon$layers[[1]]$data
+    actual <- actual[as.character(actual$Type) == label, ]
+    expect_equal(actual$lower, expected$y[seq_along(data@doseGrid)])
+    expect_equal(
+      actual$upper,
+      expected$y[length(data@doseGrid) + seq_along(data@doseGrid)]
+    )
+  }
+  expect_equal(
+    plot(
+      samples,
+      model,
+      data,
+      style = "ribbon",
+      showLegend = FALSE
+    )$scales$get_scales("alpha")$guide,
+    "none"
+  )
+  expect_error(plot(samples, model, data, level = numeric()), "level")
+  expect_error(plot(samples, model, data, level = c(0.8, 0.8)), "level")
+  expect_error(plot(samples, model, data, level = c(0.8, 1)), "strictly")
+  expect_error(plot(samples, model, data, style = "invalid"), "arg")
 })
 
 test_that("plot-Samples works correctly", {

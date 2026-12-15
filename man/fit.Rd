@@ -91,7 +91,12 @@ fit(object, model, data, ...)
 grid}
 
 \item{quantiles}{the quantiles to be calculated (default: 0.025 and
-0.975)}
+0.975). For the \code{Samples} / \code{GeneralModel} / \code{Data} method, a numeric
+matrix with two columns specifies one interval per row. The result contains
+one list column per interval, named from the matrix row names or, if absent,
+\code{interval1}, \code{interval2}, etc. Each entry contains the lower and upper
+quantiles for that dose. A numeric pair retains the \code{lower} and \code{upper}
+columns.}
 
 \item{middle}{the function for computing the middle point. Default:
 \code{\link{mean}}}

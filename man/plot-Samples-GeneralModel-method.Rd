@@ -13,6 +13,8 @@
   ylab = "Probability of DLT [\%]",
   showLegend = TRUE,
   statistic = c("mean", "median"),
+  style = c("line", "ribbon"),
+  ribbon_colour = "blue",
   level = 0.95,
   target = NULL,
   dose_scale = c("auto", "linear", "log"),
@@ -36,7 +38,12 @@
 
 \item{statistic}{Central estimate: mean (default) or median.}
 
-\item{level}{Credible interval probability, strictly between zero and one.}
+\item{style}{Interval display: lines (default) or ribbons.}
+
+\item{ribbon_colour}{Fill colour for credible interval ribbons (default blue).}
+
+\item{level}{One or more distinct credible interval probabilities, strictly
+between zero and one.}
 
 \item{target}{Optional target probability or increasing pair of probabilities.}
 
@@ -79,6 +86,9 @@ samples <- mcmc(data, model, options)
 # Plot the posterior mean  (and empirical 2.5 and 97.5 percentile)
 # for the prob(DLT) by doses
 plot(x = samples, y = model, data = data)
+
+# Show multiple credible intervals as ribbons
+plot(samples, model, data, style = "ribbon", level = c(0.8, 0.9, 0.95))
 
 # nolint end
 }
