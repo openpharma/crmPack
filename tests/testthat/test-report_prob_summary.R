@@ -80,6 +80,23 @@ test_that("plot options use requested central statistic, interval and target", {
   expect_error(plot(samples, model, data, target = c(0.5, 0.2)), "increasing")
 })
 
+test_that("samples probability plots accept ggplot2 themes", {
+  samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 1, 1)))
+  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
+  data <- Data(doseGrid = c(1, 2))
+  themed <- plot(
+    samples,
+    model,
+    data,
+    dose_scale = "log",
+    axis_ticks = "dosegrid"
+  ) +
+    ggplot2::theme_minimal(base_size = 17)
+
+  expect_equal(themed$theme$text$size, 17)
+  expect_s3_class(ggplot2::ggplot_build(themed), "ggplot_built")
+})
+
 test_that("random curves preserve joint draws and are reproducible with set.seed", {
   samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 2, 3)))
   model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
