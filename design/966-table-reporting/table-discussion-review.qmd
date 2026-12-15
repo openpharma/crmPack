@@ -529,6 +529,43 @@ renamed_prior_table <- dplyr::rename(prior_table, MEAN = mean, STDEV = sd)
 report_table(renamed_prior_table, format = report_format, digits = 3)
 ```
 
+### Adding a custom column: prior effective sample size
+
+Custom columns can be joined to the summary tibble before rendering, without
+extending `report_prob_summary()`. For example, compute a dose-specific prior
+effective sample size (ESS) separately using the study's chosen method, then
+join by `dose`. The numbers below are illustrative placeholders, not estimates
+from `prior_samples`. Prior-information ESS should be distinguished from MCMC
+sampling ESS; document the estimator used for actual results.
+
+```{r reporting-prior-table-ess}
+prior_ess_by_dose <- tibble::tibble(
+    dose = c(50, 100, 200, 400),
+    prior_ess = c(2.1, 2.8, 3.4, 2.6)
+)
+stopifnot(
+    !anyDuplicated(prior_ess_by_dose$dose),
+    setequal(prior_table$dose, prior_ess_by_dose$dose)
+)
+prior_table_with_ess <- dplyr::left_join(
+    prior_table,
+    prior_ess_by_dose,
+    by = "dose",
+    relationship = "one-to-one"
+)
+prior_table_with_ess <- dplyr::rename(
+    prior_table_with_ess,
+    `Prior ESS` = prior_ess
+)
+report_table(prior_table_with_ess, format = report_format, digits = 3)
+```
+
+The dose key prevents row-order mismatches; the checks require exactly one
+ESS result for every reported dose. The joined column retains unrounded numeric
+values. The current renderer places custom columns between mean/SD and
+quantiles and applies the shared `digits` setting. Avoid custom column names
+starting with `q` or `p_`, which identify quantile and interval columns.
+
 **Flagged for later:** one native multi-arm/combination prior table matching
 both screenshots is not supported by `report_prob_summary()`.
 
