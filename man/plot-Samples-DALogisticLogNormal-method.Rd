@@ -4,7 +4,18 @@
 \alias{plot,Samples,DALogisticLogNormal-method}
 \title{Plotting dose-toxicity model fits}
 \usage{
-\S4method{plot}{Samples,DALogisticLogNormal}(x, y, data, hazard = FALSE, ..., showLegend = TRUE)
+\S4method{plot}{Samples,DALogisticLogNormal}(
+  x,
+  y,
+  data,
+  hazard = FALSE,
+  ...,
+  showLegend = TRUE,
+  statistic = c("mean", "median"),
+  style = c("line", "ribbon"),
+  ribbon_colour = "blue",
+  level = 0.95
+)
 }
 \arguments{
 \item{x}{the \link{Samples} object}
@@ -15,9 +26,18 @@
 
 \item{hazard}{see \code{\link{fitPEM}} for the explanation}
 
-\item{\dots}{not used}
+\item{\dots}{Arguments passed to the parent dose-toxicity plot method.}
 
 \item{showLegend}{should the legend be shown? (default)}
+
+\item{statistic}{Central estimate: mean (default) or median.}
+
+\item{style}{Interval display: lines (default) or ribbons.}
+
+\item{ribbon_colour}{Fill colour for credible interval ribbons (default blue).}
+
+\item{level}{One or more distinct credible interval probabilities, strictly
+between zero and one.}
 }
 \value{
 This returns the \code{\link[ggplot2]{ggplot}}

@@ -12,7 +12,11 @@ with samples}
   ...,
   xlab = "Dose level",
   ylab = "Expected Efficacy",
-  showLegend = TRUE
+  showLegend = TRUE,
+  statistic = c("mean", "median"),
+  style = c("line", "ribbon"),
+  ribbon_colour = "blue",
+  level = 0.95
 )
 }
 \arguments{
@@ -22,13 +26,22 @@ with samples}
 
 \item{data}{the \link{Data} object}
 
-\item{\dots}{not used}
+\item{\dots}{Arguments passed to \code{\link[=fit]{fit()}}.}
 
 \item{xlab}{the x axis label}
 
 \item{ylab}{the y axis label}
 
 \item{showLegend}{should the legend be shown? (default)}
+
+\item{statistic}{Central estimate: mean (default) or median.}
+
+\item{style}{Interval display: lines (default) or ribbons.}
+
+\item{ribbon_colour}{Fill colour for credible interval ribbons (default blue).}
+
+\item{level}{One or more distinct credible interval probabilities, strictly
+between zero and one.}
 }
 \value{
 This returns the \code{\link[ggplot2]{ggplot}}

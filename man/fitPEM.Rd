@@ -34,8 +34,8 @@ fitPEM(
 
 \item{data}{the data input, a \link{DataDA} class object}
 
-\item{quantiles}{the quantiles to be calculated (default: 0.025 and
-0.975)}
+\item{quantiles}{Quantile probabilities; see \code{\link[=fit]{fit()}} for the numeric pair
+and named two-column matrix formats.}
 
 \item{middle}{the function for computing the middle point. Default:
 \code{\link{mean}}}

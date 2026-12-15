@@ -2,6 +2,15 @@
 
 ### New Features
 
+* Sample-based curve plots now share `style = "line"` or `"ribbon"`,
+  `ribbon_colour`, `statistic`, and multiple credible interval `level`s across
+  toxicity, efficacy, dual endpoint, and time-to-event models, including
+  `plotDualResponses()`. PEM ribbons follow the step curve and both panels
+  respect `showLegend`. Curve `fit()`, `fitGain()`, and `fitPEM()` methods accept
+  two-column quantile matrices with interval list columns, while retaining
+  the existing lower/upper columns for a numeric pair. Two-drug combination
+  methods are unchanged.
+
 * Added `report_paginate()` to split wide reporting tables while repeating
   identifier columns and preserving stored values and display metadata.
   `report_table()` now accepts lists, with consecutive knitr rendering.

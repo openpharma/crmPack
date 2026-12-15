@@ -17,7 +17,11 @@ plotDualResponses(DLEmodel, DLEsamples, Effmodel, Effsamples, data, ...)
   data,
   extrapolate = TRUE,
   showLegend = FALSE,
-  ...
+  ...,
+  statistic = c("mean", "median"),
+  style = c("line", "ribbon"),
+  ribbon_colour = "blue",
+  level = 0.95
 )
 
 \S4method{plotDualResponses}{ModelTox,missing,ModelEff,missing}(DLEmodel, DLEsamples, Effmodel, Effsamples, data, ...)
@@ -40,6 +44,15 @@ plotDualResponses(DLEmodel, DLEsamples, Effmodel, Effsamples, data, ...)
 dose grid? (default)}
 
 \item{showLegend}{should the legend be shown? (not default)}
+
+\item{statistic}{Central estimate: mean (default) or median.}
+
+\item{style}{Interval display: lines (default) or ribbons.}
+
+\item{ribbon_colour}{Fill colour for credible interval ribbons (default blue).}
+
+\item{level}{One or more distinct credible interval probabilities, strictly
+between zero and one.}
 }
 \value{
 This returns the \code{\link[ggplot2]{ggplot}}

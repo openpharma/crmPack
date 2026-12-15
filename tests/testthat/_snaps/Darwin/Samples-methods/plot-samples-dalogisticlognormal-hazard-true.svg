@@ -248,9 +248,9 @@
 <polyline points='459.64,544.42 459.64,5.48 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
 <polyline points='517.46,544.42 517.46,5.48 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
 <polyline points='575.27,544.42 575.27,5.48 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
-<polyline points='401.82,519.92 419.17,519.92 419.17,519.92 436.51,519.92 436.51,519.92 453.86,519.92 453.86,519.92 471.20,519.92 471.20,519.91 488.55,519.91 488.55,519.92 505.89,519.92 505.89,519.92 523.24,519.92 523.24,519.92 540.58,519.92 540.58,519.92 557.93,519.92 557.93,519.92 575.27,519.92 575.27,519.92 ' style='stroke-width: 1.07; stroke: #0000FF; stroke-dasharray: 2.85,2.85; stroke-linecap: butt;' />
+<polyline points='401.82,519.92 419.17,519.92 419.17,519.92 436.51,519.92 436.51,519.92 453.86,519.92 453.86,519.92 471.20,519.92 471.20,519.91 488.55,519.91 488.55,519.92 505.89,519.92 505.89,519.92 523.24,519.92 523.24,519.92 540.58,519.92 540.58,519.92 557.93,519.92 557.93,519.92 575.27,519.92 575.27,519.92 ' style='stroke-width: 1.07; stroke: #0000FF; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
 <polyline points='401.82,501.13 419.17,501.13 419.17,519.89 436.51,519.89 436.51,476.48 453.86,476.48 453.86,519.40 471.20,519.40 471.20,471.26 488.55,471.26 488.55,504.96 505.89,504.96 505.89,519.43 523.24,519.43 523.24,519.76 540.58,519.76 540.58,517.21 557.93,517.21 557.93,497.55 575.27,497.55 575.27,497.55 ' style='stroke-width: 1.07; stroke: #0000FF; stroke-linecap: butt;' />
-<polyline points='401.82,394.31 419.17,394.31 419.17,519.59 436.51,519.59 436.51,29.98 453.86,29.98 453.86,514.51 471.20,514.51 471.20,192.79 488.55,192.79 488.55,325.29 505.89,325.29 505.89,519.42 523.24,519.42 523.24,518.95 540.58,518.95 540.58,484.32 557.93,484.32 557.93,287.85 575.27,287.85 575.27,287.85 ' style='stroke-width: 1.07; stroke: #0000FF; stroke-dasharray: 2.85,2.85; stroke-linecap: butt;' />
+<polyline points='401.82,394.31 419.17,394.31 419.17,519.59 436.51,519.59 436.51,29.98 453.86,29.98 453.86,514.51 471.20,514.51 471.20,192.79 488.55,192.79 488.55,325.29 505.89,325.29 505.89,519.42 523.24,519.42 523.24,518.95 540.58,518.95 540.58,484.32 557.93,484.32 557.93,287.85 575.27,287.85 575.27,287.85 ' style='stroke-width: 1.07; stroke: #0000FF; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
 <text x='388.22' y='522.95' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='4.89px' lengthAdjust='spacingAndGlyphs'>0</text>
@@ -280,7 +280,7 @@
 <rect x='600.39' y='265.57' width='17.28' height='17.28' style='stroke-width: 1.07; stroke: none; fill: #EBEBEB;' />
 <line x1='602.11' y1='274.21' x2='615.94' y2='274.21' style='stroke-width: 1.07; stroke: #0000FF; stroke-linecap: butt;' />
 <rect x='600.39' y='282.85' width='17.28' height='17.28' style='stroke-width: 1.07; stroke: none; fill: #EBEBEB;' />
-<line x1='602.11' y1='291.49' x2='615.94' y2='291.49' style='stroke-width: 1.07; stroke: #0000FF; stroke-dasharray: 2.85,2.85; stroke-linecap: butt;' />
+<line x1='602.11' y1='291.49' x2='615.94' y2='291.49' style='stroke-width: 1.07; stroke: #0000FF; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
 <text x='623.15' y='277.24' style='font-size: 8.80px; font-family: sans;' textLength='34.24px' lengthAdjust='spacingAndGlyphs'>Estimate</text>
 <text x='623.15' y='294.52' style='font-size: 8.80px; font-family: sans;' textLength='84.14px' lengthAdjust='spacingAndGlyphs'>95% Credible Interval</text>
 </g>

@@ -464,6 +464,7 @@ test_that("fit-Samples works correctly for dual models", {
     )
   )
   expect_snap(actual)
+  expect_curve_intervals(function(...) fit(samples, model, dualData, ...))
 })
 
 ## Samples-LogisticLogNormalOrdinal
@@ -570,6 +571,15 @@ test_that("fit-Samples-LogisticLogNormalOrdinal works correctly", {
     )
   )
   expect_equal(actual2, expected2)
+  expect_curve_intervals(function(...) {
+    fit(
+      samples,
+      ordinal_model,
+      ordinal_data,
+      grade = 1L,
+      ...
+    )
+  })
 })
 
 test_that("fit-Samples-LogisticLogNormalOrdinal fails gracefully with bad input", {
@@ -796,6 +806,7 @@ test_that("samples plots display each requested credible interval", {
   )
 
   lines <- plot(samples, model, data, level = levels)
+  expect_doppel("sample-intervals-general-model-line", lines)
   built_lines <- ggplot2::ggplot_build(lines)
   expect_equal(
     as.character(built_lines$plot$scales$get_scales("linetype")$get_breaks()),
@@ -815,6 +826,7 @@ test_that("samples plots display each requested credible interval", {
   }
 
   ribbon <- plot(samples, model, data, style = "ribbon", level = levels)
+  expect_doppel("sample-intervals-general-model-ribbon", ribbon)
   built_ribbon <- ggplot2::ggplot_build(ribbon)
   expect_true(all(built_ribbon$data[[1]]$fill == "blue"))
   expect_true(all(built_ribbon$data[[2]]$colour == "red"))
@@ -1021,6 +1033,47 @@ test_that("plot-Samples-DualEndpoint works correctly", {
 
   actual2 <- plot(x = samples, y = model, data = data, extrapolate = FALSE)
   expect_doppel("plot-Samples-DataDual_extrapolate-FALSE", actual2)
+  arrange_panels <- gridExtra::arrangeGrob
+  local_mocked_bindings(
+    arrangeGrob = function(...) list(...),
+    .package = "gridExtra"
+  )
+  for (style in c("line", "ribbon")) {
+    panels <- plot(
+      samples,
+      model,
+      data = data,
+      style = style,
+      level = c(0.5, 0.9),
+      statistic = "median",
+      ribbon_colour = "green",
+      showLegend = FALSE,
+      extrapolate = FALSE
+    )
+    expected <- fit(samples, model, data, middle = median)
+    expect_equal(
+      panels[[1]]$data$y[panels[[1]]$data$group == "mean"],
+      expected$middle * 100
+    )
+    used <- seq_len(max(data@xLevel))
+    expect_equal(
+      panels[[2]]$data$y[panels[[2]]$data$group == "mean"],
+      expected$middleBiomarker[used]
+    )
+    expect_equal(unique(panels[[2]]$data$x), data@doseGrid[used])
+    expect_doppel(
+      paste("sample-intervals-dual-endpoint", style),
+      arrange_panels(panels[[1]], panels[[2]], ncol = 2)
+    )
+    for (panel in panels[1:2]) {
+      expect_equal(nlevels(panel$data$Type), 3L)
+      expect_silent(ggplot2::ggplot_build(panel))
+      if (style == "ribbon") {
+        expect_identical(panel$layers[[1]]$aes_params$fill, "green")
+        expect_identical(panel$scales$get_scales("alpha")$guide, "none")
+      }
+    }
+  }
 })
 
 ## Samples-LogisticIndepBeta ----
@@ -1156,6 +1209,7 @@ test_that("fit-Samples-Effloglog works correctly", {
 
   actual1 <- fit(object = samples, model = model, data = data, middle = median)
   expect_snap(actual1)
+  expect_curve_intervals(function(...) fit(samples, model, data, ...))
 })
 
 test_that("fit-Samples-Effloglog fails gracefully with bad input", {
@@ -1238,6 +1292,7 @@ test_that("fit-Samples-EffFlexi works correctly", {
 
   actual1 <- fit(object = samples, model = model, data = data, middle = median)
   expect_snap(actual1)
+  expect_curve_intervals(function(...) fit(samples, model, data, ...))
 })
 
 test_that("fit-Samples-EffFlexi fails gracefully with bad input", {
@@ -1343,6 +1398,16 @@ test_that("fitGain-Samples works correctly", {
   )
 
   expect_snap(actual)
+  expect_curve_intervals(function(...) {
+    fitGain(
+      DLEmodel,
+      DLEsamples,
+      Effmodel,
+      Effsamples,
+      data,
+      ...
+    )
+  })
 })
 
 test_that("fitGain-Samples fails gracefully with bad input", {
@@ -1610,6 +1675,28 @@ test_that("Check that plot-Samples-ModelTox works correctly", {
 
   actual1 <- plot(x = samples, y = model, data = data, showLegend = FALSE)
   expect_doppel("plot-Samples-ModelTox_showlegend-FALSE", actual1)
+  for (style in c("line", "ribbon")) {
+    p <- plot(
+      samples,
+      model,
+      data = data,
+      style = style,
+      level = c(0.8, 0.95),
+      statistic = "median",
+      ribbon_colour = "green",
+      showLegend = FALSE
+    )
+    expected <- fit(samples, model, data, middle = median)
+    multiplier <- if (is(model, "ModelTox")) 100 else 1
+    expect_equal(p$data$y[p$data$group == "mean"], expected$middle * multiplier)
+    expect_equal(nlevels(p$data$Type), 3L)
+    expect_silent(ggplot2::ggplot_build(p))
+    expect_doppel(paste("sample-intervals", class(model)[1L], style), p)
+    if (style == "ribbon") {
+      expect_identical(p$layers[[1]]$aes_params$fill, "green")
+      expect_identical(p$scales$get_scales("alpha")$guide, "none")
+    }
+  }
 })
 
 ## Samples-LogisticLogNormalGrouped ----
@@ -1695,6 +1782,28 @@ test_that("Check that plot-Samples-ModelEff works correctly", {
 
   actual1 <- plot(x = samples, y = model, data = data, showLegend = FALSE)
   expect_doppel("plot-Samples-ModelEff_showlegend-FALSE", actual1)
+  for (style in c("line", "ribbon")) {
+    p <- plot(
+      samples,
+      model,
+      data = data,
+      style = style,
+      level = c(0.8, 0.95),
+      statistic = "median",
+      ribbon_colour = "green",
+      showLegend = FALSE
+    )
+    expected <- fit(samples, model, data, middle = median)
+    multiplier <- if (is(model, "ModelTox")) 100 else 1
+    expect_equal(p$data$y[p$data$group == "mean"], expected$middle * multiplier)
+    expect_equal(nlevels(p$data$Type), 3L)
+    expect_silent(ggplot2::ggplot_build(p))
+    expect_doppel(paste("sample-intervals", class(model)[1L], style), p)
+    if (style == "ribbon") {
+      expect_identical(p$layers[[1]]$aes_params$fill, "green")
+      expect_identical(p$scales$get_scales("alpha")$guide, "none")
+    }
+  }
 })
 
 ## Samples-DataDual-ModelEffloglog ----
@@ -1760,6 +1869,27 @@ test_that("Check that plot-Samples-ModelEffloglog works correctly", {
 
   actual1 <- plot(x = samples, y = model, data = data, showLegend = FALSE)
   expect_doppel("plot-Samples-ModelEffloglog_showlegend-FALSE", actual1)
+  for (style in c("line", "ribbon")) {
+    p <- plot(
+      samples,
+      model,
+      data = data,
+      style = style,
+      level = c(0.8, 0.95),
+      statistic = "median",
+      ribbon_colour = "green",
+      showLegend = FALSE
+    )
+    expected <- fit(samples, model, data, middle = median)
+    multiplier <- if (is(model, "ModelTox")) 100 else 1
+    expect_equal(p$data$y[p$data$group == "mean"], expected$middle * multiplier)
+    expect_equal(nlevels(p$data$Type), 3L)
+    expect_silent(ggplot2::ggplot_build(p))
+    if (style == "ribbon") {
+      expect_identical(p$layers[[1]]$aes_params$fill, "green")
+      expect_identical(p$scales$get_scales("alpha")$guide, "none")
+    }
+  }
 })
 
 # plot
@@ -2059,6 +2189,49 @@ test_that("plotDualResponses works correctly", {
     extrapolate = FALSE
   )
   expect_doppel("plotDualResponses_TRUE_FALSE", actual3)
+  arrange_panels <- gridExtra::arrangeGrob
+  local_mocked_bindings(
+    arrangeGrob = function(...) list(...),
+    .package = "gridExtra"
+  )
+  for (style in c("line", "ribbon")) {
+    panels <- plotDualResponses(
+      DLEmodel,
+      DLEsamples,
+      Effmodel,
+      Effsamples,
+      data,
+      style = style,
+      level = c(0.5, 0.9),
+      statistic = "median",
+      ribbon_colour = "green",
+      showLegend = FALSE,
+      extrapolate = FALSE
+    )
+    expected <- fit(
+      Effsamples,
+      Effmodel,
+      data,
+      points = data@doseGrid[seq_len(max(data@xLevel))],
+      middle = median
+    )
+    expect_equal(
+      panels[[2]]$data$y[panels[[2]]$data$group == "mean"],
+      expected$middle
+    )
+    expect_doppel(
+      paste("sample-intervals-dual-responses", style),
+      arrange_panels(panels[[1]], panels[[2]], ncol = 2)
+    )
+    for (panel in panels[1:2]) {
+      expect_equal(nlevels(panel$data$Type), 3L)
+      expect_silent(ggplot2::ggplot_build(panel))
+      if (style == "ribbon") {
+        expect_identical(panel$layers[[1]]$aes_params$fill, "green")
+        expect_identical(panel$scales$get_scales("alpha")$guide, "none")
+      }
+    }
+  }
 })
 
 test_that("plotDualResponses-ModelTox-Missing-ModelEff-Missing works as expected", {
@@ -2208,6 +2381,10 @@ test_that("fitPEM-Samples-DALogisticLogNormal-DataDA works correctly", {
 
   actual3 <- fitPEM(samples, model, data, hazard = TRUE)
   expect_snap(actual3)
+  expect_curve_intervals(function(...) fitPEM(samples, model, data, ...))
+  expect_curve_intervals(function(...) {
+    fitPEM(samples, model, data, hazard = TRUE, ...)
+  })
 })
 
 test_that("plot-Samples-DALogisticNormal fails gracefully with bad input", {
@@ -2312,6 +2489,40 @@ test_that("plot-Samples-DALogisticNormal works correctly", {
 
   actual3 <- plot(samples, model, data, showLegend = FALSE, hazard = TRUE)
   expect_doppel("plot-Samples-DALogisticLogNormal_TRUE_FALSE", actual3)
+  arrange_panels <- gridExtra::arrangeGrob
+  local_mocked_bindings(
+    arrangeGrob = function(...) list(...),
+    .package = "gridExtra"
+  )
+  for (style in c("line", "ribbon")) {
+    panels <- plot(
+      samples,
+      model,
+      data = data,
+      style = style,
+      level = c(0.5, 0.9),
+      statistic = "median",
+      ribbon_colour = "green",
+      showLegend = FALSE
+    )
+    expected <- fitPEM(samples, model, data, middle = median)
+    expect_equal(
+      panels[[2]]$data$y[panels[[2]]$data$group == "mean"],
+      expected$middle * 100
+    )
+    expect_doppel(
+      paste("sample-intervals-pem", style),
+      arrange_panels(panels[[1]], panels[[2]], ncol = 2)
+    )
+    for (panel in panels[1:2]) {
+      expect_equal(nlevels(panel$data$Type), 3L)
+      expect_silent(ggplot2::ggplot_build(panel))
+      if (style == "ribbon") {
+        expect_identical(panel$layers[[1]]$aes_params$fill, "green")
+        expect_identical(panel$scales$get_scales("alpha")$guide, "none")
+      }
+    }
+  }
 })
 
 test_that("Approximate fails gracefully with bad input", {
@@ -2480,6 +2691,7 @@ test_that("fit-Samples-LogisticIndepBeta works correctly", {
 
   actual <- fit(object = samples, model = model, data = data)
   expect_snap(actual)
+  expect_curve_intervals(function(...) fit(samples, model, data, ...))
 })
 
 test_that("fitGain-Samples-LogisticIndepBeta works correctly", {
