@@ -215,8 +215,39 @@ test_that("h_sample_plot ribbons show only estimate markers", {
   p <- h_sample_plot(summary, level, "ribbon", point_grid = c(0, 4))
   built <- ggplot2::ggplot_build(p)
   expect_equal(built$data[[3]]$y, c(7 / 3, 35 / 3))
-  expect_identical(p$scales$get_scales("alpha")$guide, "legend")
+  expect_s3_class(p$scales$get_scales("alpha")$guide, "GuideLegend")
   single <- h_sample_plot(summary[1L, ], level, "ribbon", step = TRUE)
   expect_equal(nrow(single$layers[[1]]$data), 2L)
   expect_silent(ggplot2::ggplot_build(single))
+})
+
+test_that("ribbon legend shading matches overlapping intervals", {
+  draws <- rbind(c(1, 3, 5), c(2, 6, 10), c(4, 9, 20))
+  for (level in list(0.95, c(0.8, 0.95, 0.9))) {
+    summary <- h_sample_summary(draws, c(0, 2, 4), h_sample_intervals(level))
+    for (colour in c("blue", "forestgreen")) {
+      p <- h_sample_plot(summary, level, "ribbon", ribbon_colour = colour)
+      built <- ggplot2::ggplot_build(p)
+      alphas <- vapply(
+        split(built$data[[1L]]$alpha, built$data[[1L]]$group),
+        unique,
+        numeric(1)
+      )
+      expected <- 1 - cumprod(1 - alphas)
+      expect_equal(
+        p$scales$get_scales("alpha")$guide$params$override.aes$alpha,
+        unname(expected)
+      )
+
+      path <- tempfile(fileext = ".svg")
+      vdiffr::write_svg(p, path)
+      svg <- readLines(path)
+      unlink(path)
+      keys <- svg[grepl("<rect.*fill-opacity:", svg)]
+      opacity <- as.numeric(sub(".*fill-opacity: ([0-9.]+).*", "\\1", keys))
+      expect_length(opacity, length(level))
+      # SVG output rounds opacity after converting it to an 8-bit alpha channel.
+      expect_true(all(abs(opacity - expected) < 0.01))
+    }
+  }
 })

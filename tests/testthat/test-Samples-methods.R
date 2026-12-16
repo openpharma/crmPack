@@ -872,6 +872,129 @@ test_that("samples plots display each requested credible interval", {
   expect_error(plot(samples, model, data, style = "invalid"), "arg")
 })
 
+test_that("sample plot legends include the estimate in both styles", {
+  samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 1, 1)))
+  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
+  data <- Data(doseGrid = c(1, 2))
+
+  for (style in c("line", "ribbon")) {
+    for (show_legend in c(TRUE, FALSE)) {
+      p <- plot(
+        samples,
+        model,
+        data,
+        style = style,
+        showLegend = show_legend,
+        level = c(0.9, 0.95)
+      )
+      path <- tempfile(fileext = ".svg")
+      vdiffr::write_svg(p, path)
+      svg <- paste(readLines(path), collapse = "\n")
+      unlink(path)
+      expect_identical(
+        grepl(">Estimate</text>", svg, fixed = TRUE),
+        show_legend
+      )
+      for (level in c("90%", "95%")) {
+        label <- if (style == "ribbon") {
+          level
+        } else {
+          paste(level, "Credible Interval")
+        }
+        expect_identical(
+          grepl(paste0(">", label, "</text>"), svg, fixed = TRUE),
+          show_legend
+        )
+      }
+      if (style == "ribbon") {
+        for (title in c("Line", "Credible Interval")) {
+          expect_identical(
+            grepl(paste0(">", title, "</text>"), svg, fixed = TRUE),
+            show_legend
+          )
+        }
+        expect_false(grepl(">Type</text>", svg, fixed = TRUE))
+      }
+    }
+  }
+})
+
+test_that("ribbon plots show targets as dashed lines with a legend", {
+  samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 1, 1)))
+  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
+  data <- Data(doseGrid = c(1, 2))
+
+  for (target in list(0.3, c(0.2, 0.35))) {
+    for (show_legend in c(TRUE, FALSE)) {
+      p <- plot(
+        samples,
+        model,
+        data,
+        style = "ribbon",
+        target = target,
+        showLegend = show_legend
+      )
+      built <- ggplot2::ggplot_build(p)
+      expect_length(built$data, 4L)
+      target_lines <- built$data[[4L]]
+      expect_equal(target_lines$yintercept, target * 100)
+      expect_true(all(target_lines$colour == "black"))
+      expect_true(all(target_lines$linetype == "dashed"))
+      expect_true(all(built$data[[2L]]$linetype == "solid"))
+
+      path <- tempfile(fileext = ".svg")
+      vdiffr::write_svg(p, path)
+      svg <- paste(readLines(path), collapse = "\n")
+      unlink(path)
+      for (label in c("Line", "Estimate", "Target")) {
+        expect_identical(
+          grepl(paste0(">", label, "</text>"), svg, fixed = TRUE),
+          show_legend
+        )
+      }
+    }
+  }
+
+  range <- ggplot2::ggplot_build(plot(
+    samples,
+    model,
+    data,
+    target = c(0.2, 0.35)
+  ))
+  expect_equal(range$data[[3L]]$ymin, 20)
+  expect_equal(range$data[[3L]]$ymax, 35)
+  expect_equal(range$data[[3L]]$fill, "blue")
+  single <- ggplot2::ggplot_build(plot(samples, model, data, target = 0.3))
+  expect_equal(single$data[[3L]]$yintercept, 30)
+  expect_equal(single$data[[3L]]$colour, "blue")
+})
+
+test_that("line plots include a single target in the Type legend", {
+  samples <- h_as_samples(list(alpha0 = c(-2, 0, 1), alpha1 = c(1, 1, 1)))
+  model <- LogisticNormal(mean = c(0, 1), cov = diag(2), ref_dose = 1)
+  data <- Data(doseGrid = c(1, 2))
+
+  for (show_legend in c(TRUE, FALSE)) {
+    p <- plot(samples, model, data, target = 0.3, showLegend = show_legend)
+    built <- ggplot2::ggplot_build(p)
+    expect_equal(built$data[[3L]]$yintercept, 30)
+    expect_equal(built$data[[3L]]$colour, "blue")
+    expect_equal(built$data[[3L]]$linetype, "solid")
+    expect_setequal(unique(built$data[[1L]]$linetype), c("solid", "dashed"))
+
+    path <- tempfile(fileext = ".svg")
+    vdiffr::write_svg(p, path)
+    svg <- paste(readLines(path), collapse = "\n")
+    unlink(path)
+    for (label in c("Type", "Estimate", "95% Credible Interval", "Target")) {
+      expect_identical(
+        grepl(paste0(">", label, "</text>"), svg, fixed = TRUE),
+        show_legend
+      )
+    }
+  }
+})
+
 test_that("plot-Samples works correctly", {
   data <- Data(
     x = c(0.1, 0.5, 1.5, 3, 6, 10, 10, 10),

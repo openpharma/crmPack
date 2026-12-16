@@ -609,6 +609,9 @@ setMethod(
 #' @param level One or more distinct credible interval probabilities, strictly
 #'   between zero and one.
 #' @param target Optional target probability or increasing pair of probabilities.
+#'   With `style = "ribbon"`, targets are black dashed lines included in the
+#'   "Line" legend. With `style = "line"`, a single target is a blue line
+#'   included in the "Type" legend and a target range is a shaded blue area.
 #' @param \dots Arguments passed to [fit()].
 #' @return This returns the \code{\link[ggplot2]{ggplot}}
 #' object for the dose-toxicity model fit
@@ -672,27 +675,13 @@ setMethod(
       showLegend,
       multiplier = 100,
       colour = "red",
-      point_grid = data@doseGrid
+      point_grid = data@doseGrid,
+      target = target
     )
     ret <- ret +
       dose_axis +
       coord_cartesian(ylim = c(0, 100)) +
       labs(x = xlab, y = ylab)
-    if (length(target) == 1L) {
-      ret <- ret + geom_hline(yintercept = target * 100, colour = "blue")
-    }
-    if (length(target) == 2L) {
-      ret <- ret +
-        annotate(
-          "rect",
-          xmin = -Inf,
-          xmax = Inf,
-          ymin = target[1] * 100,
-          ymax = target[2] * 100,
-          fill = "blue",
-          alpha = 0.1
-        )
-    }
     ret
   }
 )

@@ -45,7 +45,10 @@
 \item{level}{One or more distinct credible interval probabilities, strictly
 between zero and one.}
 
-\item{target}{Optional target probability or increasing pair of probabilities.}
+\item{target}{Optional target probability or increasing pair of probabilities.
+With \code{style = "ribbon"}, targets are black dashed lines included in the
+"Line" legend. With \code{style = "line"}, a single target is a blue line
+included in the "Type" legend and a target range is a shaded blue area.}
 
 \item{dose_scale}{Dose-axis scale: \code{"auto"} (linear), \code{"linear"}, or \code{"log"}.
 Log scaling requires strictly positive doses.}

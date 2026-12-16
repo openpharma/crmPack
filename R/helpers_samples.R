@@ -180,6 +180,7 @@ h_sample_intervals <- function(level) {
 #' @param colour Curve colour.
 #' @param point_grid Points at which to draw markers; NULL omits markers.
 #' @param step Whether the curve is a step function.
+#' @param target Optional target value or increasing pair of values, before scaling.
 #' @return A ggplot object.
 #' @keywords internal
 h_sample_plot <- function(
@@ -191,7 +192,8 @@ h_sample_plot <- function(
   multiplier = 1,
   colour = "blue",
   point_grid = NULL,
-  step = FALSE
+  step = FALSE,
+  target = NULL
 ) {
   style <- match.arg(style)
   assert_logical(showLegend)
@@ -235,6 +237,11 @@ h_sample_plot <- function(
   line_geom <- if (step) geom_step else geom_line
   ret <- ggplot(gdata)
   if (style == "line") {
+    line_labels <- c(
+      "Estimate",
+      interval_label,
+      if (length(target) == 1L) "Target"
+    )
     # The standard five dashed styles are followed by distinct dash patterns.
     n_intervals <- length(level)
     extra <- if (n_intervals > 5L) {
@@ -262,18 +269,23 @@ h_sample_plot <- function(
         )
       }) +
       scale_linetype_manual(
-        breaks = c("Estimate", interval_label),
-        values = c(
-          "solid",
-          head(
-            c("dashed", "dotted", "dotdash", "longdash", "twodash"),
-            n_intervals
+        breaks = line_labels,
+        values = setNames(
+          c(
+            "solid",
+            head(
+              c("dashed", "dotted", "dotdash", "longdash", "twodash"),
+              n_intervals
+            ),
+            extra,
+            if (length(target) == 1L) "solid"
           ),
-          extra
+          line_labels
         ),
         guide = if (showLegend) "legend" else "none"
       )
   } else {
+    ribbon_alpha <- seq(0.15, 0.35, length.out = length(level))
     if (step && nrow(plotData) > 1L) {
       interval_data <- do.call(
         rbind,
@@ -293,7 +305,7 @@ h_sample_plot <- function(
       ) +
       line_geom(
         data = gdata[gdata$group == "mean", ],
-        aes(x = x, y = y),
+        aes(x = x, y = y, linetype = Type),
         colour = I(colour)
       ) +
       (if (length(point_grid)) {
@@ -303,10 +315,44 @@ h_sample_plot <- function(
           colour = I(colour)
         )
       }) +
-      scale_alpha_manual(
-        breaks = interval_label,
-        values = seq(0.15, 0.35, length.out = length(level)),
+      scale_linetype_manual(
+        name = "Line",
+        breaks = c("Estimate", if (length(target)) "Target"),
+        values = c(Estimate = "solid", Target = "dashed"),
         guide = if (showLegend) "legend" else "none"
+      ) +
+      scale_alpha_manual(
+        name = "Credible Interval",
+        breaks = interval_label,
+        labels = sub(" Credible Interval$", "", interval_label),
+        values = ribbon_alpha,
+        guide = if (showLegend) {
+          # Nested ribbons accumulate opacity from widest to narrowest.
+          guide_legend(
+            override.aes = list(alpha = 1 - cumprod(1 - ribbon_alpha))
+          )
+        } else {
+          "none"
+        }
+      )
+  }
+  if (length(target) && (style == "ribbon" || length(target) == 1L)) {
+    ret <- ret +
+      geom_hline(
+        data = data.frame(y = target * multiplier, Type = "Target"),
+        aes(yintercept = y, linetype = Type),
+        colour = if (style == "ribbon") "black" else "blue"
+      )
+  } else if (length(target) == 2L) {
+    ret <- ret +
+      annotate(
+        "rect",
+        xmin = -Inf,
+        xmax = Inf,
+        ymin = target[1] * multiplier,
+        ymax = target[2] * multiplier,
+        fill = "blue",
+        alpha = 0.1
       )
   }
   ret

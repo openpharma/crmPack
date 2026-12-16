@@ -13,7 +13,8 @@ h_sample_plot(
   multiplier = 1,
   colour = "blue",
   point_grid = NULL,
-  step = FALSE
+  step = FALSE,
+  target = NULL
 )
 }
 \arguments{
@@ -34,6 +35,8 @@ h_sample_plot(
 \item{point_grid}{Points at which to draw markers; NULL omits markers.}
 
 \item{step}{Whether the curve is a step function.}
+
+\item{target}{Optional target value or increasing pair of values, before scaling.}
 }
 \value{
 A ggplot object.
