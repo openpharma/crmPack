@@ -99,7 +99,7 @@ report_table.tbl_DataScenarios <- function(
   assert_count(digits)
   probs <- attr(x, "probabilities")
   hierarchical <- isTRUE(attr(x, "hierarchical"))
-  first <- !duplicated(x[c("scenario", "arm")])
+  last <- !duplicated(x[c("scenario", "arm")], fromLast = TRUE)
   action <- ifelse(
     x$stop %in% TRUE,
     "Stop",
@@ -135,7 +135,7 @@ report_table.tbl_DataScenarios <- function(
       formatC(display[[column]], format = "f", digits = digits)
     )
   }
-  display[!first, decision] <- ""
+  display[!last, decision] <- ""
   display[is.na(display)] <- "\u2014"
   if (!hierarchical) {
     display$arm <- NULL

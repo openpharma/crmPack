@@ -181,6 +181,17 @@ test_that("renderers accept labels and preserve raw probabilities", {
   )
 })
 
+test_that("scenario decisions appear on each arm's last observed row", {
+  active <- local_data_scenario()
+  stopped <- active
+  stopped@stop$overall <- TRUE
+  x <- report_data_scenarios(list(Active = active, Stopped = stopped))
+  display <- report_table(x, format = "data.frame")
+  expect_equal(display[["Next action"]], c("", "3 (n = 3)", "", "Stop"))
+  expect_equal(display[["Current dose"]], c("", "2", "", "2"))
+  expect_equal(display[["target"]], c("", "0.300", "", "\u2014"))
+})
+
 test_that("placebo does not determine current active dose", {
   x <- local_data_scenario(Data(
     x = c(1, 0, 2, 0),
