@@ -62,13 +62,13 @@ report_oc_overview_comprehensive <- function(
     labels = list(
       dose_selection = c(none = "None"),
       n_pat_mean_sd = "Mean (SD)",
-      n_pat_minmax = "Min–max",
+      n_pat_minmax = "Min-max",
       n_pat_quantiles = "10th/90th percentiles",
       n_above_target_mean_sd = "Mean (SD)",
-      n_above_target_minmax = "Min–max",
+      n_above_target_minmax = "Min-max",
       n_above_target_quantiles = "10th/90th percentiles",
       n_cohorts_mean_sd = "Mean (SD)",
-      n_cohorts_minmax = "Min–max",
+      n_cohorts_minmax = "Min-max",
       n_cohorts_quantiles = "10th/90th percentiles"
     ),
     row_groups = c(
