@@ -234,6 +234,8 @@ h_report_column_widths <- function(table, columns, column_widths) {
       table,
       .list = list(rlang::new_formula(columns, "130px"))
     )
+    # Quarto's table processing can discard gt's colgroup widths.
+    table <- gt::tab_options(table, quarto.disable_processing = TRUE)
   }
   table
 }

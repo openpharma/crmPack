@@ -241,11 +241,27 @@ test_that("equal column widths apply to results while identifiers stay flexible"
     )))
     expect_true(all(unlist(boxhead$column_width[!selected]) == ""))
     expect_match(gt::as_raw_html(table), "width: ?130px")
+    expect_match(
+      gt::as_raw_html(table),
+      'data-quarto-disable-processing="true"'
+    )
   }
   check_widths(
     report_table(x, format = "gt", column_widths = "equal"),
     c(".scenario_1", ".scenario_2")
   )
+  highlighted <- report_oc_overview(
+    SimulationsSummaryList(A = oc_test_sims(), B = oc_test_sims()),
+    stats = "n_pat_per_dose",
+    highlight = list(n_pat_per_dose = "highest")
+  )
+  highlighted_table <- report_table(
+    highlighted,
+    format = "gt",
+    column_widths = "equal"
+  )
+  check_widths(highlighted_table, c(".scenario_1", ".scenario_2"))
+  expect_gt(nrow(highlighted_table[["_styles"]]), 0L)
   check_widths(
     report_table(
       x,
