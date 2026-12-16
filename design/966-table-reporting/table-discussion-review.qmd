@@ -102,7 +102,8 @@ prior_samples <- mcmc(empty_data, model, mcmc_options)
 
 Specify six possible true toxicity profiles, one row per scenario and one
 column per dose. These probabilities describe the data-generating assumptions
-for the simulations; they are separate from the model's prior beliefs.
+for the simulations; they are separate from the model's prior beliefs. One
+scenario has a longer name to illustrate wrapping in the overview tables.
 Interpolate each row into a function of dose, then collect the functions and
 target interval in a `ToxicityScenarios` object for reporting.
 
@@ -110,7 +111,7 @@ target interval in a `ToxicityScenarios` object for reporting.
 true_probabilities <- list(
     "T1 (First)" = c(0.30, 0.45, 0.50, 0.55),
     "T2 (Early)" = c(0.25, 0.30, 0.45, 0.50),
-    "T3 (Late)" = c(0.05, 0.17, 0.30, 0.45),
+    "T3 (Target toxicity reached at a later dose level)" = c(0.05, 0.17, 0.30, 0.45),
     "T4 (Last)" = c(0.17, 0.20, 0.25, 0.30),
     "T5 (Safe)" = c(0.04, 0.06, 0.08, 0.10),
     "T6 (Toxic)" = c(0.45, 0.50, 0.55, 0.60)
