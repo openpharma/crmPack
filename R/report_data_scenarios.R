@@ -89,11 +89,13 @@ report_table.tbl_DataScenarios <- function(
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
+  column_widths = c("auto", "equal"),
   digits = 3L,
   probability_labels = NULL,
   column_labels = NULL
 ) {
   format <- match.arg(format)
+  column_widths <- match.arg(column_widths)
   assert_count(digits)
   probs <- attr(x, "probabilities")
   hierarchical <- isTRUE(attr(x, "hierarchical"))
@@ -195,7 +197,11 @@ report_table.tbl_DataScenarios <- function(
       columns = probs
     )
   }
-  table
+  h_report_column_widths(
+    table,
+    setdiff(names(display), c("scenario", "arm", "observed_dose")),
+    column_widths
+  )
 }
 
 #' @rdname report_table

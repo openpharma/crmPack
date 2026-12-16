@@ -207,9 +207,11 @@ report_table.tbl_ProbSummary <- function(
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
+  column_widths = c("auto", "equal"),
   digits = 3L
 ) {
   format <- match.arg(format)
+  column_widths <- match.arg(column_widths)
   assert_count(digits)
   intervals <- names(x)[startsWith(names(x), "p_")]
   quantiles <- names(x)[startsWith(names(x), "q")]
@@ -278,7 +280,7 @@ report_table.tbl_ProbSummary <- function(
       )
     }
   }
-  table
+  h_report_column_widths(table, setdiff(names(x), "dose"), column_widths)
 }
 
 #' @rdname knit_print

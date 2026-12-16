@@ -20,6 +20,7 @@
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
+  column_widths = c("auto", "equal"),
   digits = 3L,
   probability_labels = NULL,
   column_labels = NULL
@@ -33,6 +34,7 @@
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
+  column_widths = c("auto", "equal"),
   title = attr(x, "title"),
   scenario_labels = NULL,
   column_labels = NULL,
@@ -43,6 +45,7 @@
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
+  column_widths = c("auto", "equal"),
   title = attr(x, "title"),
   spanner = attr(x, "spanner"),
   scenario_labels = NULL,
@@ -51,19 +54,37 @@
   highlight_style = list(fill = "#E2F0D9", color = "#000000", bold = TRUE)
 )
 
-\method{report_table}{tbl_ProbSummary}(x, format = c("kable", "gt", "data.frame"), ..., digits = 3L)
+\method{report_table}{tbl_ProbSummary}(
+  x,
+  format = c("kable", "gt", "data.frame"),
+  ...,
+  column_widths = c("auto", "equal"),
+  digits = 3L
+)
 
-report_table(x, format = c("kable", "gt", "data.frame"), ...)
+report_table(
+  x,
+  format = c("kable", "gt", "data.frame"),
+  ...,
+  column_widths = c("auto", "equal")
+)
 
-\method{report_table}{ToxicityScenarios}(x, format = c("kable", "gt", "data.frame"), ...)
+\method{report_table}{ToxicityScenarios}(
+  x,
+  format = c("kable", "gt", "data.frame"),
+  ...,
+  scenario_column_label = "Scenario",
+  dose_labels = paste("Dose", x@dose_grid)
+)
 
 \method{report_table}{tbl_ToxicityScenarios}(
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
+  column_widths = c("auto", "equal"),
   digits = 3L,
-  scenario_column_label = "Scenario",
-  dose_labels = paste("Dose", unique(x$dose))
+  scenario_column_label,
+  dose_labels
 )
 
 \method{report_table}{list}(x, format = c("kable", "gt", "data.frame"), ...)
@@ -72,6 +93,7 @@ report_table(x, format = c("kable", "gt", "data.frame"), ...)
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
+  column_widths = c("auto", "equal"),
   title = attr(x$display, "title"),
   highlight_style = list(fill = "#E2F0D9", color = "#000000", bold = TRUE)
 )
@@ -85,6 +107,11 @@ of these.}
 display table with rounded strings and identifier metadata.}
 
 \item{...}{Arguments passed to the renderer, such as \code{caption} for kable.}
+
+\item{column_widths}{Result-column sizing: \code{"auto"} (the default) keeps
+the renderer's automatic widths; \code{"equal"} gives result columns equal
+widths of 130 pixels in \code{"gt"} output, leaving identifier columns
+flexible. Ignored for \code{"kable"} and \code{"data.frame"} output.}
 
 \item{digits}{Non-negative number of decimal places used for display.}
 

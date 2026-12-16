@@ -216,6 +216,7 @@ plot(
 ```
 
 Points mark the actual dose-grid values on each curve. 
+We show here the use of the ribbon style with multiple credible levels. By default, the classical lines with the standard 95% credible intervals are used.
 
 All three definition plots use the following dose-axis options: 
 
@@ -248,6 +249,17 @@ two decimal places. These are the simulation inputs, not estimated results.
 
 ```{r reporting-truth-table}
 report_table(truths, digits = 2)
+```
+
+It is also possible to customize the column titles using the `scenario_column_label` and `dose_labels` arguments:
+
+```{r reporting-truth-table-custom}
+report_table(
+    truths,
+    scenario_column_label = "Setting",
+    dose_labels = paste(truths@dose_grid, "mg"),
+    digits = 2
+)
 ```
 
 ## Scenario definition plot
@@ -296,7 +308,7 @@ bayer_oc <- SimulationsSummaryList(
 )
 ```
 
-The equivalent manual call is:
+The manual call which allows specifying all details is:
 
 ```{r bayer-manual, eval=FALSE}
 bayer <- report_oc_overview(
@@ -352,7 +364,7 @@ bayer <- report_oc_overview(
 )
 ```
 
-Using the package wrapper:
+Alternatively, we can use the wrapper function:
 
 ```{r bayer-wrapper}
 bayer <- report_oc_overview_comprehensive(
@@ -360,6 +372,11 @@ bayer <- report_oc_overview_comprehensive(
     title = "Bayer-style operating characteristics",
     spanner = sprintf("%d trials per scenario; target 20–35%%", nsim)
 )
+```
+
+Afterwards, we can render the table using `report_table()`:
+
+```{r reporting-bayer-table}
 bayer_table <- report_table(bayer, format = report_format)
 if (report_format == "gt") {
     bayer_table <- gt::tab_options(bayer_table, row_group.as_column = TRUE)
@@ -378,7 +395,7 @@ with the requested `quantiles` probabilities.
 
 **Limitations:** `gt` doesn't support merging the two label cells for "Correct dose selected" horizontally for just one row. (See [GH issue](https://github.com/rstudio/gt/issues/1496))
 
-## Selective cell highlighting
+### Selective cell highlighting
 
 Highlight target doses only in requested statistic sections. Here dose-selection
 and patient-allocation cells use true target-dose classifications; DLT cells
@@ -396,8 +413,12 @@ highlighted_bayer <- report_oc_overview_comprehensive(
         n_dlt_per_dose = "highest"
     )
 )
-report_table(highlighted_bayer, format = report_format)
+report_table(highlighted_bayer, format = report_format, column_widths = "equal")
 ```
+
+Use `column_widths = "equal"` to give the result columns equal widths in HTML/gt
+output while leaving row labels flexible. The default, `"auto"`, sizes columns
+according to their contents. Pipe Markdown output keeps its automatic sizing.
 
 For an interval target, all doses inside the inclusive target interval are
 highlighted. All-safe scenarios have no target dose. All-toxic scenarios
@@ -439,7 +460,8 @@ with_truths <- report_oc_overview_comprehensive(
 report_table(with_truths, format = report_format)
 report_table(
     report_oc_overview_recommendation(oc, toxicity_scenarios = truths),
-    format = report_format
+    format = report_format,
+    column_widths = "equal"
 )
 ```
 
@@ -551,7 +573,7 @@ quantiles and applies the shared `digits` setting. Avoid custom column names
 starting with `q` or `p_`, which identify quantile and interval columns.
 
 **Flagged for later:** one native multi-arm/combination prior table matching
-both screenshots is not supported by `report_prob_summary()`.
+both screenshots is not yet supported by `report_prob_summary()`.
 
 ## Hypothetical Data Scenarios aka Trial Realizations Table
 

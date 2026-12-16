@@ -447,6 +447,7 @@ report_table.tbl_OCOverview <- function(
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
+  column_widths = c("auto", "equal"),
   title = attr(x, "title"),
   spanner = attr(x, "spanner"),
   scenario_labels = NULL,
@@ -455,6 +456,7 @@ report_table.tbl_OCOverview <- function(
   highlight_style = list(fill = "#E2F0D9", color = "#000000", bold = TRUE)
 ) {
   format <- match.arg(format)
+  column_widths <- match.arg(column_widths)
   if (is.null(layout)) {
     layout <- "statistics"
   }
@@ -616,6 +618,7 @@ report_table.tbl_OCOverview <- function(
         gt::opt_footnote_marks(marks = "standard")
     }
   }
+  table <- h_report_column_widths(table, columns, column_widths)
   h_highlight_gt(table, annotations, names(wide), highlight_style)
 }
 

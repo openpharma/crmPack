@@ -87,10 +87,12 @@ report_table.transposed_report <- function(
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
+  column_widths = c("auto", "equal"),
   title = attr(x$display, "title"),
   highlight_style = list(fill = "#E2F0D9", color = "#000000", bold = TRUE)
 ) {
   format <- match.arg(format)
+  column_widths <- match.arg(column_widths)
   data <- x$display
   identifiers <- attr(data, "identifiers")
   columns <- setdiff(seq_along(data), identifiers)
@@ -152,6 +154,7 @@ report_table.transposed_report <- function(
   if (!is.null(title) && nzchar(title)) {
     table <- gt::tab_header(table, title = title)
   }
+  table <- h_report_column_widths(table, names(wide)[-1L], column_widths)
   h_highlight_gt(table, annotations, names(wide), highlight_style)
 }
 

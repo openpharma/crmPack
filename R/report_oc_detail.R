@@ -260,12 +260,14 @@ report_table.tbl_OCDetail <- function(
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
+  column_widths = c("auto", "equal"),
   title = attr(x, "title"),
   scenario_labels = NULL,
   column_labels = NULL,
   highlight_style = list(fill = "#E2F0D9", color = "#000000", bold = TRUE)
 ) {
   format <- match.arg(format)
+  column_widths <- match.arg(column_widths)
   if (!is.null(title)) {
     assert_string(title)
   }
@@ -380,6 +382,7 @@ report_table.tbl_OCDetail <- function(
   if (!is.null(title)) {
     table <- gt::tab_header(table, title = title)
   }
+  table <- h_report_column_widths(table, cells, column_widths)
   h_highlight_gt(table, annotations, names(wide), highlight_style)
 }
 

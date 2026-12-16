@@ -9,6 +9,10 @@
 #' @param format Renderer: `"kable"` (pipe markdown, the default) or `"gt"`
 #'   (requires the suggested package `gt`), or `"data.frame"` for a flat
 #'   display table with rounded strings and identifier metadata.
+#' @param column_widths Result-column sizing: `"auto"` (the default) keeps
+#'   the renderer's automatic widths; `"equal"` gives result columns equal
+#'   widths of 130 pixels in `"gt"` output, leaving identifier columns
+#'   flexible. Ignored for `"kable"` and `"data.frame"` output.
 #' @param highlight_style For overview, detail and transposed reports, a named
 #'   list with `fill`, `color` (six-digit hexadecimal colours), and `bold`.
 #'   Defaults to pale green fill and bold black text. Used by HTML/gt rendering;
@@ -48,7 +52,12 @@
 #'   dose_labels = c("5 mg", "10 mg"))
 #' @seealso [report_paginate()], [gt::gtsave()]
 #' @export
-report_table <- function(x, format = c("kable", "gt", "data.frame"), ...) {
+report_table <- function(
+  x,
+  format = c("kable", "gt", "data.frame"),
+  ...,
+  column_widths = c("auto", "equal")
+) {
   UseMethod("report_table")
 }
 
@@ -57,9 +66,17 @@ report_table <- function(x, format = c("kable", "gt", "data.frame"), ...) {
 report_table.ToxicityScenarios <- function(
   x,
   format = c("kable", "gt", "data.frame"),
-  ...
+  ...,
+  scenario_column_label = "Scenario",
+  dose_labels = paste("Dose", x@dose_grid)
 ) {
-  report_table(tidy(x), format = format, ...)
+  report_table(
+    tidy(x),
+    format = format,
+    ...,
+    scenario_column_label = scenario_column_label,
+    dose_labels = dose_labels
+  )
 }
 
 #' @rdname report_table
@@ -68,18 +85,19 @@ report_table.tbl_ToxicityScenarios <- function(
   x,
   format = c("kable", "gt", "data.frame"),
   ...,
+  column_widths = c("auto", "equal"),
   digits = 3L,
-  scenario_column_label = "Scenario",
-  dose_labels = paste("Dose", unique(x$dose))
+  scenario_column_label,
+  dose_labels
 ) {
   format <- match.arg(format)
+  column_widths <- match.arg(column_widths)
   assert_count(digits)
   scenarios <- unique(x$scenario)
   doses <- unique(x$dose)
   assert_string(scenario_column_label, min.chars = 1L)
-  headers <- if (is.function(dose_labels)) {
-    dose_labels(doses)
-  } else if (is.character(dose_labels) && !is.null(names(dose_labels))) {
+  assert_character(dose_labels, len = length(doses))
+  headers <- if (!is.null(names(dose_labels))) {
     if (
       anyNA(names(dose_labels)) ||
         any(!nzchar(names(dose_labels))) ||
@@ -144,6 +162,7 @@ report_table.tbl_ToxicityScenarios <- function(
     )
   }
   table <- gt::gt(wide, ...)
+  table <- h_report_column_widths(table, headers, column_widths)
   gt::fmt_number(table, columns = seq_along(doses) + 1L, decimals = digits)
 }
 
@@ -199,4 +218,22 @@ h_knit_report_table <- function(x, ...) {
     report_table(x, format = "kable", ...),
     collapse = "\n"
   ))
+}
+
+
+#' Set Equal Widths for Report Result Columns
+#' @param table A rendered `gt_tbl`.
+#' @param columns Names of result columns, excluding identifiers.
+#' @param column_widths Validated sizing mode, `"auto"` or `"equal"`.
+#' @return The table with result-column widths applied.
+#' @keywords internal
+#' @noRd
+h_report_column_widths <- function(table, columns, column_widths) {
+  if (column_widths == "equal" && length(columns)) {
+    table <- gt::cols_width(
+      table,
+      .list = list(rlang::new_formula(columns, "130px"))
+    )
+  }
+  table
 }

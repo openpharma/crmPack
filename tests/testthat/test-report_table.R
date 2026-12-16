@@ -222,3 +222,70 @@ test_that("pagination supports inherited and custom S3 table methods", {
     list(max_cols = 3, keep = c("label", "A"), tag = "custom")
   )
 })
+
+test_that("equal column widths apply to results while identifiers stay flexible", {
+  skip_if_not_installed("gt")
+  x <- report_oc_overview(
+    SimulationsSummaryList(A = oc_test_sims(), B = oc_test_sims()),
+    stats = c("n_pat_mean_sd", "prop_mtd_correct")
+  )
+  check_widths <- function(table, results) {
+    boxhead <- table[["_boxhead"]]
+    selected <- boxhead$var %in% results
+    expect_true(any(selected))
+    expect_true(all(vapply(
+      lapply(boxhead$column_width[selected], unlist),
+      identical,
+      logical(1),
+      "130px"
+    )))
+    expect_true(all(unlist(boxhead$column_width[!selected]) == ""))
+    expect_match(gt::as_raw_html(table), "width: ?130px")
+  }
+  check_widths(
+    report_table(x, format = "gt", column_widths = "equal"),
+    c(".scenario_1", ".scenario_2")
+  )
+  check_widths(
+    report_table(
+      x,
+      format = "gt",
+      layout = "scenarios",
+      column_widths = "equal"
+    ),
+    c(".stat_1", ".stat_2")
+  )
+  pages <- report_table(
+    report_paginate(x, max_cols = 2),
+    format = "gt",
+    column_widths = "equal"
+  )
+  for (page in pages) {
+    check_widths(page, ".scenario_1")
+  }
+  check_widths(
+    report_table(report_transpose(x), format = "gt", column_widths = "equal"),
+    c(".row_1", ".row_2")
+  )
+  expect_identical(
+    report_table(x, format = "gt"),
+    report_table(x, format = "gt", column_widths = "auto")
+  )
+})
+
+test_that("column widths are validated and do not alter other output formats", {
+  x <- report_oc_overview(
+    SimulationsSummaryList(A = oc_test_sims()),
+    stats = "n_pat_mean_sd"
+  )
+  for (format in c("kable", "data.frame")) {
+    expect_identical(
+      report_table(x, format = format, column_widths = "equal"),
+      report_table(x, format = format)
+    )
+  }
+  expect_error(
+    report_table(x, column_widths = "invalid"),
+    "arg.*should be one of"
+  )
+})
