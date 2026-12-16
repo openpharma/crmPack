@@ -29,8 +29,6 @@
 #' @param dose_labels Character headings for toxicity scenario doses, in their
 #'   displayed order. Defaults to `paste("Dose", unique(x$dose))`. For paginated
 #'   tables, name the vector by dose so each page selects its own headings.
-#'   Alternatively, supply a function that takes the doses and returns headings;
-#'   it is called separately for each page.
 #' @param title,spanner Optional title and result-column heading, defaulting to
 #'   stored metadata where available. Use `NULL` to remove a stored heading.
 #' @param scenario_labels,column_labels,probability_labels Optional named display-label overrides.
@@ -87,8 +85,8 @@ report_table.tbl_ToxicityScenarios <- function(
   ...,
   column_widths = c("auto", "equal"),
   digits = 3L,
-  scenario_column_label,
-  dose_labels
+  scenario_column_label = "Scenario",
+  dose_labels = paste("Dose", unique(x$dose))
 ) {
   format <- match.arg(format)
   column_widths <- match.arg(column_widths)
@@ -96,7 +94,6 @@ report_table.tbl_ToxicityScenarios <- function(
   scenarios <- unique(x$scenario)
   doses <- unique(x$dose)
   assert_string(scenario_column_label, min.chars = 1L)
-  assert_character(dose_labels, len = length(doses))
   headers <- if (!is.null(names(dose_labels))) {
     if (
       anyNA(names(dose_labels)) ||

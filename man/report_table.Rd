@@ -83,8 +83,8 @@ report_table(
   ...,
   column_widths = c("auto", "equal"),
   digits = 3L,
-  scenario_column_label,
-  dose_labels
+  scenario_column_label = "Scenario",
+  dose_labels = paste("Dose", unique(x$dose))
 )
 
 \method{report_table}{list}(x, format = c("kable", "gt", "data.frame"), ...)
@@ -138,9 +138,7 @@ scenario tables. Defaults to \code{"Scenario"}.}
 
 \item{dose_labels}{Character headings for toxicity scenario doses, in their
 displayed order. Defaults to \code{paste("Dose", unique(x$dose))}. For paginated
-tables, name the vector by dose so each page selects its own headings.
-Alternatively, supply a function that takes the doses and returns headings;
-it is called separately for each page.}
+tables, name the vector by dose so each page selects its own headings.}
 }
 \value{
 A \code{knitr_kable}, \code{gt_tbl}, or formatted data frame. For a list of reporting

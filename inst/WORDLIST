@@ -152,6 +152,7 @@ TwoDrugsCombo
 Underdosing
 Unmapped
 Unpooled
+Unrounded
 Warne
 WinBUGS
 YJ
@@ -179,7 +180,6 @@ cdot
 colour
 colours
 cov
-crmPack's
 crmPackExample
 crmPackUpgrade
 customisable
@@ -214,7 +214,6 @@ ggplots
 grey
 gridpoint
 gridpoints
-gtxlsx
 hardcoded
 honoured
 https
@@ -246,7 +245,6 @@ modelling
 monotherapy
 nObs
 namespaced
-nanoplots
 nd
 neighbouring
 nextBest
@@ -266,7 +264,6 @@ pmatrix
 positivity
 pre
 precentile
-preformatted
 probands
 probmax
 probmin
@@ -276,6 +273,7 @@ refDose
 refDoseBeta
 refDoseEmax
 renderer
+renderer's
 rightarrow
 roche
 rr
@@ -299,7 +297,9 @@ textrm
 texttt
 textwidth
 th
+threeplus
 tibble
+tibble's
 tibbles
 tox
 traceplots

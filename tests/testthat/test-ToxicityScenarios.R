@@ -101,7 +101,7 @@ test_that("toxicity tables preserve pairing and support both renderers", {
 
 test_that("toxicity column headings can be customized", {
   x <- toxicity_test_scenarios()
-  labels <- function(dose) paste(dose, "mg")
+  labels <- c(`5` = "5 mg", `10` = "10 mg", `20` = "20 mg")
   display <- report_table(
     x,
     "data.frame",
@@ -148,11 +148,15 @@ test_that("toxicity column headings can be customized", {
     c("5 mg", "10 mg", "20 mg")
   )
   expect_error(
-    report_table(x, dose_labels = function(dose) rep("same", length(dose))),
+    report_table(x, dose_labels = c("same", "same", "same")),
     "unique"
   )
   expect_error(
-    report_table(x, dose_labels = function(dose) NA_character_),
+    report_table(x, dose_labels = c("A", NA_character_, "C")),
+    "Dose labels"
+  )
+  expect_error(
+    report_table(x, dose_labels = function(dose) dose),
     "Dose labels"
   )
   if (requireNamespace("gt", quietly = TRUE)) {
