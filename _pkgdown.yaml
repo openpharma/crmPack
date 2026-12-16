@@ -624,3 +624,5 @@ reference:
       - report_table
       - report_paginate
       - report_transpose
+      - report_export
+      - report_oc_overview_comprehensive
