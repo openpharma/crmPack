@@ -457,7 +457,11 @@ with_truths <- report_oc_overview_comprehensive(
     toxicity_scenarios = truths,
     highlight = list(true_toxicity = "target_dose", dose_selection = "target_dose")
 )
-report_table(with_truths, format = report_format)
+report_table(
+    with_truths,
+    format = report_format,
+    column_widths = "equal"
+)
 report_table(
     report_oc_overview_recommendation(oc, toxicity_scenarios = truths),
     format = report_format,
