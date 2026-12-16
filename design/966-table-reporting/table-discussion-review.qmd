@@ -130,9 +130,10 @@ truths <- ToxicityScenarios(
 )
 ```
 
-Create three hypothetical trial snapshots at the starting dose: zero, one,
-or three DLTs among three patients. Evaluate each snapshot with `scenario()`
-to obtain posterior summaries and the design's next-dose or stopping decision.
+Create three hypothetical trial snapshots spanning one, two, and three dose
+levels. The last snapshot includes three DLTs at the starting dose to
+illustrate a stopping decision. Evaluate each snapshot with `scenario()` to
+obtain posterior summaries and the design's next-dose or stopping decision.
 Retain these evaluations for the trial-realizations table below.
 
 ```{r reporting-data-evaluate}
@@ -142,14 +143,14 @@ hypothetical_data <- list(
         y = c(0, 0, 0),
         doseGrid = empty_data@doseGrid
     ),
-    "3 patients, 1 DLT" = Data(
-        x = rep(50, 3),
-        y = c(0, 0, 1),
+    "6 patients, 1 DLT" = Data(
+        x = rep(c(50, 100), each = 3),
+        y = c(0, 0, 0, 0, 0, 1),
         doseGrid = empty_data@doseGrid
     ),
-    "3 patients, 3 DLTs" = Data(
-        x = rep(50, 3),
-        y = c(1, 1, 1),
+    "9 patients, 3 DLTs" = Data(
+        x = rep(c(50, 100, 200), each = 3),
+        y = c(1, 1, 1, 0, 0, 0, 0, 0, 0),
         doseGrid = empty_data@doseGrid
     )
 )
