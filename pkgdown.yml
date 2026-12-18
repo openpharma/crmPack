@@ -9,6 +9,7 @@ articles:
   knit_print: knit_print.html
   ordinal-crm: ordinal-crm.html
   parallel_computing_with_extensions: parallel_computing_with_extensions.html
+  reporting-simulation-results: reporting-simulation-results.html
   rolling-crm: rolling-crm.html
   simulations: simulations.html
   tidy_method: tidy_method.html
@@ -18,7 +19,7 @@ articles:
   trial_sanity_checks: trial_sanity_checks.html
   trial_simulation: trial_simulation.html
   upgrading_from_the_old_crmPack: upgrading_from_the_old_crmPack.html
-last_built: 2026-12-09T10:19Z
+last_built: 2026-12-18T14:05Z
 urls:
   reference: https://docs.crmpack.org/main/reference
   article: https://docs.crmpack.org/main/articles
