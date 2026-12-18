@@ -100,3 +100,20 @@ test_that("patient distribution plots retain every trial-dose count and original
   expect_s3_class(violin$layers[[1]]$geom, "GeomViolin")
   expect_error(plot(x, plot_type = "boxplot"), "require type")
 })
+
+test_that("tidy reports cached mean patient and toxicity counts by scenario", {
+  sims <- GeneralSimulations(
+    data = list(
+      Data(x = c(1, 2), y = c(0, 1), doseGrid = 1:3, ID = 1:2, cohort = 1:2),
+      Data(x = 1, y = 0, doseGrid = 1:3, ID = 1L, cohort = 1L)
+    ),
+    doses = c(2, 1),
+    seed = 1L,
+    truth = function(dose) dose / 10
+  )
+  result <- tidy(SimulationsSummaryList(A = sims, B = sims))
+  expect_s3_class(result, "tbl_SimulationsSummaryList")
+  expect_equal(unique(result$scenario), c("A", "B"))
+  expect_equal(unlist(result$value[result$stat == "n_pat_mean"]), c(1.5, 1.5))
+  expect_equal(unlist(result$value[result$stat == "n_dlt_mean"]), c(0.5, 0.5))
+})

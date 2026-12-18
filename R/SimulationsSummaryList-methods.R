@@ -119,3 +119,18 @@ setMethod(
       )
   }
 )
+
+#' Tidy Cached Simulation Summaries
+#'
+#' Return mean patient and toxicity counts for each scenario using the cached
+#' summaries. Use [report_oc_overview()] to select other statistics.
+#' @param x A `SimulationsSummaryList` object.
+#' @param ... Unused.
+#' @return A `tbl_SimulationsSummaryList` with scenario, statistic, label,
+#'   numeric value, and formatted value columns.
+#' @export
+setMethod("tidy", "SimulationsSummaryList", function(x, ...) {
+  result <- report_oc_overview(x, stats = c("n_pat_mean", "n_dlt_mean"))
+  class(result) <- c("tbl_SimulationsSummaryList", class(result))
+  result
+})
