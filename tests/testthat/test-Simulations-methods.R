@@ -2477,3 +2477,39 @@ test_that("backfill filtering and grouped dose plots use patient proportions", {
     expect_s3_class(plot(sims, include_backfill = mode), "gtable")
   }
 })
+
+test_that("interval target success includes both boundaries and requires a recommendation", {
+  trial <- Data(x = 1, y = 0, doseGrid = c(1, 2, 3), ID = 1L, cohort = 1L)
+  truth <- approxfun(c(0, 1, 2, 3), c(0.25, 0.2, 0.35, 0.5))
+  sims <- GeneralSimulations(
+    data = rep(list(trial), 4L),
+    doses = c(1, 2, 3, NA),
+    seed = 1L,
+    truth = truth
+  )
+  target <- c(0.2, 0.35)
+  result <- summary(sims, target = target)
+  classification <- report_mtd_classification(sims, target)
+  expect_equal(result@true_mtd, c(1, 2))
+  expect_equal(result@prop_at_target, 0.5)
+  expect_equal(
+    classification$percent[classification$classification == "correct"],
+    50
+  )
+})
+
+test_that("combination target success includes boundaries and excludes missing recommendations", {
+  sims <- .DefaultComboSimulations()
+  sims@doses[1L, ] <- NA_real_
+  truth <- function(dose) 0.35
+  expected <- (nrow(sims@doses) - 1L) / nrow(sims@doses)
+  expect_equal(
+    summary(sims, truth, target = c(0.35, 0.5))@prop_at_target,
+    expected
+  )
+  expect_equal(
+    summary(sims, truth, target = c(0.2, 0.35))@prop_at_target,
+    expected
+  )
+  expect_equal(summary(sims, truth, target = 0.35)@prop_at_target, expected)
+})

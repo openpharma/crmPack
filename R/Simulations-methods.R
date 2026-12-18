@@ -1365,7 +1365,8 @@ setMethod(
 #'   and returns the true probability (vector) for toxicity. Defaults to the
 #'   stored simulation truth; supply explicitly for older objects.
 #' @param target (`numeric`)\cr the target toxicity interval (default: 20-35%)
-#'   or a single target toxicity rate. For a single rate, the true MTD is the
+#'   (including both bounds) or a single target toxicity rate. For a single
+#'   rate, the true MTD is the
 #'   highest dose on the dose grid with true toxicity at or below the target;
 #'   if no dose qualifies, there is no true MTD. Selection success is the
 #'   proportion of all trials selecting that dose, or making no recommendation
@@ -1547,7 +1548,7 @@ setMethod(
         mean(is.na(object@doses))
       }
     } else {
-      mean((tox_at_doses > target[1]) & (tox_at_doses < target[2]))
+      mean(!is.na(object@doses) & h_in_range(tox_at_doses, target))
     }
 
     # Any backfilled? First check if the slot is available.
@@ -1663,7 +1664,9 @@ h_eval_combo_truth <- function(truth, dose_pair, ...) {
 #'   It can accept one argument (length-2 numeric vector or one-row matrix) or
 #'   two numeric arguments (`drug1`, `drug2`).
 #' @param target (`numeric`)
-#'   target toxicity interval used for the computations.
+#'   inclusive target toxicity interval or an upper limit that includes the
+#'   supplied rate. Trials without a recommendation do not count as selecting
+#'   a combination in target.
 #' @param ... additional arguments can be supplied here for `truth`.
 #'
 #' @return An object of class [`ComboSimulationsSummary`].
@@ -1764,15 +1767,13 @@ setMethod(
       }
     )
 
-    prop_at_target <- if (length(target) == 2L) {
-      mean(
-        (tox_at_doses_selected > target[1L]) &
-          (tox_at_doses_selected < target[2L]),
-        na.rm = TRUE
-      )
+    within_target <- if (length(target) == 2L) {
+      h_in_range(tox_at_doses_selected, target)
     } else {
-      mean(tox_at_doses_selected < target[1L], na.rm = TRUE)
+      tox_at_doses_selected <= target[1L]
     }
+    selected <- rowSums(is.na(object@doses)) == 0L
+    prop_at_target <- mean(selected & within_target, na.rm = TRUE)
 
     .ComboSimulationsSummary(
       target = target,
@@ -1806,7 +1807,8 @@ setMethod(
 #'   and returns the true probability (vector) for toxicity. Defaults to the
 #'   stored simulation truth; supply explicitly for older objects.
 #' @param target (`numeric`)\cr the target toxicity interval (default: 20-35%)
-#'   or a single target toxicity rate. For a single rate, the true MTD is the
+#'   (including both bounds) or a single target toxicity rate. For a single
+#'   rate, the true MTD is the
 #'   highest dose on the dose grid with true toxicity at or below the target;
 #'   if no dose qualifies, there is no true MTD. Selection success is the
 #'   proportion of all trials selecting that dose, or making no recommendation

@@ -23,7 +23,9 @@ It can accept one argument (length-2 numeric vector or one-row matrix) or
 two numeric arguments (\code{drug1}, \code{drug2}).}
 
 \item{target}{(\code{numeric})
-target toxicity interval used for the computations.}
+inclusive target toxicity interval or an upper limit that includes the
+supplied rate. Trials without a recommendation do not count as selecting
+a combination in target.}
 
 \item{...}{additional arguments can be supplied here for \code{truth}.}
 }
