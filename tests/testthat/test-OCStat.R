@@ -395,3 +395,22 @@ test_that("explicit stopping categories distinguish zero activations from missin
   )
   expect_true(is.na(oc_stat_registry()$max_without_mtd$fun(general, NULL, "A")))
 })
+
+test_that("named stop categories work while preserving individual rule labels", {
+  sims <- oc_test_sims()
+  x <- SimulationsSummaryList(A = sims)
+  registry <- oc_stat_registry(x)
+  evaluate <- function(id) registry[[id]]$fun(sims, x@summaries$A, "A")
+  expect_equal(
+    names(evaluate("prop_stop_by_label")),
+    colnames(sims@stop_report)
+  )
+  expect_equal(evaluate("prop_stop_tox"), 200 / 3)
+  expect_equal(evaluate("prop_stop_max_patients"), 200 / 3)
+  expect_equal(evaluate("max_without_mtd"), 100 / 3)
+  detail <- report_oc_detail(x, stats = "prop_selected")
+  expect_equal(
+    unlist(detail$value[detail$column %in% c("STOP", "MAX")]),
+    rep(200 / 3, 2)
+  )
+})

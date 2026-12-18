@@ -133,7 +133,9 @@ h_eval_oc_stat <- function(stat, sims, summary, scenario) {
 #' stopping rule fired and no final MTD was recommended, using the same category
 #' mapping as `prop_stop_max_patients`. It includes all trials in its denominator.
 #' `prop_stop_by_label` uses the collection's category mapping, or
-#' individual labels when that mapping is empty. Missing numeric data propagate.
+#' individual labels when that mapping is empty. Named category statistics use
+#' class-based defaults when the collection preserves individual labels.
+#' Missing numeric data propagate.
 #'
 #' With `x`, scalar numeric `additional_stats` stored for every trial become
 #' candidate entries named `additional:<name>`, reporting the per-trial mean.
@@ -392,6 +394,9 @@ h_oc_stop_stat <- function(category, x, without_mtd = FALSE) {
       }
       if (is.null(mapping)) {
         stop("Unknown scenario in statistics registry.")
+      }
+      if (!is.null(category) && !length(mapping)) {
+        mapping <- h_default_stop_categories(sims@stop_report)
       }
       if (without_mtd) {
         sims@stop_report[,] <- sims@stop_report & is.na(sims@doses)

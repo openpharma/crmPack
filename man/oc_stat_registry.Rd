@@ -46,7 +46,9 @@ percentages. \code{max_without_mtd} counts trials where a maximum-patient
 stopping rule fired and no final MTD was recommended, using the same category
 mapping as \code{prop_stop_max_patients}. It includes all trials in its denominator.
 \code{prop_stop_by_label} uses the collection's category mapping, or
-individual labels when that mapping is empty. Missing numeric data propagate.
+individual labels when that mapping is empty. Named category statistics use
+class-based defaults when the collection preserves individual labels.
+Missing numeric data propagate.
 
 With \code{x}, scalar numeric \code{additional_stats} stored for every trial become
 candidate entries named \verb{additional:<name>}, reporting the per-trial mean.
