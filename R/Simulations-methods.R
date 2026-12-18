@@ -1369,7 +1369,8 @@ setMethod(
 #'   rate, the true MTD is the
 #'   highest dose on the dose grid with true toxicity at or below the target;
 #'   if no dose qualifies, there is no true MTD. Selection success is the
-#'   proportion of all trials selecting that dose, or making no recommendation
+#'   proportion of all trials selecting that dose within numerical tolerance,
+#'   or making no recommendation
 #'   when all grid doses exceed the target.
 #' @param ... additional arguments can be supplied here for `truth`.
 #'
@@ -1543,7 +1544,7 @@ setMethod(
     tox_at_doses <- truth(dose_selected, ...)
     prop_at_target <- if (length(target) == 1L) {
       if (length(true_mtd)) {
-        mean(!is.na(object@doses) & object@doses %in% true_mtd)
+        mean(!is.na(match_within_tolerance(object@doses, true_mtd)))
       } else {
         mean(is.na(object@doses))
       }
@@ -1811,7 +1812,8 @@ setMethod(
 #'   rate, the true MTD is the
 #'   highest dose on the dose grid with true toxicity at or below the target;
 #'   if no dose qualifies, there is no true MTD. Selection success is the
-#'   proportion of all trials selecting that dose, or making no recommendation
+#'   proportion of all trials selecting that dose within numerical tolerance,
+#'   or making no recommendation
 #'   when all grid doses exceed the target.
 #' @param ... additional arguments can be supplied here for `truth`.
 #'

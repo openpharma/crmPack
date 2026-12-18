@@ -31,8 +31,9 @@ with a matrix \code{stop_report} slot.}
 
 \item{target}{Target toxicity probability or increasing length-two interval,
 including both bounds. For a scalar, the correct MTD is the highest grid
-dose with true DLT probability at or below target. Lower doses are
-underestimated and higher doses overestimated. If all grid doses exceed
+dose with true DLT probability at or below target. Recommendations
+matching that dose within numerical tolerance count as correct. Lower doses
+are underestimated and higher doses overestimated. If all grid doses exceed
 target, every dose is overestimated and no recommendation is correct.
 If all qualify, the highest grid dose is correct.}
 

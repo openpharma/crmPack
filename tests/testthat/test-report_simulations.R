@@ -229,3 +229,18 @@ test_that("repeated stop labels retain positional rule identity", {
   out <- report_oc_overview(x, stats = "prop_stop_by_label")
   expect_equal(unlist(out$value), c(0, 200 / 3))
 })
+
+test_that("scalar MTD classification matches dose selection within tolerance", {
+  data <- Data(x = 1, y = 0, doseGrid = 1:3, ID = 1L, cohort = 1L)
+  sims <- GeneralSimulations(
+    data = rep(list(data), 5L),
+    doses = c(1, 2 - 1e-10, 2 + 1e-10, 3, NA),
+    seed = 1L,
+    truth = function(dose) dose / 10
+  )
+  selection <- report_dose_selection(sims)
+  classification <- report_mtd_classification(sims, target = 0.2)
+  expect_equal(classification$n, c(2L, 1L, 1L, 1L))
+  expect_equal(classification$percent[1L], selection$percent[2L])
+  expect_equal(summary(sims, target = 0.2)@prop_at_target, 0.4)
+})

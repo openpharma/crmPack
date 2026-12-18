@@ -12,8 +12,9 @@
 #' @param quantiles Numeric probabilities at which to summarize sample size.
 #' @param target Target toxicity probability or increasing length-two interval,
 #'   including both bounds. For a scalar, the correct MTD is the highest grid
-#'   dose with true DLT probability at or below target. Lower doses are
-#'   underestimated and higher doses overestimated. If all grid doses exceed
+#'   dose with true DLT probability at or below target. Recommendations
+#'   matching that dose within numerical tolerance count as correct. Lower doses
+#'   are underestimated and higher doses overestimated. If all grid doses exceed
 #'   target, every dose is overestimated and no recommendation is correct.
 #'   If all qualify, the highest grid dose is correct.
 #' @param stop_categories Optional named list mapping category names to stopping
@@ -211,10 +212,12 @@ report_mtd_classification <- function(sims, target) {
       "overestimated"
     } else {
       mtd <- eligible
+      doses <- sims@doses[selected]
+      at_mtd <- !is.na(match_within_tolerance(doses, mtd))
       ifelse(
-        sims@doses[selected] < mtd,
-        "underestimated",
-        ifelse(sims@doses[selected] > mtd, "overestimated", "correct")
+        at_mtd,
+        "correct",
+        ifelse(doses < mtd, "underestimated", "overestimated")
       )
     }
   } else {

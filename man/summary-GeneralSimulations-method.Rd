@@ -24,7 +24,8 @@ stored simulation truth; supply explicitly for older objects.}
 rate, the true MTD is the
 highest dose on the dose grid with true toxicity at or below the target;
 if no dose qualifies, there is no true MTD. Selection success is the
-proportion of all trials selecting that dose, or making no recommendation
+proportion of all trials selecting that dose within numerical tolerance,
+or making no recommendation
 when all grid doses exceed the target.}
 
 \item{...}{additional arguments can be supplied here for \code{truth}.}
