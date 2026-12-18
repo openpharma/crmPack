@@ -1367,11 +1367,11 @@ setMethod(
 #' @param target (`numeric`)\cr the target toxicity interval (default: 20-35%)
 #'   (including both bounds) or a single target toxicity rate. For a single
 #'   rate, the true MTD is the
-#'   highest dose on the dose grid with true toxicity at or below the target;
+#'   highest active dose on the dose grid with true toxicity at or below the target;
 #'   if no dose qualifies, there is no true MTD. Selection success is the
 #'   proportion of all trials selecting that dose within numerical tolerance,
 #'   or making no recommendation
-#'   when all grid doses exceed the target.
+#'   when all active doses exceed the target. Placebo is excluded for both target types.
 #' @param ... additional arguments can be supplied here for `truth`.
 #'
 #' @return An object of class [`GeneralSimulationsSummary`].
@@ -1403,7 +1403,8 @@ setMethod(
 
     # Identify the true MTD(s) on the dose grid. An interval can contain several
     # target doses, whereas a scalar target uses the highest dose at or below it.
-    true_mtd <- h_true_mtd(dose_grid, true_tox, target)
+    active <- seq_along(dose_grid) > as.integer(object@data[[1]]@placebo)
+    true_mtd <- h_true_mtd(dose_grid[active], true_tox[active], target)
 
     # Find dose interval corresponding to target tox interval.
     target_dose_interval <- sapply(
@@ -1434,25 +1435,18 @@ setMethod(
 
     # Proportion of DLTs in a trial.
     if (object@data[[1]]@placebo) {
-      if (sum(object@data[[1]]@x == dose_grid[1])) {
-        prop_dlts <- sapply(
-          object@data,
-          function(d) {
-            tapply(
-              d@y,
-              factor(d@x == d@doseGrid[1], labels = c("ACTV", "PLCB")),
-              mean
-            )
-          }
-        )
-      } else {
-        prop_dlts <- sapply(
-          object@data,
-          function(d) {
-            c("ACTV" = mean(d@y), "PLCB" = NA)
-          }
-        )
-      }
+      prop_dlts <- vapply(
+        object@data,
+        function(d) {
+          group <- factor(
+            d@xLevel == 1L,
+            levels = c(FALSE, TRUE),
+            labels = c("ACTV", "PLCB")
+          )
+          tapply(d@y, group, mean)
+        },
+        c(ACTV = 0, PLCB = 0)
+      )
     } else {
       prop_dlts <- sapply(
         object@data,
@@ -1549,7 +1543,12 @@ setMethod(
         mean(is.na(object@doses))
       }
     } else {
-      mean(!is.na(object@doses) & h_in_range(tox_at_doses, target))
+      recommended <- !is.na(object@doses)
+      if (object@data[[1]]@placebo) {
+        recommended <- recommended &
+          is.na(match_within_tolerance(dose_selected, dose_grid[1L]))
+      }
+      mean(recommended & h_in_range(tox_at_doses, target))
     }
 
     # Any backfilled? First check if the slot is available.
@@ -1810,11 +1809,11 @@ setMethod(
 #' @param target (`numeric`)\cr the target toxicity interval (default: 20-35%)
 #'   (including both bounds) or a single target toxicity rate. For a single
 #'   rate, the true MTD is the
-#'   highest dose on the dose grid with true toxicity at or below the target;
+#'   highest active dose on the dose grid with true toxicity at or below the target;
 #'   if no dose qualifies, there is no true MTD. Selection success is the
 #'   proportion of all trials selecting that dose within numerical tolerance,
 #'   or making no recommendation
-#'   when all grid doses exceed the target.
+#'   when all active doses exceed the target. Placebo is excluded for both target types.
 #' @param ... additional arguments can be supplied here for `truth`.
 #'
 #' @return An object of class [`SimulationsSummary`].

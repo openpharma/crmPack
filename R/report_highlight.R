@@ -119,6 +119,9 @@ h_oc_highlight <- function(result, highlight, selected, x) {
       if (rule == "target_dose") {
         sims <- x@simulations[[scenario]]
         grid <- h_report_dose_grid(sims)
+        if (sims@data[[1L]]@placebo) {
+          grid <- grid[-1L]
+        }
         truths <- attr(result, "toxicity_scenarios")
         supplied_truth <- !detail && id == "true_toxicity" && !is.null(truths)
         target <- if (supplied_truth) truths@target else x@target

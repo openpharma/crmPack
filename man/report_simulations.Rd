@@ -30,12 +30,12 @@ with a matrix \code{stop_report} slot.}
 \item{quantiles}{Numeric probabilities at which to summarize sample size.}
 
 \item{target}{Target toxicity probability or increasing length-two interval,
-including both bounds. For a scalar, the correct MTD is the highest grid
+including both bounds. For a scalar, the correct MTD is the highest active grid
 dose with true DLT probability at or below target. Recommendations
 matching that dose within numerical tolerance count as correct. Lower doses
-are underestimated and higher doses overestimated. If all grid doses exceed
+are underestimated and higher doses overestimated. If all active doses exceed
 target, every dose is overestimated and no recommendation is correct.
-If all qualify, the highest grid dose is correct.}
+If all qualify, the highest active dose is correct.}
 
 \item{stop_categories}{Optional named list mapping category names to stopping
 rule report labels or one-based column positions. A label matches every
@@ -65,7 +65,7 @@ quantile columns named \verb{q<percent>}. SD is \code{NA} for one trial.
 or categories need not sum to 100. Missing stop outcomes propagate.
 \item MTD classification has \code{classification}, \code{n}, \code{percent}, with categories
 \code{correct}, \code{overestimated}, \code{underestimated}, \code{none}. Only missing final
-recommendations count as \code{none}. For scalar targets with all doses above
+recommendations count as \code{none}. For scalar targets with all active doses above
 target, these also count as \code{correct}, so the categories overlap.
 Percentages always use all trials as their denominator.
 }
@@ -73,7 +73,7 @@ Percentages always use all trials as their denominator.
 \description{
 Extract unformatted operating characteristics without rerunning simulations.
 Per-dose summaries include unvisited grid doses, counting zero patients and
-DLTs in trials that did not visit a dose. Placebo observations are included.
+DLTs in trials that did not visit a dose. Counts include placebo observations. Placebo is excluded from target doses.
 These accessors support single-agent binary-toxicity simulations; combination,
 hierarchical, and ordinal outcomes are not supported.
 }

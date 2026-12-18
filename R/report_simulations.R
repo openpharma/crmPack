@@ -2,7 +2,7 @@
 #'
 #' Extract unformatted operating characteristics without rerunning simulations.
 #' Per-dose summaries include unvisited grid doses, counting zero patients and
-#' DLTs in trials that did not visit a dose. Placebo observations are included.
+#' DLTs in trials that did not visit a dose. Counts include placebo observations. Placebo is excluded from target doses.
 #' These accessors support single-agent binary-toxicity simulations; combination,
 #' hierarchical, and ordinal outcomes are not supported.
 #'
@@ -11,12 +11,12 @@
 #'   with a matrix `stop_report` slot.
 #' @param quantiles Numeric probabilities at which to summarize sample size.
 #' @param target Target toxicity probability or increasing length-two interval,
-#'   including both bounds. For a scalar, the correct MTD is the highest grid
+#'   including both bounds. For a scalar, the correct MTD is the highest active grid
 #'   dose with true DLT probability at or below target. Recommendations
 #'   matching that dose within numerical tolerance count as correct. Lower doses
-#'   are underestimated and higher doses overestimated. If all grid doses exceed
+#'   are underestimated and higher doses overestimated. If all active doses exceed
 #'   target, every dose is overestimated and no recommendation is correct.
-#'   If all qualify, the highest grid dose is correct.
+#'   If all qualify, the highest active dose is correct.
 #' @param stop_categories Optional named list mapping category names to stopping
 #'   rule report labels or one-based column positions. A label matches every
 #'   column with that label. Categories count trials where any mapped rule fired,
@@ -44,7 +44,7 @@
 #'     or categories need not sum to 100. Missing stop outcomes propagate.
 #'   - MTD classification has `classification`, `n`, `percent`, with categories
 #'     `correct`, `overestimated`, `underestimated`, `none`. Only missing final
-#'     recommendations count as `none`. For scalar targets with all doses above
+#'     recommendations count as `none`. For scalar targets with all active doses above
 #'     target, these also count as `correct`, so the categories overlap.
 #'     Percentages always use all trials as their denominator.
 #'
@@ -205,6 +205,9 @@ report_mtd_classification <- function(sims, target) {
   category <- rep("none", length(selected))
   no_mtd <- FALSE
   if (length(target) == 1L) {
+    if (sims@data[[1L]]@placebo) {
+      grid <- grid[-1L]
+    }
     probs <- h_toxicity_prob(truth, grid, "truth")
     eligible <- h_true_mtd(grid, probs, target)
     no_mtd <- !length(eligible)
@@ -229,8 +232,10 @@ report_mtd_classification <- function(sims, target) {
       upper = 1,
       any.missing = FALSE
     )
+    placebo <- sims@data[[1L]]@placebo &
+      !is.na(match_within_tolerance(sims@doses[selected], grid[1L]))
     category[selected] <- ifelse(
-      probs < target[1L],
+      placebo | probs < target[1L],
       "underestimated",
       ifelse(probs > target[2L], "overestimated", "correct")
     )

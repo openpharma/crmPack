@@ -244,3 +244,51 @@ test_that("scalar MTD classification matches dose selection within tolerance", {
   expect_equal(classification$percent[1L], selection$percent[2L])
   expect_equal(summary(sims, target = 0.2)@prop_at_target, 0.4)
 })
+
+test_that("placebo enrollment and active MTD eligibility are handled per trial", {
+  grid <- c(0.001, 1, 2)
+  trial <- function(x, y) {
+    Data(
+      x = x,
+      y = y,
+      doseGrid = grid,
+      placebo = TRUE,
+      ID = seq_along(x),
+      cohort = rep(1L, length(x))
+    )
+  }
+  mixed <- trial(grid[1:2], c(1, 0))
+  active <- trial(grid[2:3], c(1, 1))
+  placebo <- trial(grid[1], 0)
+  for (trials in list(
+    list(mixed, active, placebo),
+    list(active, mixed, placebo)
+  )) {
+    sims <- GeneralSimulations(
+      trials,
+      doses = c(1, NA_real_, 1),
+      seed = 1L,
+      truth = function(dose) ifelse(dose < 1, .1, .6)
+    )
+    oc <- SimulationsSummaryList(Example = sims, target = .3)
+    result <- oc@summaries$Example
+    order <- if (identical(trials[[1]], mixed)) 1:3 else c(2, 1, 3)
+    expect_equal(
+      result@prop_dlts[, order],
+      rbind(ACTV = c(0, 1, NA), PLCB = c(1, NA, 0))
+    )
+    expect_length(result@true_mtd, 0L)
+    expect_equal(result@prop_at_target, 1 / 3)
+    expect_equal(report_mtd_classification(sims, .3)$n, c(1L, 2L, 0L, 1L))
+    overview <- report_oc_overview(
+      oc,
+      stats = "dose_selection",
+      highlight = list(dose_selection = "target_dose")
+    )
+    expect_equal(
+      attr(overview, "cell_annotations")$stat,
+      "dose_selection::none"
+    )
+    expect_length(summary(sims, target = c(.05, .15))@true_mtd, 0L)
+  }
+})
