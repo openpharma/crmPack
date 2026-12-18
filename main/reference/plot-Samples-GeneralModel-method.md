@@ -13,7 +13,14 @@ plot(
   ...,
   xlab = "Dose level",
   ylab = "Probability of DLT [%]",
-  showLegend = TRUE
+  showLegend = TRUE,
+  statistic = c("mean", "median"),
+  style = c("line", "ribbon"),
+  ribbon_colour = "blue",
+  level = 0.95,
+  target = NULL,
+  dose_scale = c("auto", "linear", "log"),
+  axis_ticks = c("regular", "dosegrid")
 )
 ```
 
@@ -36,7 +43,8 @@ plot(
 
 - ...:
 
-  not used
+  Arguments passed to
+  [`fit()`](https://docs.crmpack.org/reference/fit.md).
 
 - xlab:
 
@@ -49,6 +57,41 @@ plot(
 - showLegend:
 
   should the legend be shown? (default)
+
+- statistic:
+
+  Central estimate: mean (default) or median.
+
+- style:
+
+  Interval display: lines (default) or ribbons.
+
+- ribbon_colour:
+
+  Fill colour for credible interval ribbons (default blue).
+
+- level:
+
+  One or more distinct credible interval probabilities, strictly between
+  zero and one.
+
+- target:
+
+  Optional target probability or increasing pair of probabilities. With
+  `style = "ribbon"`, targets are black dashed lines included in the
+  "Line" legend. With `style = "line"`, a single target is a blue line
+  included in the "Type" legend and a target range is a shaded blue
+  area.
+
+- dose_scale:
+
+  Dose-axis scale: `"auto"` (linear), `"linear"`, or `"log"`. Log
+  scaling requires strictly positive doses.
+
+- axis_ticks:
+
+  Use `"regular"` positions selected by ggplot2 (default) or place ticks
+  and grid lines at `"dosegrid"` values.
 
 ## Value
 
@@ -85,6 +128,10 @@ samples <- mcmc(data, model, options)
 # Plot the posterior mean  (and empirical 2.5 and 97.5 percentile)
 # for the prob(DLT) by doses
 plot(x = samples, y = model, data = data)
+
+
+# Show multiple credible intervals as ribbons
+plot(samples, model, data, style = "ribbon", level = c(0.8, 0.9, 0.95))
 
 
 # nolint end

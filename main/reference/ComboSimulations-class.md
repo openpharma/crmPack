@@ -23,7 +23,8 @@ ComboSimulations(
   stop_reasons,
   stop_report,
   additional_stats,
-  seed
+  seed,
+  truth = NULL
 )
 
 .DefaultComboSimulations()
@@ -59,6 +60,10 @@ ComboSimulations(
 
   (`integer`) see slot definition.
 
+- truth:
+
+  see slot definition.
+
 ## Slots
 
 - `data`:
@@ -82,11 +87,18 @@ ComboSimulations(
 
 - `stop_report`:
 
-  (`matrix`) matrix of stopping rule outcomes.
+  (`matrix`) matrix of stopping rule outcomes, with a named
+  `stopping_classes` attribute recording the rule class for each column.
 
 - `additional_stats`:
 
   (`list`) list of additional statistical summary values.
+
+- `truth`:
+
+  (`function` or `NULL`)\
+  true toxicity curve supplied to
+  [`simulate()`](https://rdrr.io/r/stats/simulate.html).
 
 - `seed`:
 

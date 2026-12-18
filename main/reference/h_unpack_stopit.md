@@ -1,20 +1,26 @@
-# Helper function to recursively unpack stopping rules and return lists with logical value and label given
+# Flatten a Stopping Result into a Named Logical Report
 
-Helper function to recursively unpack stopping rules and return lists
-with logical value and label given
+Flatten a Stopping Result into a Named Logical Report
 
 ## Usage
 
 ``` r
-h_unpack_stopit(stopit_tree)
+h_unpack_stopit(stopit_tree, stopping = NULL)
 ```
 
 ## Arguments
 
 - stopit_tree:
 
-  object from simulate method
+  result returned by
+  [`stopTrial()`](https://docs.crmpack.org/reference/stopTrial.md).
+
+- stopping:
+
+  optional stopping rule used to produce the result.
 
 ## Value
 
-named list
+A named logical vector in parent-before-children order. When `stopping`
+is supplied, its `stopping_classes` attribute records the class for each
+entry.

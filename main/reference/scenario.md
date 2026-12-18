@@ -48,7 +48,10 @@ scenario(object, data, mcmcOptions = McmcOptions(), ...)
 
 ## Value
 
-A named list containing:
+A
+[DataScenario](https://docs.crmpack.org/reference/DataScenario-class.md)
+object. Decision slots are named lists with one entry per arm
+(`"overall"` for non-hierarchical designs):
 
 - `data`: the evaluated data scenario.
 
@@ -152,7 +155,7 @@ options <- McmcOptions(
 
 # \donttest{
 result <- scenario(design, data, options)
-result$fit
+result@fit$overall
 #>   dose     middle        lower     upper
 #> 1    1 0.04926272 6.590058e-05 0.1014921
 #> 2    3 0.09716721 9.426422e-04 0.1859010
@@ -161,11 +164,11 @@ result$fit
 #> 5   15 0.24409058 4.449022e-02 0.3996054
 #> 6   20 0.28652432 8.548459e-02 0.4464690
 #> 7   25 0.32488893 1.348516e-01 0.4835322
-result$next_dose
+result@next_dose$overall
 #> [1] 5
-result$cohort_size
+result@cohort_size$overall
 #> [1] 3
-result$stop
+result@stop$overall
 #> [1] FALSE
 #> attr(,"message")
 #> attr(,"message")[[1]]
@@ -259,7 +262,7 @@ options <- McmcOptions(
 
 # \donttest{
 result <- scenario(design, data, options)
-result$fit
+result@fit$overall
 #>   drug1 drug2     middle        lower     upper
 #> 1    10    20 0.28942914 8.924512e-02 0.5428955
 #> 2    20    20 0.21807179 1.593610e-02 0.7144056
@@ -270,12 +273,12 @@ result$fit
 #> 7    10    60 0.14785469 1.582785e-03 0.5949093
 #> 8    20    60 0.07707668 8.068742e-07 0.5820876
 #> 9    30    60 0.06004360 3.183482e-10 0.5541390
-result$next_dose
+result@next_dose$overall
 #> drug1 drug2 
 #>    10    40 
-result$cohort_size
+result@cohort_size$overall
 #> [1] 3
-result$stop
+result@stop$overall
 #> [1] FALSE
 #> attr(,"message")
 #> [1] "Number of patients is 6 and thus below the prespecified minimum number 20"
@@ -353,7 +356,7 @@ options <- McmcOptions(
 
 # \donttest{
 result <- scenario(design, data, options)
-result$fit
+result@fit$overall
 #>    dose     middle      lower     upper
 #> 1   0.1 0.09822444 0.02625257 0.1731539
 #> 2   0.5 0.19134460 0.07553898 0.3039279
@@ -396,11 +399,11 @@ result$fit
 #> 39 76.0 0.76947700 0.70878201 0.8218896
 #> 40 78.0 0.77208546 0.71218526 0.8241274
 #> 41 80.0 0.77460853 0.71547944 0.8262872
-result$next_dose
+result@next_dose$overall
 #> [1] 0.5
-result$cohort_size
+result@cohort_size$overall
 #> [1] 3
-result$stop
+result@stop$overall
 #> [1] FALSE
 #> attr(,"message")
 #> attr(,"message")[[1]]
@@ -533,7 +536,7 @@ options <- McmcOptions(
 
 # \donttest{
 result <- scenario(design, data, options)
-result$fit
+result@fit
 #> $arm_a
 #>   dose    middle        lower     upper
 #> 1    1 0.0384629 0.0008039948 0.2137789
@@ -554,21 +557,21 @@ result$fit
 #> 6   20 0.62920994 7.787045e-02 0.9972864
 #> 7   25 0.65594377 9.051713e-02 0.9992529
 #> 
-result$next_dose
+result@next_dose
 #> $arm_a
 #> [1] 3
 #> 
 #> $arm_b
 #> [1] 3
 #> 
-result$cohort_size
+result@cohort_size
 #> $arm_a
 #> [1] 3
 #> 
 #> $arm_b
 #> [1] 3
 #> 
-result$stop
+result@stop
 #> $arm_a
 #> [1] FALSE
 #> attr(,"message")

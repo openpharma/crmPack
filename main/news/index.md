@@ -2,7 +2,84 @@
 
 ## Version 2.3.0.9000
 
-#### Enhancements
+#### New Features
+
+- Sample-based curve plots now share `style = "line"` or `"ribbon"`,
+  `ribbon_colour`, `statistic`, and multiple credible interval `level`s
+  across toxicity, efficacy, dual endpoint, and time-to-event models,
+  including
+  [`plotDualResponses()`](https://docs.crmpack.org/reference/plotDualResponses.md).
+  PEM ribbons follow the step curve and both panels respect
+  `showLegend`. Curve
+  [`fit()`](https://docs.crmpack.org/reference/fit.md),
+  [`fitGain()`](https://docs.crmpack.org/reference/fitGain.md), and
+  [`fitPEM()`](https://docs.crmpack.org/reference/fitPEM.md) methods
+  accept two-column quantile matrices with interval list columns, while
+  retaining the existing lower/upper columns for a numeric pair.
+  Two-drug combination methods are unchanged.
+
+- Added
+  [`report_paginate()`](https://docs.crmpack.org/reference/report_paginate.md)
+  to split wide reporting tables while repeating identifier columns and
+  preserving stored values and display metadata.
+  [`report_table()`](https://docs.crmpack.org/reference/report_table.md)
+  now accepts lists, with consecutive knitr rendering. The
+  object-description vignette documents pagination and Word export.
+
+- Added
+  [`report_oc_detail()`](https://docs.crmpack.org/reference/report_oc_detail.md)
+  for per-dose operating-characteristics tables, with tibble, markdown,
+  and `gt` formats; scenario row groups; optional mean/SD count
+  summaries. [`plot()`](https://rdrr.io/r/graphics/plot.default.html) on
+  `SimulationsSummaryList` now provides scenario-faceted dose selection
+  and mean patient-count plots.
+
+- Added
+  [`report_oc_overview()`](https://docs.crmpack.org/reference/report_oc_overview.md)
+  for operating-characteristics tables across scenarios, with tibble,
+  markdown, and `gt` output. Tables support built-in and custom
+  statistics, row and scenario labels, titles, and spanners, and reuse
+  cached simulation summaries.
+
+- Added
+  [`SimulationsSummaryList()`](https://docs.crmpack.org/reference/SimulationsSummaryList-class.md)
+  to cache summaries across named simulation scenarios, and
+  [`OCStat()`](https://docs.crmpack.org/reference/OCStat.md) /
+  [`oc_stat_registry()`](https://docs.crmpack.org/reference/oc_stat_registry.md)
+  for configurable operating characteristics, per-dose rows, and scalar
+  derived statistics. Stop reporting retains provided rule labels by
+  default, falling back to class-based categories only when no labels
+  are available.
+
+- Added
+  [`report_prob_summary()`](https://docs.crmpack.org/reference/report_prob_summary.md)
+  to summarize prior or posterior toxicity probabilities by dose, with
+  optional means, standard deviations, quantiles, and interval
+  probabilities. Results support automatic knitr tables and
+  [`report_table()`](https://docs.crmpack.org/reference/report_table.md)
+  rendering as markdown or rich `gt` tables.
+
+- Added
+  [`plot_prior_draws()`](https://docs.crmpack.org/reference/plot_prior_draws.md)
+  to plot random prior or posterior dose-toxicity curves, with an
+  optional seed for reproducible draw selection.
+
+- Added `ToxicityScenarios` for named true dose-toxicity curves, with
+  [`tidy()`](https://docs.crmpack.org/reference/tidy.md),
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html), and
+  automatic knitr tables.
+  [`report_table()`](https://docs.crmpack.org/reference/report_table.md)
+  renders the object or its tidy tibble as markdown or, with the
+  suggested `gt` package, a rich table.
+
+- Added tibble accessors for simulation reporting:
+  [`report_dose_selection()`](https://docs.crmpack.org/reference/report_simulations.md),
+  [`report_patients_per_dose()`](https://docs.crmpack.org/reference/report_simulations.md),
+  [`report_dlts_per_dose()`](https://docs.crmpack.org/reference/report_simulations.md),
+  [`report_stop_reasons()`](https://docs.crmpack.org/reference/report_simulations.md),
+  [`report_sample_size()`](https://docs.crmpack.org/reference/report_simulations.md),
+  and
+  [`report_mtd_classification()`](https://docs.crmpack.org/reference/report_simulations.md).
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
   `GeneralSimulations` gains `include_backfill`: `"pooled"` preserves
@@ -27,6 +104,11 @@
   with trial survival below the aligned trajectory and doses tried on
   the right. Placebo patients are excluded from both patient-based
   components.
+
+#### Miscellaneous
+
+- Simulation calls no longer restore the caller’s random number
+  generator state.
 
 #### Bug Fixes
 
@@ -60,6 +142,13 @@ CRAN release: 2026-10-11
   axis ticks.
 
 #### Enhancements
+
+- `NextBestNCRM` includes directly calculated underdose probabilities in
+  its single-agent and combination probability tables.
+
+- Dose-toxicity fit plots for `Samples` and `GeneralModel` now support
+  `statistic` (mean or median), `level` for the credible interval, and
+  `target` for a horizontal target line or shaded target interval.
 
 - `HierarchicalModel` now compiles exchangeable normal priors in
   non-centered form for JAGS, including analytic Cholesky

@@ -75,8 +75,7 @@ The following plot types are available:
   selected dose of zero indicates that the trial stopped because all
   doses in the dose grid appeared too toxic. Red triangles mark
   dose-grid levels whose true toxicity is within the target interval, or
-  the highest dose with true toxicity strictly below a single target
-  rate.
+  the highest dose with true toxicity at or below a single target rate.
 
 - `"propDLTs"`:
 

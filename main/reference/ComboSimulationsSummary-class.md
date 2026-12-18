@@ -16,8 +16,7 @@ objects.
 
 - `target`:
 
-  (`numeric`) target toxicity interval. Empty if no truth function was
-  supplied.
+  (`numeric`) target toxicity interval.
 
 - `nsim`:
 
@@ -41,13 +40,12 @@ objects.
 
 - `tox_at_doses_selected`:
 
-  (`numeric`) true toxicity at selected dose combinations (if truth
-  supplied).
+  (`numeric`) true toxicity at selected dose combinations.
 
 - `prop_at_target`:
 
-  (`numeric`) proportion of selected combinations within target interval
-  (if truth supplied).
+  (`numeric`) proportion of selected combinations within target
+  interval.
 
 - `dose_most_selected`:
 
@@ -64,7 +62,8 @@ objects.
 
 - `stop_report`:
 
-  (`matrix`) matrix of stopping rule outcomes.
+  (`matrix`) matrix of stopping rule outcomes, with a named
+  `stopping_classes` attribute recording the rule class for each column.
 
 - `stop_reasons`:
 

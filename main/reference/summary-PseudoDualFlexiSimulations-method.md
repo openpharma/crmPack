@@ -11,7 +11,7 @@ the flexible efficacy model.
 # S4 method for class 'PseudoDualFlexiSimulations'
 summary(
   object,
-  trueDLE,
+  trueDLE = get_simulation_truth(object),
   trueEff,
   targetEndOfTrial = 0.3,
   targetDuringTrial = 0.35,
@@ -30,7 +30,8 @@ summary(
 
   (`function`)\
   a function which takes as input a dose (vector) and returns the true
-  probability of DLE (vector).
+  probability of DLE (vector). Defaults to the stored simulation truth;
+  supply explicitly for older objects.
 
 - trueEff:
 

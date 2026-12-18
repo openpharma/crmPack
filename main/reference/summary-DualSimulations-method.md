@@ -9,7 +9,13 @@ dose-toxicity and dose-biomarker curves.
 
 ``` r
 # S4 method for class 'DualSimulations'
-summary(object, trueTox, trueBiomarker, target = c(0.2, 0.35), ...)
+summary(
+  object,
+  trueTox = get_simulation_truth(object),
+  trueBiomarker,
+  target = c(0.2, 0.35),
+  ...
+)
 ```
 
 ## Arguments
@@ -23,7 +29,8 @@ summary(object, trueTox, trueBiomarker, target = c(0.2, 0.35), ...)
 
   (`function`)\
   a function which takes as input a dose (vector) and returns the true
-  probability (vector) for toxicity.
+  probability (vector) for toxicity. Defaults to the stored simulation
+  truth; supply explicitly for older objects.
 
 - trueBiomarker:
 

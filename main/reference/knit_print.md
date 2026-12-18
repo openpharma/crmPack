@@ -744,18 +744,47 @@ knit_print(x, ..., dose_label = "the next best dose", asis = TRUE)
 
 # S3 method for class 'StoppingMissingDose'
 knit_print(x, ..., asis = TRUE)
+
+# S3 method for class 'DataScenario'
+knit_print(x, ..., options = NULL)
+
+# S3 method for class 'tbl_DataScenario'
+knit_print(x, ..., options = NULL)
+
+# S3 method for class 'tbl_DataScenarios'
+knit_print(x, ..., options = NULL)
+
+# S3 method for class 'tbl_OCDetail'
+knit_print(x, ..., options = NULL)
+
+# S3 method for class 'tbl_OCOverview'
+knit_print(x, ..., options = NULL)
+
+# S3 method for class 'tbl_ProbSummary'
+knit_print(x, ..., options = NULL)
+
+# S3 method for class 'ToxicityScenarios'
+knit_print(x, ..., options = NULL)
+
+# S3 method for class 'tbl_ToxicityScenarios'
+knit_print(x, ..., options = NULL)
+
+# S3 method for class 'report_tables'
+knit_print(x, ..., options = NULL)
+
+# S3 method for class 'transposed_report'
+knit_print(x, ..., options = NULL)
 ```
 
 ## Arguments
 
 - x:
 
-  (`ModelParamsNormal`)\
-  the object to be rendered
+  An object to render.
 
 - ...:
 
-  passed to [`knitr::kable()`](https://rdrr.io/pkg/knitr/man/kable.html)
+  Additional arguments passed to the relevant rendering method.
 
 - asis:
 
@@ -903,6 +932,10 @@ knit_print(x, ..., asis = TRUE)
   (`character`)\
   the character string that defines the format of the output
 
+- options:
+
+  Knitr chunk options, used for collections of reporting tables.
+
 ## Value
 
 a character string that represents the object in markdown.
@@ -914,6 +947,17 @@ a character string that represents the object in markdown.
 A character string containing a LaTeX rendition of the object.
 
 a character string that represents the object in markdown.
+
+## Simulation reporting objects
+
+Reporting objects and their classed tables are rendered with
+[`report_table()`](https://docs.crmpack.org/reference/report_table.md).
+Arguments in `...` are passed to that function. For `report_tables`
+lists, `...` and `options` are passed to each table's `knit_print()`
+method; the rendered tables are combined with their knitr metadata. For
+the other reporting methods, `options` is unused. The result is wrapped
+in
+[`knitr::asis_output()`](https://rdrr.io/pkg/knitr/man/asis_output.html).
 
 ## Usage Notes
 

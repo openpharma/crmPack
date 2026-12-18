@@ -85,6 +85,11 @@ A method that tidies a
 [`Effloglog`](https://docs.crmpack.org/reference/Effloglog-class.md)
 object.
 
+Return mean patient and toxicity counts for each scenario using the
+cached summaries. Use
+[`report_oc_overview()`](https://docs.crmpack.org/reference/report_oc_overview.md)
+to select other statistics.
+
 ## Usage
 
 ``` r
@@ -121,6 +126,9 @@ tidy(x, ...)
 tidy(x, ...)
 
 # S4 method for class 'HierarchicalData'
+tidy(x, ...)
+
+# S4 method for class 'GeneralSimulations'
 tidy(x, ...)
 
 # S4 method for class 'Simulations'
@@ -200,18 +208,20 @@ tidy(x, ...)
 
 # S4 method for class 'HierarchicalSamples'
 tidy(x, ...)
+
+# S4 method for class 'SimulationsSummaryList'
+tidy(x, ...)
 ```
 
 ## Arguments
 
 - x:
 
-  (`CrmPackClass`)\
-  the object to be tidied.
+  A `SimulationsSummaryList` object.
 
 - ...:
 
-  potentially used by class-specific methods.
+  Unused.
 
 ## Value
 
@@ -255,6 +265,9 @@ The [`list`](https://rdrr.io/r/base/list.html) of
 
 The [`list`](https://rdrr.io/r/base/list.html) of
 [`tibble`](https://tibble.tidyverse.org/reference/tibble.html) objects.
+
+A `tbl_SimulationsSummaryList` with scenario, statistic, label, numeric
+value, and formatted value columns.
 
 ## Usage Notes
 
@@ -603,17 +616,17 @@ print(tidied_data)
 #> $fit
 #> $fit[[1]]
 #>        middle        lower     upper
-#> 1  0.02346012 6.648606e-05 0.1361205
-#> 2  0.05065730 1.216205e-03 0.2005820
-#> 3  0.07533850 4.468072e-03 0.2484141
-#> 4  0.13533639 2.240820e-02 0.3301108
-#> 5  0.19475198 5.510632e-02 0.3964408
-#> 6  0.25263070 9.388209e-02 0.4555218
-#> 7  0.30755364 1.395333e-01 0.4982416
-#> 8  0.44641369 2.523020e-01 0.6558520
-#> 9  0.51646688 2.913414e-01 0.7409834
-#> 10 0.65079030 3.898574e-01 0.8903126
-#> 11 0.70379383 4.351794e-01 0.9288957
+#> 1  0.02420263 0.0001898081 0.1183695
+#> 2  0.05334480 0.0020072592 0.1876394
+#> 3  0.08047157 0.0058898257 0.2326287
+#> 4  0.14677415 0.0250216846 0.3258966
+#> 5  0.21127103 0.0580130006 0.3951976
+#> 6  0.27236348 0.1004051507 0.4633069
+#> 7  0.32872922 0.1512548351 0.5423302
+#> 8  0.46573931 0.2537889389 0.6906842
+#> 9  0.53313027 0.3011046537 0.7749997
+#> 10 0.66216192 0.3777990035 0.9019790
+#> 11 0.71340729 0.4167845443 0.9314893
 #> 
 #> 
 #> $stop_report
@@ -628,7 +641,7 @@ print(tidied_data)
 #> # A tibble: 1 × 1
 #>   overdose_prob
 #>           <dbl>
-#> 1         0.161
+#> 1         0.206
 #> 
 #> $data
 #> $data[[1]]
@@ -1138,16 +1151,16 @@ samples %>% tidy()
 #> # A tibble: 2,000 × 10
 #>    Iteration Chain alpha0 alpha1 nChains nParameters nIterations nBurnin nThin
 #>        <int> <int>  <dbl>  <dbl>   <int>       <int>       <int>   <int> <int>
-#>  1         1     1 -2.81  10.4         1           1        2100     100     1
-#>  2         2     1 -1.57   1.91        1           1        2100     100     1
-#>  3         3     1 -0.264  9.45        1           1        2100     100     1
-#>  4         4     1 -1.08   1.71        1           1        2100     100     1
-#>  5         5     1 -0.165  4.31        1           1        2100     100     1
-#>  6         6     1 -0.366  2.60        1           1        2100     100     1
-#>  7         7     1  0.793  1.29        1           1        2100     100     1
-#>  8         8     1 -0.299  0.722       1           1        2100     100     1
-#>  9         9     1 -2.97  25.4         1           1        2100     100     1
-#> 10        10     1 -0.792  2.10        1           1        2100     100     1
+#>  1         1     1  0.108  6.77        1           1        2100     100     1
+#>  2         2     1 -0.267  0.811       1           1        2100     100     1
+#>  3         3     1 -0.858  2.17        1           1        2100     100     1
+#>  4         4     1 -0.613  0.559       1           1        2100     100     1
+#>  5         5     1 -0.587  1.05        1           1        2100     100     1
+#>  6         6     1 -1.83   5.66        1           1        2100     100     1
+#>  7         7     1  0.411  3.90        1           1        2100     100     1
+#>  8         8     1 -1.10   0.840       1           1        2100     100     1
+#>  9         9     1 -1.86   5.30        1           1        2100     100     1
+#> 10        10     1 -0.480  4.11        1           1        2100     100     1
 #> # ℹ 1,990 more rows
 #> # ℹ 1 more variable: parallel <lgl>
 #> 

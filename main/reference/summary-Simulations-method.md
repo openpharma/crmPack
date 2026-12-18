@@ -8,7 +8,12 @@ Summarize the model-based design simulations, relative to a given truth.
 
 ``` r
 # S4 method for class 'Simulations'
-summary(object, truth, target = c(0.2, 0.35), ...)
+summary(
+  object,
+  truth = get_simulation_truth(object),
+  target = c(0.2, 0.35),
+  ...
+)
 ```
 
 ## Arguments
@@ -22,16 +27,20 @@ summary(object, truth, target = c(0.2, 0.35), ...)
 
   (`function`)\
   a function which takes as input a dose (vector) and returns the true
-  probability (vector) for toxicity.
+  probability (vector) for toxicity. Defaults to the stored simulation
+  truth; supply explicitly for older objects.
 
 - target:
 
   (`numeric`)\
-  the target toxicity interval (default: 20-35%) or a single target
-  toxicity rate. For a single rate, the true MTD is the highest dose on
-  the dose grid with true toxicity strictly below the target; if no dose
-  qualifies, there is no true MTD. Selection success is the proportion
-  of all trials selecting that dose.
+  the target toxicity interval (default: 20-35%) (including both bounds)
+  or a single target toxicity rate. For a single rate, the true MTD is
+  the highest active dose on the dose grid with true toxicity at or
+  below the target; if no dose qualifies, there is no true MTD.
+  Selection success is the proportion of all trials selecting that dose
+  within numerical tolerance, or making no recommendation when all
+  active doses exceed the target. Placebo is excluded for both target
+  types.
 
 - ...:
 
@@ -137,24 +146,24 @@ summary(mySims, truth = myTruth)
 #> Target dose interval corresponding to this was 19.6, 21.6 
 #> Intervals are corresponding to 10 and 90 % quantiles
 #> 
-#> Number of patients overall : mean 20 (20, 20) 
-#> Number of patients treated above target tox interval : mean 7 (7, 7) 
-#> Proportions of DLTs in the trials : mean 30 % (30 %, 30 %) 
-#> Mean toxicity risks for the patients on active : mean 30 % (30 %, 30 %) 
-#> Doses selected as MTD : mean 20 (20, 20) 
-#> True toxicity at doses selected : mean 22 % (22 %, 22 %) 
-#> Proportion of trials selecting target MTD: 100 %
-#> Dose most often selected as MTD: 20 
-#> Observed toxicity rate at dose most often selected: 14 %
-#> Fitted toxicity rate at dose most often selected : mean 27 % (27 %, 27 %) 
-#> Overdose probability at selected dose : mean 20 % (20 %, 20 %) 
-#> max_mtd : 68.94 
-#> mean_mtd : 22.04 
-#> median_mtd : 21.07 
+#> Number of patients overall : mean 17 (17, 17) 
+#> Number of patients treated above target tox interval : mean 4 (4, 4) 
+#> Proportions of DLTs in the trials : mean 35 % (35 %, 35 %) 
+#> Mean toxicity risks for the patients on active : mean 28 % (28 %, 28 %) 
+#> Doses selected as MTD : mean 15 (15, 15) 
+#> True toxicity at doses selected : mean 3 % (3 %, 3 %) 
+#> Proportion of trials selecting target MTD: 0 %
+#> Dose most often selected as MTD: 15 
+#> Observed toxicity rate at dose most often selected: NaN %
+#> Fitted toxicity rate at dose most often selected : mean 25 % (25 %, 25 %) 
+#> Overdose probability at selected dose : mean 15 % (15 %, 15 %) 
+#> max_mtd : 85.84 
+#> mean_mtd : 18.12 
+#> median_mtd : 17.77 
 #> Stop reason triggered:
 #>  ≥ 3 cohorts dosed :  100 %
 #>  P(0.2 ≤ prob(DLE | NBD) ≤ 0.35) ≥ 0.5 :  100 %
-#>  ≥ 20 patients dosed :  100 %
+#>  ≥ 20 patients dosed :  0 %
 #>  Stopped because of missing dose :  0 %
 
 # nolint end

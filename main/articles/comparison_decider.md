@@ -523,7 +523,7 @@ And then we can use the
 We can look at the fit results:
 
 \
-`result1CrmPack``$``fit`\
+`result1CrmPack``@``fit`\
 `#> $A`\
 `#>   dose    middle       lower     upper`\
 `#> 1  0.1 0.1145638 0.003242997 0.4039016`\
@@ -578,7 +578,7 @@ We can also check the probabilities to be in target and overdosing
 intervals:
 
 \
-`result1CrmPack``$``next_best``$``A``$``probs`\
+`result1CrmPack``@``next_best``$``A``$``probs`\
 `#>       dose  target overdose`\
 `#>  [1,]  0.1 0.20034  0.05460`\
 `#>  [2,]  0.2 0.27280  0.10590`\
@@ -589,7 +589,7 @@ intervals:
 `#>  [7,]  3.6 0.22161  0.63034`\
 `#>  [8,]  5.0 0.19782  0.67646`\
 `#>  [9,]  6.0 0.18614  0.69891`\
-`result1CrmPack``$``next_best``$``B``$``probs`\
+`result1CrmPack``@``next_best``$``B``$``probs`\
 `#>    compound1 compound2 target_prob overdose_prob not_eligible`\
 `#> 1        0.1         0     0.19051       0.07283        FALSE`\
 `#> 2        0.2         0     0.24700       0.12309        FALSE`\
@@ -628,9 +628,9 @@ shown on their positive, natural scale: `decider` stores their
 logarithms, whereas `crmPack` stores the exponentiated slopes.
 
 \
-`crm_samples_A`` ``<-`` `[`armSamples`](https://docs.crmpack.org/reference/armSamples.md)`(``result1CrmPack``$``samples``, ``"A"``)`\
-`crm_samples_B`` ``<-`` `[`armSamples`](https://docs.crmpack.org/reference/armSamples.md)`(``result1CrmPack``$``samples``, ``"B"``)`\
-`crm_samples_C`` ``<-`` `[`armSamples`](https://docs.crmpack.org/reference/armSamples.md)`(``result1CrmPack``$``samples``, ``"C"``)`\
+`crm_samples_A`` ``<-`` `[`armSamples`](https://docs.crmpack.org/reference/armSamples.md)`(``result1CrmPack``@``samples``, ``"A"``)`\
+`crm_samples_B`` ``<-`` `[`armSamples`](https://docs.crmpack.org/reference/armSamples.md)`(``result1CrmPack``@``samples``, ``"B"``)`\
+`crm_samples_C`` ``<-`` `[`armSamples`](https://docs.crmpack.org/reference/armSamples.md)`(``result1CrmPack``@``samples``, ``"C"``)`\
 \
 `# Thin only for plotting; all retained draws are still used in the tables.`\
 `n_plot_draws`` ``<-`` ``5000L`\
@@ -989,8 +989,8 @@ Let’s look at the results for Arm A:
 
 \
 `fitTrialADecider`` ``<-`` ``result1``$``` `trial-A` ``` ``|>`` `[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html)`(``)`\
-`fitTrialACrmPack`` ``<-`` ``result1CrmPack``$``fit``$``A`\
-`probsTrialACrmPack`` ``<-`` ``result1CrmPack``$``next_best``$``A``$``probs`` ``|>`` `[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html)`(``)`\
+`fitTrialACrmPack`` ``<-`` ``result1CrmPack``@``fit``$``A`\
+`probsTrialACrmPack`` ``<-`` ``result1CrmPack``@``next_best``$``A``$``probs`` ``|>`` `[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html)`(``)`\
 `diffTrialA`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
 `  dose ``=`` ``fitTrialACrmPack``$``dose``,`\
 `  center ``=`` ``fitTrialADecider``$``mean`` ``-`` ``fitTrialACrmPack``$``middle``,`\
@@ -1041,8 +1041,8 @@ And then the results for Arm B:
 
 \
 `fitTrialBDecider`` ``<-`` ``result1``$``` `trial-B` ``` ``|>`` `[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html)`(``)`\
-`fitTrialBCrmPack`` ``<-`` ``result1CrmPack``$``fit``$``B`` ``|>`` ``dplyr``::`[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``compound2`` ``>`` ``0``)`\
-`probsTrialBCrmPack`` ``<-`` ``result1CrmPack``$``next_best``$``B``$``probs`` ``|>`\
+`fitTrialBCrmPack`` ``<-`` ``result1CrmPack``@``fit``$``B`` ``|>`` ``dplyr``::`[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``compound2`` ``>`` ``0``)`\
+`probsTrialBCrmPack`` ``<-`` ``result1CrmPack``@``next_best``$``B``$``probs`` ``|>`\
 `  `[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html)`(``)`` ``|>`\
 `  ``dplyr``::`[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``compound2`` ``>`` ``0``)`\
 `diffTrialB`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\

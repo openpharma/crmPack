@@ -9,7 +9,12 @@ arm-level simulation summary methods.
 
 ``` r
 # S4 method for class 'HierarchicalSimulations'
-summary(object, truth, target = c(0.2, 0.35), ...)
+summary(
+  object,
+  truth = get_simulation_truth(object),
+  target = c(0.2, 0.35),
+  ...
+)
 ```
 
 ## Arguments
@@ -23,7 +28,7 @@ summary(object, truth, target = c(0.2, 0.35), ...)
 
   (`function` or named `list` of `function`)\
   true DLT probability function(s). If a list is supplied, names must
-  match the hierarchical arms.
+  match the hierarchical arms. Defaults to the stored simulation truth.
 
 - target:
 

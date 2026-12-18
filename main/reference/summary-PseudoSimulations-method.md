@@ -8,7 +8,13 @@ Summarize the simulations, relative to a given truth.
 
 ``` r
 # S4 method for class 'PseudoSimulations'
-summary(object, truth, targetEndOfTrial = 0.3, targetDuringTrial = 0.35, ...)
+summary(
+  object,
+  truth = get_simulation_truth(object),
+  targetEndOfTrial = 0.3,
+  targetDuringTrial = 0.35,
+  ...
+)
 ```
 
 ## Arguments
@@ -22,7 +28,8 @@ summary(object, truth, targetEndOfTrial = 0.3, targetDuringTrial = 0.35, ...)
 
   (`function`)\
   a function which takes as input a dose (vector) and returns the true
-  probability (vector) for toxicity.
+  probability (vector) for toxicity. Defaults to the stored simulation
+  truth; supply explicitly for older objects.
 
 - targetEndOfTrial:
 

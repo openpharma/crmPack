@@ -11,7 +11,7 @@ pseudo DLE and efficacy model (except the EffFlexi class model).
 # S4 method for class 'PseudoDualSimulations'
 summary(
   object,
-  trueDLE,
+  trueDLE = get_simulation_truth(object),
   trueEff,
   targetEndOfTrial = 0.3,
   targetDuringTrial = 0.35,
@@ -30,7 +30,8 @@ summary(
 
   (`function`)\
   a function which takes as input a dose (vector) and returns the true
-  probability (vector) of DLE.
+  probability (vector) of DLE. Defaults to the stored simulation truth;
+  supply explicitly for older objects.
 
 - trueEff:
 

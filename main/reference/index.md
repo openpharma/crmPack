@@ -891,8 +891,7 @@
   **\[stable\]** : Getting the default value for an empty object
 
 - [`h_unpack_stopit()`](https://docs.crmpack.org/reference/h_unpack_stopit.md)
-  : Helper function to recursively unpack stopping rules and return
-  lists with logical value and label given
+  : Flatten a Stopping Result into a Named Logical Report
 
 - [`h_calc_report_label_percentage()`](https://docs.crmpack.org/reference/h_calc_report_label_percentage.md)
   :
@@ -1379,6 +1378,16 @@
   [`knit_print(`*`<StoppingPatientsNearDose>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
   [`knit_print(`*`<StoppingCohortsNearDose>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
   [`knit_print(`*`<StoppingMissingDose>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
+  [`knit_print(`*`<DataScenario>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
+  [`knit_print(`*`<tbl_DataScenario>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
+  [`knit_print(`*`<tbl_DataScenarios>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
+  [`knit_print(`*`<tbl_OCDetail>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
+  [`knit_print(`*`<tbl_OCOverview>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
+  [`knit_print(`*`<tbl_ProbSummary>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
+  [`knit_print(`*`<ToxicityScenarios>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
+  [`knit_print(`*`<tbl_ToxicityScenarios>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
+  [`knit_print(`*`<report_tables>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
+  [`knit_print(`*`<transposed_report>`*`)`](https://docs.crmpack.org/reference/knit_print.md)
   **\[experimental\]** :
 
   Render a `CohortSizeConst` Object
@@ -1449,6 +1458,9 @@
   **\[experimental\]** :
 
   `DataCombo`
+
+- [`.DefaultDataScenario()`](https://docs.crmpack.org/reference/DataScenario-class.md)
+  : Evaluated Hypothetical Data Scenario
 
 - [`IncrementsOrdinal()`](https://docs.crmpack.org/reference/IncrementsOrdinal-class.md)
   [`.DefaultIncrementsOrdinal()`](https://docs.crmpack.org/reference/IncrementsOrdinal-class.md)
@@ -1632,11 +1644,19 @@
 
   `SimulationsSummary`
 
+- [`SimulationsSummaryList()`](https://docs.crmpack.org/reference/SimulationsSummaryList-class.md)
+  [`.DefaultSimulationsSummaryList()`](https://docs.crmpack.org/reference/SimulationsSummaryList-class.md)
+  : Cached Summaries Across Simulation Scenarios
+
 - [`StoppingOrdinal()`](https://docs.crmpack.org/reference/StoppingOrdinal-class.md)
   [`.DefaultStoppingOrdinal()`](https://docs.crmpack.org/reference/StoppingOrdinal-class.md)
   **\[experimental\]** :
 
   `StoppingOrdinal`
+
+- [`ToxicityScenarios()`](https://docs.crmpack.org/reference/ToxicityScenarios-class.md)
+  [`.DefaultToxicityScenarios()`](https://docs.crmpack.org/reference/ToxicityScenarios-class.md)
+  : True Toxicity Scenarios
 
 - [`TwoDrugsCombo()`](https://docs.crmpack.org/reference/TwoDrugsCombo-class.md)
   [`.DefaultTwoDrugsCombo()`](https://docs.crmpack.org/reference/TwoDrugsCombo-class.md)
@@ -1814,6 +1834,12 @@
 - [`plot(`*`<SimulationsSummary>`*`,`*`<missing>`*`)`](https://docs.crmpack.org/reference/plot-SimulationsSummary-missing-method.md)
   **\[stable\]** : Plot Model-Based Design Simulation Summary
 
+- [`plot(`*`<SimulationsSummaryList>`*`,`*`<missing>`*`)`](https://docs.crmpack.org/reference/plot-SimulationsSummaryList-missing-method.md)
+  : Plot Operating Characteristics Across Scenarios
+
+- [`plot(`*`<ToxicityScenarios>`*`,`*`<missing>`*`)`](https://docs.crmpack.org/reference/plot-ToxicityScenarios-missing-method.md)
+  : Plot True Toxicity Scenarios
+
 - [`plotDualResponses()`](https://docs.crmpack.org/reference/plotDualResponses.md)
   : Plot of the DLE and efficacy curve side by side given a DLE pseudo
   model, a DLE sample, an efficacy pseudo model and a given efficacy
@@ -1843,6 +1869,9 @@
 
 - [`show(`*`<ComboSimulationsSummary>`*`)`](https://docs.crmpack.org/reference/show-ComboSimulationsSummary-method.md)
   **\[experimental\]** : Show the Summary of Combination Simulations
+
+- [`show(`*`<DataScenario>`*`)`](https://docs.crmpack.org/reference/show-DataScenario-method.md)
+  : Show an Evaluated Scenario
 
 - [`show(`*`<GeneralSimulations>`*`)`](https://docs.crmpack.org/reference/show-GeneralSimulations-method.md)
   **\[stable\]** :
@@ -1972,6 +2001,12 @@
 
   Tidying `CrmPackClass` objects
 
+- [`tidy(`*`<DataScenario>`*`)`](https://docs.crmpack.org/reference/tidy-DataScenario-method.md)
+  : Tidy an Evaluated Data Scenario
+
+- [`tidy(`*`<ToxicityScenarios>`*`)`](https://docs.crmpack.org/reference/tidy-ToxicityScenarios.md)
+  : Tidy True Toxicity Scenarios
+
 - [`update(`*`<DataCombo>`*`)`](https://docs.crmpack.org/reference/update-DataCombo-method.md)
   **\[experimental\]** :
 
@@ -2001,3 +2036,42 @@
 
 - [`` `|`( ``*`<Opening>`*`,`*`<Opening>`*`)`](https://docs.crmpack.org/reference/or-Opening-Opening-method.md)
   **\[experimental\]** : Logical OR Operator for Opening Objects
+
+## Simulation Reporting
+
+- [`OCStat()`](https://docs.crmpack.org/reference/OCStat.md) : Define an
+  Operating Characteristic
+- [`oc_stat_registry()`](https://docs.crmpack.org/reference/oc_stat_registry.md)
+  : Built-in Operating Characteristics Registry
+- [`get_simulation_truth()`](https://docs.crmpack.org/reference/get_simulation_truth.md)
+  : Retrieve the Truth Stored on a Simulation Object
+- [`plot_prior_draws()`](https://docs.crmpack.org/reference/plot_prior_draws.md)
+  : Plot Random Prior or Posterior Dose-toxicity Curves
+- [`report_data_scenarios()`](https://docs.crmpack.org/reference/report_data_scenarios.md)
+  : Report Evaluated Hypothetical Data Scenarios
+- [`report_oc_detail()`](https://docs.crmpack.org/reference/report_oc_detail.md)
+  : Report Operating Characteristics by Dose
+- [`report_oc_overview()`](https://docs.crmpack.org/reference/report_oc_overview.md)
+  : Report Operating Characteristics Across Scenarios
+- [`report_prob_summary()`](https://docs.crmpack.org/reference/report_prob_summary.md)
+  : Summarize Prior or Posterior Toxicity Probabilities
+- [`report_dose_selection()`](https://docs.crmpack.org/reference/report_simulations.md)
+  [`report_patients_per_dose()`](https://docs.crmpack.org/reference/report_simulations.md)
+  [`report_dlts_per_dose()`](https://docs.crmpack.org/reference/report_simulations.md)
+  [`report_sample_size()`](https://docs.crmpack.org/reference/report_simulations.md)
+  [`report_mtd_classification()`](https://docs.crmpack.org/reference/report_simulations.md)
+  [`report_stop_reasons()`](https://docs.crmpack.org/reference/report_simulations.md)
+  : Simulation Reporting Accessors
+- [`report_table()`](https://docs.crmpack.org/reference/report_table.md)
+  : Render a Reporting Table
+- [`report_paginate()`](https://docs.crmpack.org/reference/report_paginate.md)
+  : Split Wide Reporting Tables into Column Pages
+- [`report_transpose()`](https://docs.crmpack.org/reference/report_transpose.md)
+  : Transpose a Reporting Table
+- [`report_export()`](https://docs.crmpack.org/reference/report_export.md)
+  : Export an Editable Reporting Table
+- [`report_oc_overview_comprehensive()`](https://docs.crmpack.org/reference/report_oc_overview_comprehensive.md)
+  [`report_oc_overview_recommendation()`](https://docs.crmpack.org/reference/report_oc_overview_comprehensive.md)
+  [`report_oc_overview_trial_outcomes()`](https://docs.crmpack.org/reference/report_oc_overview_comprehensive.md)
+  [`report_oc_detail_mean_sd()`](https://docs.crmpack.org/reference/report_oc_overview_comprehensive.md)
+  : Named Operating-Characteristics Reporting Configurations

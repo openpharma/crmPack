@@ -7,7 +7,18 @@ shown in the plot
 
 ``` r
 # S4 method for class 'Samples,DualEndpoint'
-plot(x, y, data, extrapolate = TRUE, showLegend = FALSE, ...)
+plot(
+  x,
+  y,
+  data,
+  extrapolate = TRUE,
+  showLegend = FALSE,
+  ...,
+  statistic = c("mean", "median"),
+  style = c("line", "ribbon"),
+  ribbon_colour = "blue",
+  level = 0.95
+)
 ```
 
 ## Arguments
@@ -41,6 +52,23 @@ plot(x, y, data, extrapolate = TRUE, showLegend = FALSE, ...)
 
   additional arguments for the parent method
   [`plot,Samples,GeneralModel-method`](https://docs.crmpack.org/reference/plot-Samples-GeneralModel-method.md)
+
+- statistic:
+
+  Central estimate: mean (default) or median.
+
+- style:
+
+  Interval display: lines (default) or ribbons.
+
+- ribbon_colour:
+
+  Fill colour for credible interval ribbons (default blue).
+
+- level:
+
+  One or more distinct credible interval probabilities, strictly between
+  zero and one.
 
 ## Value
 

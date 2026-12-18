@@ -22,7 +22,11 @@ plotDualResponses(
   data,
   extrapolate = TRUE,
   showLegend = FALSE,
-  ...
+  ...,
+  statistic = c("mean", "median"),
+  style = c("line", "ribbon"),
+  ribbon_colour = "blue",
+  level = 0.95
 )
 
 # S4 method for class 'ModelTox,missing,ModelEff,missing'
@@ -74,6 +78,23 @@ plotDualResponses(DLEmodel, DLEsamples, Effmodel, Effsamples, data, ...)
 - showLegend:
 
   should the legend be shown? (not default)
+
+- statistic:
+
+  Central estimate: mean (default) or median.
+
+- style:
+
+  Interval display: lines (default) or ribbons.
+
+- ribbon_colour:
+
+  Fill colour for credible interval ribbons (default blue).
+
+- level:
+
+  One or more distinct credible interval probabilities, strictly between
+  zero and one.
 
 ## Value
 

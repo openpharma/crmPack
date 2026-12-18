@@ -29,8 +29,8 @@ function is provided for this class.
 
   (`numeric`)\
   dose-grid level(s) whose true toxicity lies in the target interval, or
-  the highest dose with true toxicity strictly below a scalar target
-  (empty if no dose qualifies)
+  the highest dose with true toxicity at or below a scalar target (empty
+  if no dose qualifies)
 
 - `nsim`:
 
@@ -61,7 +61,8 @@ function is provided for this class.
 - `prop_at_target`:
 
   (`numeric`)\
-  Proportion of trials selecting target MTD
+  Proportion of trials selecting target MTD; for scalar targets with no
+  true MTD, proportion making no recommendation
 
 - `dose_most_selected`:
 

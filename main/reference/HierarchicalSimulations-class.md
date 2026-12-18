@@ -16,7 +16,8 @@ HierarchicalSimulations(
   stop_reasons,
   stop_report,
   additional_stats,
-  seed
+  seed,
+  truth = NULL
 )
 
 .DefaultHierarchicalSimulations()
@@ -64,6 +65,10 @@ HierarchicalSimulations(
   (`integer`)\
   see slot definition.
 
+- truth:
+
+  see slot definition.
+
 ## Slots
 
 - `data`:
@@ -105,6 +110,13 @@ HierarchicalSimulations(
 
   (`list`)\
   additional arm-specific statistics.
+
+- `truth`:
+
+  (`function`, named `list` of functions, or `NULL`)\
+  true toxicity curve(s) supplied to
+  [`simulate()`](https://rdrr.io/r/stats/simulate.html). `NULL` denotes
+  an unavailable truth.
 
 - `seed`:
 

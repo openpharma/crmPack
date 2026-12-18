@@ -66,7 +66,9 @@ fitGain(
 
 - quantiles:
 
-  the quantiles to be calculated (default: 0.025 and 0.975)
+  Quantile probabilities; see
+  [`fit()`](https://docs.crmpack.org/reference/fit.md) for the numeric
+  pair and named two-column matrix formats.
 
 - middle:
 

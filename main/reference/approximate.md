@@ -131,11 +131,11 @@ approximation <- approximate(
     maxit = 1
   )
 )
-#> Have got accurate energy 0.0946690741 <= 0.1 in smooth search
-#> Emini is: 0.0946690741
+#> Have got accurate energy 0.09821775115 <= 0.1 in smooth search
+#> Emini is: 0.09821775115
 #> xmini are:
-#> -0.08952970933 0.05311054729 0.7222030188 0.4696484595 0.1045290643 
-#> Totally it used 6.8e-05 secs
+#> -0.1566195918 0.03707372274 0.7868321157 0.5053120193 0.1171351822 
+#> Totally it used 2.9e-05 secs
 #> No. of function call is: 1
 
 posterior <- approximation$model

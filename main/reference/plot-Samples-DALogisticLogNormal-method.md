@@ -6,7 +6,18 @@ Plotting dose-toxicity model fits
 
 ``` r
 # S4 method for class 'Samples,DALogisticLogNormal'
-plot(x, y, data, hazard = FALSE, ..., showLegend = TRUE)
+plot(
+  x,
+  y,
+  data,
+  hazard = FALSE,
+  ...,
+  showLegend = TRUE,
+  statistic = c("mean", "median"),
+  style = c("line", "ribbon"),
+  ribbon_colour = "blue",
+  level = 0.95
+)
 ```
 
 ## Arguments
@@ -34,11 +45,28 @@ plot(x, y, data, hazard = FALSE, ..., showLegend = TRUE)
 
 - ...:
 
-  not used
+  Arguments passed to the parent dose-toxicity plot method.
 
 - showLegend:
 
   should the legend be shown? (default)
+
+- statistic:
+
+  Central estimate: mean (default) or median.
+
+- style:
+
+  Interval display: lines (default) or ribbons.
+
+- ribbon_colour:
+
+  Fill colour for credible interval ribbons (default blue).
+
+- level:
+
+  One or more distinct credible interval probabilities, strictly between
+  zero and one.
 
 ## Value
 

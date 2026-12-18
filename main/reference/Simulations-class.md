@@ -68,7 +68,8 @@ Simulations(
 
 - `stop_report`:
 
-  matrix of stopping rule outcomes
+  matrix of stopping rule outcomes. The named `stopping_classes`
+  attribute records the rule class for each column.
 
 - `additional_stats`:
 

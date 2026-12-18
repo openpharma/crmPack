@@ -111,7 +111,14 @@ fit(
 
 - quantiles:
 
-  the quantiles to be calculated (default: 0.025 and 0.975)
+  A numeric pair of probabilities (default: 0.025 and 0.975), or, for
+  curve methods other than `TwoDrugsCombo`, a numeric matrix with two
+  columns specifies one interval per row. The result contains one list
+  column per interval, named from the matrix row names or, if absent,
+  `interval1`, `interval2`, etc. Each entry contains the lower and upper
+  quantiles for that dose. A numeric pair retains the `lower` and
+  `upper` columns. The `DualEndpoint` method appends `Biomarker` to the
+  biomarker summary column names, including interval list columns.
 
 - middle:
 

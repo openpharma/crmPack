@@ -19,8 +19,9 @@ set_seed(seed = NULL)
   will be used in a call to
   [`set.seed()`](https://rdrr.io/r/base/Random.html) before simulating
   the response vectors. If set, the value is saved as the `seed` slot of
-  the returned object. The default, `NULL` will not change the random
-  generator state.
+  the returned object. The default, `NULL` will not reseed the random
+  number generator. The RNG state advances as random numbers are
+  generated and is not restored after simulation.
 
 ## Value
 

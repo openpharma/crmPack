@@ -61,5 +61,5 @@ my_model <- function() {
 }
 
 h_jags_write_model(my_model, digits = 5)
-#> [1] "/tmp/RtmpRsBmPo/R_crmPack/jags_model_fun9fc60a5a44a.txt"
+#> [1] "/tmp/RtmpLsFxry/R_crmPack/jags_model_funa9c13447c34.txt"
 ```

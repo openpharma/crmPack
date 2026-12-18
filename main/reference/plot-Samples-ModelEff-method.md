@@ -15,7 +15,11 @@ plot(
   ...,
   xlab = "Dose level",
   ylab = "Expected Efficacy",
-  showLegend = TRUE
+  showLegend = TRUE,
+  statistic = c("mean", "median"),
+  style = c("line", "ribbon"),
+  ribbon_colour = "blue",
+  level = 0.95
 )
 ```
 
@@ -37,7 +41,8 @@ plot(
 
 - ...:
 
-  not used
+  Arguments passed to
+  [`fit()`](https://docs.crmpack.org/reference/fit.md).
 
 - xlab:
 
@@ -50,6 +55,23 @@ plot(
 - showLegend:
 
   should the legend be shown? (default)
+
+- statistic:
+
+  Central estimate: mean (default) or median.
+
+- style:
+
+  Interval display: lines (default) or ribbons.
+
+- ribbon_colour:
+
+  Fill colour for credible interval ribbons (default blue).
+
+- level:
+
+  One or more distinct credible interval probabilities, strictly between
+  zero and one.
 
 ## Value
 

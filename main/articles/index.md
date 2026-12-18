@@ -16,6 +16,8 @@
   checks](https://docs.crmpack.org/articles/trial_sanity_checks.md):
 - [Trial
   Simulation](https://docs.crmpack.org/articles/trial_simulation.md):
+- [Reporting simulation
+  results](https://docs.crmpack.org/articles/reporting-simulation-results.md):
 - [Backfill
   cohorts](https://docs.crmpack.org/articles/trial_backfill.md):
 

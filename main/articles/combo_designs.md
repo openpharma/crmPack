@@ -885,7 +885,7 @@ evaluates stopping rules for the supplied data.
 `  mcmcOptions ``=`` `[`McmcOptions`](https://docs.crmpack.org/reference/McmcOptions-class.md)`(``rng_kind ``=`` ``"Mersenne-Twister"``, rng_seed ``=`` ``123``)`\
 `)`\
 \
-`scenario_result``$``next_dose`\
+`scenario_result``@``next_dose`\
 `#> $mono_drug1`\
 `#> [1] 20`\
 `#> `\
@@ -900,24 +900,15 @@ So here the next cohorts would open with dose 20 for the monotherapy arm
 of drug 1, dose 15 for the monotherapy arm of drug 2, and doses 10, 15
 for the combination arm.
 
-Additional information is available, e.g. we can see the fitted values
-etc. Always one list element contains the arm specific information in a
-list:
+The result is a `DataScenario` object. Decision slots contain one list
+element per arm. Use
+[`tidy()`](https://docs.crmpack.org/reference/tidy.md) for numeric
+results or
+[`report_data_scenarios()`](https://docs.crmpack.org/reference/report_data_scenarios.md)
+for a reporting table:
 
 \
-[`str`](https://rdrr.io/r/utils/str.html)`(``scenario_result``, ``1``)`\
-`#> List of 11`\
-`#>  $ data               :Formal class 'HierarchicalData' [package "crmPack"] with 1 slot`\
-`#>  $ samples            :Formal class 'HierarchicalSamples' [package "crmPack"] with 3 slots`\
-`#>  $ fit                :List of 3`\
-`#>  $ dose_limit         :List of 3`\
-`#>  $ next_best          :List of 3`\
-`#>  $ next_dose          :List of 3`\
-`#>  $ cohort_size        :List of 3`\
-`#>  $ placebo_cohort_size:List of 3`\
-`#>  $ stop               :List of 3`\
-`#>  $ stop_report        :List of 3`\
-`#>  $ stop_reason        :List of 3`
+[`report_data_scenarios`](https://docs.crmpack.org/reference/report_data_scenarios.md)`(``scenario_result``, format ``=`` ``"kable"``)`
 
 ## References
 

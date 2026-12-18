@@ -12,7 +12,7 @@ argument before running
 ## Usage
 
 ``` r
-GeneralSimulations(data, doses, seed)
+GeneralSimulations(data, doses, seed, truth = NULL)
 
 .DefaultGeneralSimulations()
 ```
@@ -34,6 +34,10 @@ GeneralSimulations(data, doses, seed)
   (`integer`)\
   see slot definition.
 
+- truth:
+
+  see slot definition.
+
 ## Slots
 
 - `data`:
@@ -46,6 +50,13 @@ GeneralSimulations(data, doses, seed)
 
   (`numeric`)\
   final dose recommendations.
+
+- `truth`:
+
+  (`function`, named `list` of functions, or `NULL`)\
+  true toxicity curve(s) supplied to
+  [`simulate()`](https://rdrr.io/r/stats/simulate.html). `NULL` denotes
+  an unavailable truth.
 
 - `seed`:
 
