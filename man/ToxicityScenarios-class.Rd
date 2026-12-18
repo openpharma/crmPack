@@ -5,9 +5,12 @@
 \alias{ToxicityScenarios-class}
 \alias{.ToxicityScenarios}
 \alias{ToxicityScenarios}
+\alias{.DefaultToxicityScenarios}
 \title{True Toxicity Scenarios}
 \usage{
 ToxicityScenarios(scenarios, dose_grid, target = NULL)
+
+.DefaultToxicityScenarios()
 }
 \arguments{
 \item{scenarios}{Named list of vectorized truth functions.}
@@ -36,6 +39,9 @@ Combination dose grids are not supported.
 when absent.}
 }}
 
+\note{
+Typically, end users will not use \code{.DefaultToxicityScenarios()} directly.
+}
 \examples{
 truths <- ToxicityScenarios(
   scenarios = list(Low = function(dose) dose / 100,

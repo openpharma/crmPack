@@ -152,3 +152,13 @@ ToxicityScenarios <- function(scenarios, dose_grid, target = NULL) {
     target = if (is.null(target)) numeric() else target
   )
 }
+
+#' @rdname ToxicityScenarios-class
+#' @note Typically, end users will not use `.DefaultToxicityScenarios()` directly.
+#' @export
+.DefaultToxicityScenarios <- function() {
+  ToxicityScenarios(
+    scenarios = list(Example = function(dose) dose / 10),
+    dose_grid = 1:3
+  )
+}

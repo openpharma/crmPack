@@ -107,3 +107,22 @@ h_scenario_next_dose <- function(next_dose, arm_data) {
 
   next_dose
 }
+
+#' @rdname DataScenario-class
+#' @note Typically, end users will not use `.DefaultDataScenario()` directly.
+#' @export
+.DefaultDataScenario <- function() {
+  h_data_scenario(
+    data = .DefaultData(),
+    samples = Samples(data = list(), options = McmcOptions()),
+    fit = NULL,
+    dose_limit = NA_real_,
+    next_best = NULL,
+    next_dose = NA_real_,
+    cohort_size = NA_integer_,
+    placebo_cohort_size = NULL,
+    stop = NA,
+    stop_report = NA,
+    stop_reason = NA_character_
+  )
+}

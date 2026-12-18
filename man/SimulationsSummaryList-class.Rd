@@ -5,9 +5,12 @@
 \alias{SimulationsSummaryList-class}
 \alias{.SimulationsSummaryList}
 \alias{SimulationsSummaryList}
+\alias{.DefaultSimulationsSummaryList}
 \title{Cached Summaries Across Simulation Scenarios}
 \usage{
 SimulationsSummaryList(..., target = c(0.2, 0.35), stop_categories = NULL)
+
+.DefaultSimulationsSummaryList()
 }
 \arguments{
 \item{...}{Uniquely named simulation objects, or one named list of objects.}
@@ -44,6 +47,9 @@ See \code{\link[=report_mtd_classification]{report_mtd_classification()}} for sc
 per scenario. Rules without class metadata remain individual labels.}
 }}
 
+\note{
+Typically, end users will not use \code{.DefaultSimulationsSummaryList()} directly.
+}
 \examples{
 sims <- GeneralSimulations(
   data = list(Data(x = c(1, 1), y = c(0, 1), doseGrid = 1:3),

@@ -173,3 +173,22 @@ SimulationsSummaryList <- function(
     stop_categories = categories
   )
 }
+
+#' @rdname SimulationsSummaryList-class
+#' @note Typically, end users will not use `.DefaultSimulationsSummaryList()` directly.
+#' @export
+.DefaultSimulationsSummaryList <- function() {
+  sims <- GeneralSimulations(
+    data = list(Data(
+      x = c(1, 2),
+      y = c(0, 1),
+      doseGrid = 1:3,
+      ID = 1:2,
+      cohort = 1:2
+    )),
+    doses = 2,
+    seed = 1L,
+    truth = function(dose) dose / 10
+  )
+  SimulationsSummaryList(Example = sims)
+}

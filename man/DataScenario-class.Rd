@@ -4,7 +4,11 @@
 \name{DataScenario-class}
 \alias{DataScenario-class}
 \alias{.DataScenario}
+\alias{.DefaultDataScenario}
 \title{Evaluated Hypothetical Data Scenario}
+\usage{
+.DefaultDataScenario()
+}
 \description{
 Returned by \code{\link[=scenario]{scenario()}}. Decision slots are lists indexed by arm, using
 \code{"overall"} for a non-hierarchical result. Rule-specific contents are retained.
@@ -35,3 +39,6 @@ Returned by \code{\link[=scenario]{scenario()}}. Decision slots are lists indexe
 \item{\code{stop_reason}}{Per-arm stopping messages.}
 }}
 
+\note{
+Typically, end users will not use \code{.DefaultDataScenario()} directly.
+}
