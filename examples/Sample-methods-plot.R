@@ -24,4 +24,7 @@ samples <- mcmc(data, model, options)
 # for the prob(DLT) by doses
 plot(x = samples, y = model, data = data)
 
+# Show multiple credible intervals as ribbons
+plot(samples, model, data, style = "ribbon", level = c(0.8, 0.9, 0.95))
+
 # nolint end

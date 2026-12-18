@@ -11,7 +11,14 @@
   ...,
   xlab = "Dose level",
   ylab = "Probability of DLT [\%]",
-  showLegend = TRUE
+  showLegend = TRUE,
+  statistic = c("mean", "median"),
+  style = c("line", "ribbon"),
+  ribbon_colour = "blue",
+  level = 0.95,
+  target = NULL,
+  dose_scale = c("auto", "linear", "log"),
+  axis_ticks = c("regular", "dosegrid")
 )
 }
 \arguments{
@@ -21,13 +28,33 @@
 
 \item{data}{the \link{Data} object}
 
-\item{\dots}{not used}
+\item{\dots}{Arguments passed to \code{\link[=fit]{fit()}}.}
 
 \item{xlab}{the x axis label}
 
 \item{ylab}{the y axis label}
 
 \item{showLegend}{should the legend be shown? (default)}
+
+\item{statistic}{Central estimate: mean (default) or median.}
+
+\item{style}{Interval display: lines (default) or ribbons.}
+
+\item{ribbon_colour}{Fill colour for credible interval ribbons (default blue).}
+
+\item{level}{One or more distinct credible interval probabilities, strictly
+between zero and one.}
+
+\item{target}{Optional target probability or increasing pair of probabilities.
+With \code{style = "ribbon"}, targets are black dashed lines included in the
+"Line" legend. With \code{style = "line"}, a single target is a blue line
+included in the "Type" legend and a target range is a shaded blue area.}
+
+\item{dose_scale}{Dose-axis scale: \code{"auto"} (linear), \code{"linear"}, or \code{"log"}.
+Log scaling requires strictly positive doses.}
+
+\item{axis_ticks}{Use \code{"regular"} positions selected by ggplot2 (default)
+or place ticks and grid lines at \code{"dosegrid"} values.}
 }
 \value{
 This returns the \code{\link[ggplot2]{ggplot}}
@@ -62,6 +89,9 @@ samples <- mcmc(data, model, options)
 # Plot the posterior mean  (and empirical 2.5 and 97.5 percentile)
 # for the prob(DLT) by doses
 plot(x = samples, y = model, data = data)
+
+# Show multiple credible intervals as ribbons
+plot(samples, model, data, style = "ribbon", level = c(0.8, 0.9, 0.95))
 
 # nolint end
 }

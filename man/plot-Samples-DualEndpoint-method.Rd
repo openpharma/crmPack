@@ -4,7 +4,18 @@
 \alias{plot,Samples,DualEndpoint-method}
 \title{Plotting dose-toxicity and dose-biomarker model fits}
 \usage{
-\S4method{plot}{Samples,DualEndpoint}(x, y, data, extrapolate = TRUE, showLegend = FALSE, ...)
+\S4method{plot}{Samples,DualEndpoint}(
+  x,
+  y,
+  data,
+  extrapolate = TRUE,
+  showLegend = FALSE,
+  ...,
+  statistic = c("mean", "median"),
+  style = c("line", "ribbon"),
+  ribbon_colour = "blue",
+  level = 0.95
+)
 }
 \arguments{
 \item{x}{the \link{Samples} object}
@@ -20,6 +31,15 @@ dose grid? (default)}
 
 \item{\dots}{additional arguments for the parent method
 \code{\link{plot,Samples,GeneralModel-method}}}
+
+\item{statistic}{Central estimate: mean (default) or median.}
+
+\item{style}{Interval display: lines (default) or ribbons.}
+
+\item{ribbon_colour}{Fill colour for credible interval ribbons (default blue).}
+
+\item{level}{One or more distinct credible interval probabilities, strictly
+between zero and one.}
 }
 \value{
 This returns the \code{\link[ggplot2]{ggplot}}

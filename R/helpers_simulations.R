@@ -29,17 +29,21 @@ h_barplot_percentages <- function(
   assert_numeric(discrete_levels, null.ok = TRUE, any.missing = FALSE)
   assert_number(axis_text_angle, finite = TRUE)
 
-  tabx <- table(x) / length(x)
+  percentages <- h_report_percentages(x)
   dat <- data.frame(
     x = if (x_is_discrete) {
       factor(
-        names(tabx),
-        levels = if (is.null(discrete_levels)) names(tabx) else discrete_levels
+        as.character(percentages$dose),
+        levels = if (is.null(discrete_levels)) {
+          as.character(percentages$dose)
+        } else {
+          discrete_levels
+        }
       )
     } else {
-      as.numeric(names(tabx))
+      percentages$dose
     },
-    perc = as.numeric(tabx) * 100
+    perc = percentages$percent
   )
   bar_width <- if (x_is_discrete) {
     0.8
@@ -119,9 +123,8 @@ h_histogram_percentages <- function(x, description, bins = 30L) {
 #' @return named list with label and percentage of rule activation
 
 h_calc_report_label_percentage <- function(stop_report) {
-  stop_pct <- colMeans(stop_report) * 100
-  stop_pct_to_print <- stop_pct[!is.na(names(stop_pct))]
-  stop_pct_to_print
+  result <- h_report_stop_reasons(stop_report)
+  stats::setNames(result$percent, result$label)
 }
 
 
@@ -145,4 +148,94 @@ h_summarize_add_stats <- function(stats_list) {
   })
 
   list(param_names, averages)
+}
+
+
+#' Store the Arguments Used by Simulation Truth
+#'
+#' @param truth A toxicity function.
+#' @param args Argument rows recycled across trials.
+#' @param arg_names Names of arguments used by this function.
+#' @return The truth function with argument rows attached when supplied.
+#' @keywords internal
+#' @noRd
+h_store_simulation_truth <- function(truth, args, arg_names = names(args)) {
+  if (nrow(args) && length(arg_names)) {
+    attr(truth, "simulation_truth_args") <- lapply(
+      seq_len(nrow(args)),
+      function(i) {
+        as.list(args[i, , drop = FALSE])[arg_names]
+      }
+    )
+  }
+  truth
+}
+
+#' Bind Stored Truth Arguments
+#'
+#' @param truth A stored toxicity function.
+#' @param trial Trial index, or NULL to require a common truth.
+#' @param nsim Number of simulated trials.
+#' @return A function with the corresponding truth arguments bound.
+#' @keywords internal
+#' @noRd
+h_bind_simulation_truth <- function(truth, trial, nsim) {
+  rows <- attr(truth, "simulation_truth_args", exact = TRUE)
+  if (is.null(rows)) {
+    return(truth)
+  }
+  if (is.null(trial) && length(unique(head(rows, nsim))) > 1L) {
+    stop(
+      paste(
+        "Stored truth arguments vary across trials. Specify 'trial'",
+        "in get_simulation_truth(), or supply an explicit common truth to summary()."
+      ),
+      call. = FALSE
+    )
+  }
+  args <- rows[[if (is.null(trial)) 1L else (trial - 1L) %% length(rows) + 1L]]
+  force(truth)
+  function(...) do.call(truth, c(list(...), args))
+}
+
+#' Retrieve the Truth Stored on a Simulation Object
+#'
+#' Returns the toxicity truth supplied to `simulate()`, with its simulation
+#' arguments bound. For hierarchical simulations, this can be a named list with
+#' one function per arm. When the arguments vary across trials, use `trial` to
+#' retrieve a particular trial's truth. Default summaries and reporting
+#' collections require a common truth across trials. For summaries, you can
+#' also supply an explicit common reference curve.
+#' Objects without a stored truth, including objects saved with older package
+#' versions, cause an error; supply truth explicitly when summarizing these objects.
+#'
+#' @param object a [`GeneralSimulations`], [`ComboSimulations`], or
+#'   [`HierarchicalSimulations`] object.
+#' @param trial Optional one-based trial index. By default, all trials must
+#'   share the same truth arguments.
+#' @return The stored truth function or named list of arm-specific functions.
+#' @examples
+#' sims <- GeneralSimulations(list(), numeric(), seed = 1L, truth = plogis)
+#' get_simulation_truth(sims)(c(0, 1))
+#' @export
+get_simulation_truth <- function(object, trial = NULL) {
+  assert_multi_class(
+    object,
+    c("GeneralSimulations", "ComboSimulations", "HierarchicalSimulations")
+  )
+  truth <- tryCatch(slot(object, "truth"), error = function(e) NULL)
+  if (is.null(truth)) {
+    stop(
+      "No truth is stored on this simulation object. Supply the truth explicitly to summary()."
+    )
+  }
+  nsim <- length(object@data)
+  if (!is.null(trial)) {
+    assert_int(trial, lower = 1L, upper = nsim)
+  }
+  if (is.list(truth)) {
+    lapply(truth, h_bind_simulation_truth, trial = trial, nsim = nsim)
+  } else {
+    h_bind_simulation_truth(truth, trial, nsim)
+  }
 }

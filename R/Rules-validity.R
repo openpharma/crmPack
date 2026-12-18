@@ -80,10 +80,12 @@ v_next_best_ncrm_loss <- function(object) {
       "lower bound of unacceptable has to be >= than upper bound of overdose"
     )
   }
-  if (is_target_ok &&
-    is_overdose_ok &&
-    is_unacceptable_ok &&
-    object@overdose[2] <= object@unacceptable[1]) {
+  if (
+    is_target_ok &&
+      is_overdose_ok &&
+      is_unacceptable_ok &&
+      object@overdose[2] <= object@unacceptable[1]
+  ) {
     v$check(
       isTRUE(all.equal(object@target[2], object@overdose[1])) &&
         isTRUE(all.equal(object@overdose[2], object@unacceptable[1])),

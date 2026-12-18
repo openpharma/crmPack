@@ -816,7 +816,11 @@ h_next_best_ncrm_loss_plot <- function(
       ggplot(),
       dose_grid,
       dose_scale,
-      safe_dose = if (identical(safe_dose_marker, "line")) safe_dose else NA_real_,
+      safe_dose = if (identical(safe_dose_marker, "line")) {
+        safe_dose
+      } else {
+        NA_real_
+      },
       overdose_threshold = max_overdose_prob * 100
     )
     p2 <- h_next_best_probability_plot(
@@ -832,7 +836,11 @@ h_next_best_ncrm_loss_plot <- function(
     )
     if (identical(safe_dose_marker, "triangle")) {
       p2 <- h_next_best_safety_marker(
-        p2, safe_dose, prob_mat[, "overdose"], dose_grid, dose_scale
+        p2,
+        safe_dose,
+        prob_mat[, "overdose"],
+        dose_grid,
+        dose_scale
       )
     }
 
@@ -854,12 +862,20 @@ h_next_best_ncrm_loss_plot <- function(
         ggplot(),
         dose_grid,
         dose_scale,
-        safe_dose = if (identical(safe_dose_marker, "line")) safe_dose else NA_real_
+        safe_dose = if (identical(safe_dose_marker, "line")) {
+          safe_dose
+        } else {
+          NA_real_
+        }
       )
     )
     if (identical(safe_dose_marker, "triangle")) {
       p2 <- h_next_best_safety_marker(
-        p2, safe_dose, prob_mat[, "excessive"], dose_grid, dose_scale
+        p2,
+        safe_dose,
+        prob_mat[, "excessive"],
+        dose_grid,
+        dose_scale
       )
     }
 
@@ -876,12 +892,20 @@ h_next_best_ncrm_loss_plot <- function(
         ggplot(),
         dose_grid,
         dose_scale,
-        safe_dose = if (identical(safe_dose_marker, "line")) safe_dose else NA_real_
+        safe_dose = if (identical(safe_dose_marker, "line")) {
+          safe_dose
+        } else {
+          NA_real_
+        }
       )
     )
     if (identical(safe_dose_marker, "triangle")) {
       p3 <- h_next_best_safety_marker(
-        p3, safe_dose, prob_mat[, "unacceptable"], dose_grid, dose_scale
+        p3,
+        safe_dose,
+        prob_mat[, "unacceptable"],
+        dose_grid,
+        dose_scale
       )
     }
 

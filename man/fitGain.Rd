@@ -38,8 +38,8 @@ fitGain(DLEmodel, DLEsamples, Effmodel, Effsamples, data, ...)
 \item{points}{at which dose levels is the fit requested? default is the dose
 grid}
 
-\item{quantiles}{the quantiles to be calculated (default: 0.025 and
-0.975)}
+\item{quantiles}{Quantile probabilities; see \code{\link[=fit]{fit()}} for the numeric pair
+and named two-column matrix formats.}
 
 \item{middle}{the function for computing the middle point. Default:
 \code{\link{mean}}}

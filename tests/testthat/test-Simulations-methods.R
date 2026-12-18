@@ -108,7 +108,7 @@ test_that("trial survival counts trials reaching each patient", {
   expect_equal(survival$scales$get_scales("y")$limits, c(0, 1))
   expect_equal(
     survival$scales$get_scales("y")$labels(c(0, 0.5, 1)),
-    c("0%", "50%", "100%")
+    c(0, 50, 100)
   )
   expect_equal(survival$scales$get_scales("x")$breaks, c(2L, 4L))
   expect_equal(survival$layers[[1L]]$geom_params$direction, "vh")
@@ -616,7 +616,7 @@ test_that("summary-GeneralSimulations fails gracefully with bad input", {
   myTruth <- function(x) plogis(x)
 
   # Test that missing truth function fails.
-  expect_error(summary(mySims), "\"truth\" is missing")
+  expect_error(summary(mySims), "No truth is stored")
 
   # Test ranges of target interval errors.
   expect_error(
@@ -652,7 +652,7 @@ test_that("summary-GeneralSimulations produces expected values", {
   expect_equal(length(result@n_above_target), result@nsim)
 })
 
-test_that("scalar targets use the highest dose strictly below the target", {
+test_that("scalar targets use the highest dose at or below the target", {
   trial <- Data(
     x = c(1, 2, 3, 4),
     y = c(0L, 0L, 1L, 1L),
@@ -680,15 +680,15 @@ test_that("scalar targets use the highest dose strictly below the target", {
   expect_equal(report$tox_at_doses_selected, "19 % (12 %, 26 %)")
   expect_true(any(grepl("True MTD on the dose grid: 2", output, fixed = TRUE)))
 
-  # A dose exactly at the target is neither the true MTD nor above target.
+  # A dose exactly at the target qualifies as the true MTD.
   exact <- summary(sims, truth = truth, target = 0.27)
-  expect_equal(exact@true_mtd, 2)
+  expect_equal(exact@true_mtd, 3)
   expect_equal(exact@n_above_target, rep(1L, 4))
   expect_equal(exact@prop_at_target, 0.25)
 
-  no_mtd <- summary(sims, truth = truth, target = 0.1)
+  no_mtd <- summary(sims, truth = truth, target = 0.09)
   expect_length(no_mtd@true_mtd, 0L)
-  expect_equal(no_mtd@prop_at_target, 0)
+  expect_equal(no_mtd@prop_at_target, 0.25)
   expect_s3_class(plot(no_mtd, type = "doseSelected"), "ggplot")
 
   all_safe <- summary(sims, truth = truth, target = 0.5)
@@ -800,6 +800,8 @@ test_that("summary-ComboSimulations works correctly", {
     }
   }
 
+  expect_error(summary(mySims), "No truth is stored")
+  mySims@truth <- myTruth
   result <- summary(mySims)
   expect_s4_class(result, "ComboSimulationsSummary")
   expect_equal(result@nsim, length(mySims@data))
@@ -1356,6 +1358,15 @@ test_that("plot-SimulationsSummary shows representative MTD selections", {
 
   mtd_plot <- plot(sim_summary, type = "doseSelected")
 
+  axis <- mtd_plot$scales$get_scales("y")
+  expect_equal(axis$limits, c(0, 100))
+  expect_equal(axis$get_labels(c(0, 10, 100)), c("0", "10", "100"))
+  sim_summary@dose_selected <- rep(1, 10)
+  sim_summary@true_mtd <- 1
+  marked <- ggplot_build(plot(sim_summary, type = "doseSelected"))
+  expect_equal(marked$data[[1]]$y, 100)
+  expect_equal(marked$data[[2]]$y, 105)
+
   expect_true(mtd_plot$scales$get_scales("x")$is_discrete())
   expect_equal(mtd_plot$theme$axis.text.x$angle, 45)
   expect_doppel(
@@ -1704,7 +1715,7 @@ test_that("plot-PseudoSimulationsSummary works correctly", {
 
   test_that("plot-ComboSimulationsSummary works correctly", {
     mySims <- .DefaultComboSimulations()
-    simSummary <- summary(mySims)
+    simSummary <- summary(mySims, truth = function(dose) rep(0.3, NROW(dose)))
 
     result <- plot(simSummary)
     expect_s3_class(result, "gtable")
@@ -2465,4 +2476,40 @@ test_that("backfill filtering and grouped dose plots use patient proportions", {
     }
     expect_s3_class(plot(sims, include_backfill = mode), "gtable")
   }
+})
+
+test_that("interval target success includes both boundaries and requires a recommendation", {
+  trial <- Data(x = 1, y = 0, doseGrid = c(1, 2, 3), ID = 1L, cohort = 1L)
+  truth <- approxfun(c(0, 1, 2, 3), c(0.25, 0.2, 0.35, 0.5))
+  sims <- GeneralSimulations(
+    data = rep(list(trial), 4L),
+    doses = c(1, 2, 3, NA),
+    seed = 1L,
+    truth = truth
+  )
+  target <- c(0.2, 0.35)
+  result <- summary(sims, target = target)
+  classification <- report_mtd_classification(sims, target)
+  expect_equal(result@true_mtd, c(1, 2))
+  expect_equal(result@prop_at_target, 0.5)
+  expect_equal(
+    classification$percent[classification$classification == "correct"],
+    50
+  )
+})
+
+test_that("combination target success includes boundaries and excludes missing recommendations", {
+  sims <- .DefaultComboSimulations()
+  sims@doses[1L, ] <- NA_real_
+  truth <- function(dose) 0.35
+  expected <- (nrow(sims@doses) - 1L) / nrow(sims@doses)
+  expect_equal(
+    summary(sims, truth, target = c(0.35, 0.5))@prop_at_target,
+    expected
+  )
+  expect_equal(
+    summary(sims, truth, target = c(0.2, 0.35))@prop_at_target,
+    expected
+  )
+  expect_equal(summary(sims, truth, target = 0.35)@prop_at_target, expected)
 })

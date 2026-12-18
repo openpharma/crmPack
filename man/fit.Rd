@@ -90,8 +90,14 @@ fit(object, model, data, ...)
 \item{points}{at which dose levels is the fit requested? default is the dose
 grid}
 
-\item{quantiles}{the quantiles to be calculated (default: 0.025 and
-0.975)}
+\item{quantiles}{A numeric pair of probabilities (default: 0.025 and 0.975),
+or, for curve methods other than \code{TwoDrugsCombo}, a numeric
+matrix with two columns specifies one interval per row. The result contains
+one list column per interval, named from the matrix row names or, if absent,
+\code{interval1}, \code{interval2}, etc. Each entry contains the lower and upper
+quantiles for that dose. A numeric pair retains the \code{lower} and \code{upper}
+columns. The \code{DualEndpoint} method appends \code{Biomarker} to the biomarker
+summary column names, including interval list columns.}
 
 \item{middle}{the function for computing the middle point. Default:
 \code{\link{mean}}}

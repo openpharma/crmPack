@@ -139,7 +139,10 @@ h_two_drugs_combo_lhs_symbols <- function(expr) {
     return(h_two_drugs_combo_lhs_symbols(expr[[2L]]))
   }
   if (is.call(expr)) {
-    return(unique(unlist(lapply(as.list(expr)[-1L], h_two_drugs_combo_lhs_symbols))))
+    return(unique(unlist(lapply(
+      as.list(expr)[-1L],
+      h_two_drugs_combo_lhs_symbols
+    ))))
   }
   character()
 }
@@ -162,7 +165,10 @@ h_two_drugs_combo_assigned_nodes <- function(expr) {
     if (operator %in% c("<-", "~")) {
       lhs <- h_two_drugs_combo_lhs_symbols(expr[[2L]])
     }
-    lhs <- c(lhs, unlist(lapply(as.list(expr)[-1L], h_two_drugs_combo_assigned_nodes)))
+    lhs <- c(
+      lhs,
+      unlist(lapply(as.list(expr)[-1L], h_two_drugs_combo_assigned_nodes))
+    )
   }
   unique(lhs)
 }
@@ -374,7 +380,10 @@ h_two_drugs_combo_rhs_expressions <- function(expr) {
 h_two_drugs_combo_normalized_dose_expr <- function(expr, replacements) {
   normalized <- Filter(
     Negate(is.null),
-    lapply(h_two_drugs_combo_rhs_expressions(expr), h_two_drugs_combo_normalized_dose_from_expr)
+    lapply(
+      h_two_drugs_combo_rhs_expressions(expr),
+      h_two_drugs_combo_normalized_dose_from_expr
+    )
   )
   assert_true(length(normalized) > 0L)
   h_two_drugs_combo_replace_symbols(normalized[[1L]], replacements)
@@ -395,7 +404,11 @@ h_two_drugs_combo_normalized_dose_expr <- function(expr, replacements) {
 #' @keywords internal
 #' @noRd
 #'
-h_two_drugs_combo_likelihood_replacement <- function(expr, replacements, index) {
+h_two_drugs_combo_likelihood_replacement <- function(
+  expr,
+  replacements,
+  index
+) {
   is_likelihood <- is.call(expr) &&
     identical(as.character(expr[[1L]]), "~") &&
     is.call(expr[[3L]]) &&
@@ -435,14 +448,22 @@ h_two_drugs_combo_likelihood_replacement <- function(expr, replacements, index) 
 #' @keywords internal
 #' @noRd
 #'
-h_two_drugs_combo_replace_bernoulli_likelihood <- function(expr, replacements, index) {
+h_two_drugs_combo_replace_bernoulli_likelihood <- function(
+  expr,
+  replacements,
+  index
+) {
   found <- FALSE
 
   replace_likelihood <- function(expr) {
     # The likelihood replacement has to happen before generic symbol
     # replacement, otherwise `y[i] ~ dbern(p[i])` would be namespaced instead of
     # being converted into the single-agent probability contribution.
-    replacement <- h_two_drugs_combo_likelihood_replacement(expr, replacements, index)
+    replacement <- h_two_drugs_combo_likelihood_replacement(
+      expr,
+      replacements,
+      index
+    )
     if (!is.null(replacement)) {
       found <<- TRUE
       return(replacement)
@@ -603,7 +624,10 @@ h_two_drugs_combo_single_model_part <- function(model, index) {
   )
 
   prior_model <- model@priormodel
-  body(prior_model) <- h_two_drugs_combo_replace_symbols(body(prior_model), replacements)
+  body(prior_model) <- h_two_drugs_combo_replace_symbols(
+    body(prior_model),
+    replacements
+  )
 
   data_model <- model@datamodel
   data_body <- h_two_drugs_combo_replace_bernoulli_likelihood(
@@ -615,7 +639,10 @@ h_two_drugs_combo_single_model_part <- function(model, index) {
   body(data_model) <- data_body$expr
   # Prepend the dose-column mapping so the namespaced single-agent data model can
   # continue to refer to a vector dose input.
-  data_model <- h_jags_join_models(h_two_drugs_combo_x_mapping_model(index), data_model)
+  data_model <- h_jags_join_models(
+    h_two_drugs_combo_x_mapping_model(index),
+    data_model
+  )
 
   list(
     priormodel = prior_model,

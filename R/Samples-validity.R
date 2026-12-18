@@ -48,16 +48,23 @@ v_hierarchical_samples <- function(object) {
     for (arm_name in names(arm_samples)) {
       mapping <- arm_samples[[arm_name]]
       v$check(
-        test_character(mapping, min.len = 1L, any.missing = FALSE, unique = TRUE),
+        test_character(
+          mapping,
+          min.len = 1L,
+          any.missing = FALSE,
+          unique = TRUE
+        ),
         paste0(
-          "arm_samples entry '", arm_name,
+          "arm_samples entry '",
+          arm_name,
           "' must be a unique character vector"
         )
       )
       v$check(
         test_names(names(mapping), type = "unique"),
         paste0(
-          "arm_samples entry '", arm_name,
+          "arm_samples entry '",
+          arm_name,
           "' must have unique parameter names"
         )
       )
@@ -66,7 +73,8 @@ v_hierarchical_samples <- function(object) {
         v$check(
           all(unname(mapping) %in% names(object@data)),
           paste0(
-            "arm_samples entry '", arm_name,
+            "arm_samples entry '",
+            arm_name,
             "' must refer to sample names present in data"
           )
         )

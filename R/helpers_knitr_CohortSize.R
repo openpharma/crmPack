@@ -5,6 +5,14 @@
 #' We provide additional utility functions to allow human-friendly rendition of
 #' crmPack objects in Markdown and Quarto files
 #'
+#' @section Simulation reporting objects:
+#' Reporting objects and their classed tables are rendered with [report_table()].
+#' Arguments in `...` are passed to that function. For `report_tables` lists,
+#' `...` and `options` are passed to each table's `knit_print()` method; the
+#' rendered tables are combined with their knitr metadata. For the other
+#' reporting methods, `options` is unused. The result is wrapped in
+#' `knitr::asis_output()`.
+#' @param options Knitr chunk options, used for collections of reporting tables.
 #' @return a character string that represents the object in markdown.
 #' @name knit_print
 NULL

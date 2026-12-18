@@ -455,7 +455,11 @@ test_that("h_next_best_ncrm_loss_plot works as expected", {
 
   overdose_layers <- result$plots_single$plot1$layers
   expect_identical(
-    unname(vapply(overdose_layers, function(x) class(x$geom)[1L], character(1L))),
+    unname(vapply(
+      overdose_layers,
+      function(x) class(x$geom)[1L],
+      character(1L)
+    )),
     c("GeomHline", "GeomVline", "GeomBar")
   )
 

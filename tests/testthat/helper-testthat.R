@@ -40,3 +40,31 @@ skip_on_cran_but_not_ci <- function() {
 env_var_is_true <- function(var) {
   isTRUE(as.logical(Sys.getenv(var, "false")))
 }
+
+#' Compare multiple interval summaries with separate quantile-pair fits
+#'
+#' @param fit_curve Function accepting quantiles and middle arguments.
+#' @return Invisibly returns the summary with multiple intervals.
+expect_curve_intervals <- function(fit_curve) {
+  intervals <- rbind(wide = c(0.025, 0.975), narrow = c(0.2, 0.8))
+  multi <- fit_curve(quantiles = intervals, middle = median)
+  for (i in seq_len(nrow(intervals))) {
+    single <- fit_curve(quantiles = intervals[i, ], middle = median)
+    expect_equal(multi$middle, single$middle)
+    expect_equal(
+      unname(do.call(rbind, multi[[rownames(intervals)[i]]])),
+      unname(as.matrix(single[c("lower", "upper")]))
+    )
+    if ("middleBiomarker" %in% names(single)) {
+      expect_equal(multi$middleBiomarker, single$middleBiomarker)
+      expect_equal(
+        unname(do.call(
+          rbind,
+          multi[[paste0(rownames(intervals)[i], "Biomarker")]]
+        )),
+        unname(as.matrix(single[c("lowerBiomarker", "upperBiomarker")]))
+      )
+    }
+  }
+  invisible(multi)
+}

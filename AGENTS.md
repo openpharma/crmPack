@@ -1,5 +1,10 @@
 # AGENTS.md
 
+## Style guidelines
+
+- Please always run the Air formatter after creating or editing R, Rmd or Quarto files.
+- If `air` is not on the PATH, check for the VS Code extension's bundled executable at `~/.vscode/extensions/posit.air-vscode-*/bundled/bin/air`.
+
 ## Review guidelines
 
 ### What to ignore

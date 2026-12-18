@@ -239,8 +239,14 @@ setGeneric(
 
 #' @param points at which dose levels is the fit requested? default is the dose
 #' grid
-#' @param quantiles the quantiles to be calculated (default: 0.025 and
-#' 0.975)
+#' @param quantiles A numeric pair of probabilities (default: 0.025 and 0.975),
+#' or, for curve methods other than `TwoDrugsCombo`, a numeric
+#' matrix with two columns specifies one interval per row. The result contains
+#' one list column per interval, named from the matrix row names or, if absent,
+#' `interval1`, `interval2`, etc. Each entry contains the lower and upper
+#' quantiles for that dose. A numeric pair retains the `lower` and `upper`
+#' columns. The `DualEndpoint` method appends `Biomarker` to the biomarker
+#' summary column names, including interval list columns.
 #' @param middle the function for computing the middle point. Default:
 #' \code{\link{mean}}
 #'
@@ -264,42 +270,7 @@ setMethod(
     middle = mean,
     ...
   ) {
-    ## some checks
-    assert_probability_range(quantiles)
-    assert_numeric(points)
-
-    ## first we have to get samples from the dose-tox
-    ## curve at the dose grid points.
-    probSamples <- matrix(
-      nrow = size(object),
-      ncol = length(points)
-    )
-
-    ## evaluate the probs, for all samples.
-    for (i in seq_along(points)) {
-      ## Now we want to evaluate for the
-      ## following dose:
-      probSamples[, i] <- prob(
-        dose = points[i],
-        model,
-        object,
-        ...
-      )
-    }
-
-    ## extract middle curve
-    middleCurve <- apply(probSamples, 2L, FUN = middle)
-
-    ## extract quantiles
-    quantCurve <- apply(probSamples, 2L, quantile, prob = quantiles)
-
-    ## now create the data frame
-    data.frame(
-      dose = points,
-      middle = middleCurve,
-      lower = quantCurve[1, ],
-      upper = quantCurve[2, ]
-    )
+    h_sample_fit(object, model, points, quantiles, middle, prob, ...)
   }
 )
 
@@ -414,9 +385,6 @@ setMethod(
     middle = mean,
     ...
   ) {
-    ## some checks
-    assert_probability_range(quantiles)
-
     ## first obtain the dose-tox curve results from the parent method
     start <- callNextMethod(
       object = object,
@@ -438,18 +406,13 @@ setMethod(
       samples = object
     )
 
-    ## extract middle curve
-    middleCurve <- apply(biomLevelSamples, 2L, FUN = middle)
-
-    ## extract quantiles
-    quantCurve <- apply(biomLevelSamples, 2L, quantile, prob = quantiles)
-
-    ## now create the data frame
-    biomResults <- data.frame(
-      middleBiomarker = middleCurve,
-      lowerBiomarker = quantCurve[1, ],
-      upperBiomarker = quantCurve[2, ]
-    )
+    biomResults <- h_sample_summary(
+      biomLevelSamples,
+      data@doseGrid,
+      quantiles,
+      middle
+    )[-1L]
+    names(biomResults) <- paste0(names(biomResults), "Biomarker")
 
     ## return both, pasted together
     cbind(start, biomResults)
@@ -639,7 +602,17 @@ setMethod(
 #' @param xlab the x axis label
 #' @param ylab the y axis label
 #' @param showLegend should the legend be shown? (default)
-#' @param \dots not used
+#' @inheritParams h_prob_dose_axis
+#' @param statistic Central estimate: mean (default) or median.
+#' @param style Interval display: lines (default) or ribbons.
+#' @param ribbon_colour Fill colour for credible interval ribbons (default blue).
+#' @param level One or more distinct credible interval probabilities, strictly
+#'   between zero and one.
+#' @param target Optional target probability or increasing pair of probabilities.
+#'   With `style = "ribbon"`, targets are black dashed lines included in the
+#'   "Line" legend. With `style = "line"`, a single target is a blue line
+#'   included in the "Type" legend and a target range is a shaded blue area.
+#' @param \dots Arguments passed to [fit()].
 #' @return This returns the \code{\link[ggplot2]{ggplot}}
 #' object for the dose-toxicity model fit
 #'
@@ -658,74 +631,58 @@ setMethod(
     ...,
     xlab = "Dose level",
     ylab = "Probability of DLT [%]",
-    showLegend = TRUE
+    showLegend = TRUE,
+    statistic = c("mean", "median"),
+    style = c("line", "ribbon"),
+    ribbon_colour = "blue",
+    level = 0.95,
+    target = NULL,
+    dose_scale = c("auto", "linear", "log"),
+    axis_ticks = c("regular", "dosegrid")
   ) {
+    dose_axis <- h_prob_dose_axis(data@doseGrid, dose_scale, axis_ticks)
     ## check args
     assert_logical(showLegend)
-
-    ## get the fit
+    statistic <- match.arg(statistic)
+    style <- match.arg(style)
+    if (!is.null(target)) {
+      assert_numeric(
+        target,
+        lower = 0,
+        upper = 1,
+        any.missing = FALSE,
+        min.len = 1,
+        max.len = 2
+      )
+      if (length(target) == 2 && target[1] >= target[2]) {
+        stop("'target' must be increasing.")
+      }
+    }
+    intervals <- h_sample_intervals(level)
     plotData <- fit(
       x,
       model = y,
       data = data,
-      quantiles = c(0.025, 0.975),
-      middle = mean,
+      quantiles = intervals,
+      middle = match.fun(statistic),
       ...
     )
-
-    ## make the plot
-    gdata <-
-      with(
-        plotData,
-        data.frame(
-          x = rep(dose, 3),
-          y = c(middle, lower, upper) * 100,
-          group = rep(c("mean", "lower", "upper"), each = nrow(plotData)),
-          Type = factor(
-            c(
-              rep(
-                "Estimate",
-                nrow(plotData)
-              ),
-              rep(
-                "95% Credible Interval",
-                nrow(plotData) * 2
-              )
-            ),
-            levels = c(
-              "Estimate",
-              "95% Credible Interval"
-            )
-          )
-        )
-      )
-
-    ret <- gdata %>%
-      ggplot() +
-      geom_line(
-        aes(
-          x = x,
-          y = y,
-          group = group,
-          linetype = Type,
-        ),
-        colour = I("red"),
-      ) +
+    ret <- h_sample_plot(
+      plotData,
+      level,
+      style,
+      ribbon_colour,
+      showLegend,
+      multiplier = 100,
+      colour = "red",
+      point_grid = data@doseGrid,
+      target = target
+    )
+    ret <- ret +
+      dose_axis +
       coord_cartesian(ylim = c(0, 100)) +
-      labs(
-        x = xlab,
-        y = ylab,
-      )
-
-    ret +
-      scale_linetype_manual(
-        breaks = c(
-          "Estimate",
-          "95% Credible Interval"
-        ),
-        values = c(1, 2),
-        guide = ifelse(showLegend, "legend", "none")
-      )
+      labs(x = xlab, y = ylab)
+    ret
   }
 )
 
@@ -905,6 +862,7 @@ setMethod(
 #' object with the dose-toxicity and dose-biomarker model fits
 #'
 #' @example examples/Sample-methods-plot-DualEndpoint.R
+#' @inheritParams plot,Samples,GeneralModel-method
 #' @export
 setMethod(
   "plot",
@@ -912,91 +870,45 @@ setMethod(
     x = "Samples",
     y = "DualEndpoint"
   ),
-  def = function(x, y, data, extrapolate = TRUE, showLegend = FALSE, ...) {
+  def = function(
+    x,
+    y,
+    data,
+    extrapolate = TRUE,
+    showLegend = FALSE,
+    ...,
+    statistic = c("mean", "median"),
+    style = c("line", "ribbon"),
+    ribbon_colour = "blue",
+    level = 0.95
+  ) {
     assert_logical(extrapolate)
-
-    ## call the superclass method, to get the toxicity plot
-    plot1 <- callNextMethod(x, y, data, showLegend = showLegend, ...)
-
-    ## only look at these dose levels for the plot:
-    xLevels <-
-      if (extrapolate) {
-        seq_along(data@doseGrid)
-      } else {
-        1:max(data@xLevel)
-      }
-
-    ## get the plot data for the biomarker plot
-    functionSamples <- biomarker(xLevel = xLevels, model = y, samples = x)
-
-    ## extract mean curve
-    meanCurve <- colMeans(functionSamples)
-
-    ## extract quantiles
-    quantiles <- c(0.025, 0.975)
-    quantCurve <- apply(functionSamples, 2L, quantile, prob = quantiles)
-
-    ## now create the data frame
-    plotData <- data.frame(
-      dose = data@doseGrid[xLevels],
-      mean = meanCurve,
-      lower = quantCurve[1, ],
-      upper = quantCurve[2, ]
+    statistic <- match.arg(statistic)
+    plot1 <- callNextMethod(
+      x,
+      y,
+      data,
+      showLegend = showLegend,
+      statistic = statistic,
+      style = style,
+      ribbon_colour = ribbon_colour,
+      level = level,
+      ...
     )
-
-    ## make the second plot
-    gdata <-
-      with(
-        plotData,
-        data.frame(
-          x = rep(dose, 3),
-          y = c(mean, lower, upper),
-          group = rep(c("mean", "lower", "upper"), each = nrow(plotData)),
-          Type = factor(
-            c(
-              rep(
-                "Estimate",
-                nrow(plotData)
-              ),
-              rep(
-                "95% Credible Interval",
-                nrow(plotData) * 2
-              )
-            ),
-            levels = c(
-              "Estimate",
-              "95% Credible Interval"
-            )
-          )
-        )
-      )
-    plot2 <- gdata %>%
-      ggplot() +
-      geom_line(
-        aes(
-          x = x,
-          y = y,
-          group = group,
-          linetype = Type
-        ),
-        colour = I("blue")
-      ) +
-      labs(
-        x = "Dose level",
-        y = "Biomarker level"
-      )
-
-    plot2 <- plot2 +
-      scale_linetype_manual(
-        breaks = c(
-          "Estimate",
-          "95% Credible Interval"
-        ),
-        values = c(1, 2),
-        guide = ifelse(showLegend, "legend", "none")
-      )
-
-    ## arrange both plots side by side
+    xLevels <- if (extrapolate) {
+      seq_along(data@doseGrid)
+    } else {
+      seq_len(max(data@xLevel))
+    }
+    draws <- biomarker(xLevel = xLevels, model = y, samples = x)
+    plotData <- h_sample_summary(
+      draws,
+      data@doseGrid[xLevels],
+      h_sample_intervals(level),
+      match.fun(statistic)
+    )
+    plot2 <- h_sample_plot(plotData, level, style, ribbon_colour, showLegend) +
+      labs(x = "Dose level", y = "Biomarker level")
     gridExtra::arrangeGrob(plot1, plot2, ncol = 2)
   }
 )
@@ -1022,41 +934,7 @@ setMethod(
     middle = mean,
     ...
   ) {
-    ## some checks
-    assert_probability_range(quantiles)
-    assert_numeric(points)
-
-    ## first we have to get samples from the dose-tox
-    ## curve at the dose grid points.
-    probSamples <- matrix(
-      nrow = size(object),
-      ncol = length(points)
-    )
-
-    ## evaluate the probs, for all samples.
-    for (i in seq_along(points)) {
-      ## Now we want to evaluate for the
-      ## following dose:
-      probSamples[, i] <- prob(
-        dose = points[i],
-        model,
-        object
-      )
-    }
-
-    ## extract middle curve
-    middleCurve <- apply(probSamples, 2L, FUN = middle)
-
-    ## extract quantiles
-    quantCurve <- apply(probSamples, 2L, quantile, prob = quantiles)
-
-    ## now create the data frame
-    data.frame(
-      dose = points,
-      middle = middleCurve,
-      lower = quantCurve[1, ],
-      upper = quantCurve[2, ]
-    )
+    h_sample_fit(object, model, points, quantiles, middle, prob, ...)
   }
 )
 
@@ -1081,41 +959,7 @@ setMethod(
     middle = mean,
     ...
   ) {
-    ## some checks
-    assert_probability_range(quantiles)
-    assert_numeric(points)
-
-    ## first we have to get samples from the dose-tox
-    ## curve at the dose grid points.
-    ExpEffSamples <- matrix(
-      nrow = size(object),
-      ncol = length(points)
-    )
-
-    ## evaluate the probs, for all samples.
-    for (i in seq_along(points)) {
-      ## Now we want to evaluate for the
-      ## following dose:
-      ExpEffSamples[, i] <- efficacy(
-        dose = points[i],
-        model,
-        object
-      )
-    }
-
-    ## extract middle curve
-    middleCurve <- apply(ExpEffSamples, 2L, FUN = middle)
-
-    ## extract quantiles
-    quantCurve <- apply(ExpEffSamples, 2L, quantile, prob = quantiles)
-
-    ## now create the data frame
-    data.frame(
-      dose = points,
-      middle = middleCurve,
-      lower = quantCurve[1, ],
-      upper = quantCurve[2, ]
-    )
+    h_sample_fit(object, model, points, quantiles, middle, efficacy, ...)
   }
 )
 
@@ -1141,41 +985,7 @@ setMethod(
     middle = mean,
     ...
   ) {
-    ## some checks
-    assert_probability_range(quantiles)
-    assert_numeric(points)
-
-    ## first we have to get samples from the dose-tox
-    ## curve at the dose grid points.
-    ExpEffSamples <- matrix(
-      nrow = size(object),
-      ncol = length(points)
-    )
-
-    ## evaluate the probs, for all samples.
-    for (i in seq_along(points)) {
-      ## Now we want to evaluate for the
-      ## following dose:
-      ExpEffSamples[, i] <- efficacy(
-        dose = points[i],
-        model,
-        object
-      )
-    }
-
-    ## extract middle curve
-    middleCurve <- apply(ExpEffSamples, 2L, FUN = middle)
-
-    ## extract quantiles
-    quantCurve <- apply(ExpEffSamples, 2L, quantile, prob = quantiles)
-
-    ## now create the data frame
-    data.frame(
-      dose = points,
-      middle = middleCurve,
-      lower = quantCurve[1, ],
-      upper = quantCurve[2, ]
-    )
+    h_sample_fit(object, model, points, quantiles, middle, efficacy, ...)
   }
 )
 
@@ -1199,39 +1009,7 @@ setMethod(
     middle = mean,
     ...
   ) {
-    # Validation
-    assert_probability_range(quantiles)
-    assert_numeric(points)
-    assert_function(middle)
-
-    # Begin
-    # Get samples from the dose-tox curve at the dose grid points.
-    probSamples <- matrix(
-      nrow = size(object),
-      ncol = length(points)
-    )
-    # Evaluate the probs, for all samples.
-    for (i in seq_along(points)) {
-      # Now we want to evaluate for the following dose:
-      probSamples[, i] <- prob(
-        dose = points[i],
-        model,
-        object,
-        ...
-      )
-    }
-    # Extract middle curve
-    middleCurve <- apply(probSamples, 2L, FUN = middle)
-    # Extract quantiles
-    quantCurve <- apply(probSamples, 2L, quantile, prob = quantiles)
-
-    # Create the data frame...
-    data.frame(
-      dose = points,
-      middle = middleCurve,
-      lower = quantCurve[1, ],
-      upper = quantCurve[2, ]
-    )
+    h_sample_fit(object, model, points, quantiles, middle, prob, ...)
   }
 )
 
@@ -1266,8 +1044,8 @@ setGeneric(
 #' the gain values obtained given the DLE and the efficacy samples
 #' @param points at which dose levels is the fit requested? default is the dose
 #' grid
-#' @param quantiles the quantiles to be calculated (default: 0.025 and
-#' 0.975)
+#' @param quantiles Quantile probabilities; see [fit()] for the numeric pair
+#'   and named two-column matrix formats.
 #' @param middle the function for computing the middle point. Default:
 #' \code{\link{mean}}
 #' @example examples/Samples-method-fitGain.R
@@ -1292,7 +1070,6 @@ setMethod(
     ...
   ) {
     ## some checks
-    assert_probability_range(quantiles)
     assert_numeric(points)
 
     ## first we have to get samples from the gain
@@ -1315,19 +1092,7 @@ setMethod(
       )
     }
 
-    ## extract middle curve
-    middleCurve <- apply(GainSamples, 2L, FUN = middle)
-
-    ## extract quantiles
-    quantCurve <- apply(GainSamples, 2L, quantile, prob = quantiles)
-
-    ## now create the data frame
-    data.frame(
-      dose = points,
-      middle = middleCurve,
-      lower = quantCurve[1, ],
-      upper = quantCurve[2, ]
-    )
+    h_sample_summary(GainSamples, points, quantiles, middle)
   }
 )
 
@@ -1341,19 +1106,17 @@ setMethod(
 #' @param xlab the x axis label
 #' @param ylab the y axis label
 #' @param showLegend should the legend be shown? (default)
-#' @param \dots not used
+#' @param \dots Arguments passed to [fit()].
 #' @return This returns the \code{\link[ggplot2]{ggplot}}
 #' object for the dose-DLE model fit
 #'
 #' @example examples/Samples-method-plotModelTox.R
+#' @inheritParams plot,Samples,GeneralModel-method
 #' @export
 #' @keywords methods
 setMethod(
   "plot",
-  signature = signature(
-    x = "Samples",
-    y = "ModelTox"
-  ),
+  signature = signature(x = "Samples", y = "ModelTox"),
   def = function(
     x,
     y,
@@ -1361,73 +1124,32 @@ setMethod(
     ...,
     xlab = "Dose level",
     ylab = "Probability of DLT [%]",
-    showLegend = TRUE
+    showLegend = TRUE,
+    statistic = c("mean", "median"),
+    style = c("line", "ribbon"),
+    ribbon_colour = "blue",
+    level = 0.95
   ) {
-    ## check args
-    assert_logical(showLegend)
-
-    ## get the fit
+    statistic <- match.arg(statistic)
     plotData <- fit(
       x,
-      model = y,
-      data = data,
-      quantiles = c(0.025, 0.975),
-      middle = mean
+      y,
+      data,
+      quantiles = h_sample_intervals(level),
+      middle = match.fun(statistic),
+      ...
     )
-
-    ## make the plot
-    gdata <-
-      with(
-        plotData,
-        data.frame(
-          x = rep(dose, 3),
-          y = c(middle, lower, upper) * 100,
-          group = rep(c("mean", "lower", "upper"), each = nrow(plotData)),
-          Type = factor(
-            c(
-              rep(
-                "Estimate",
-                nrow(plotData)
-              ),
-              rep(
-                "95% Credible Interval",
-                nrow(plotData) * 2
-              )
-            ),
-            levels = c(
-              "Estimate",
-              "95% Credible Interval"
-            )
-          )
-        )
-      )
-
-    ret <- gdata %>%
-      ggplot() +
-      geom_line(
-        aes(
-          x = x,
-          y = y,
-          group = group,
-          linetype = Type
-        ),
-        colour = I("red"),
-      ) +
-      coord_cartesian(ylim = c(0, 100)) +
-      labs(
-        x = xlab,
-        y = ylab
-      )
-
-    ret +
-      scale_linetype_manual(
-        breaks = c(
-          "Estimate",
-          "95% Credible Interval"
-        ),
-        values = c(1, 2),
-        guide = ifelse(showLegend, "legend", "none")
-      )
+    ret <- h_sample_plot(
+      plotData,
+      level,
+      style,
+      ribbon_colour,
+      showLegend,
+      multiplier = 100,
+      colour = "red"
+    ) +
+      labs(x = xlab, y = ylab)
+    ret + coord_cartesian(ylim = c(0, 100))
   }
 )
 
@@ -1443,19 +1165,17 @@ setMethod(
 #' @param xlab the x axis label
 #' @param ylab the y axis label
 #' @param showLegend should the legend be shown? (default)
-#' @param \dots not used
+#' @param \dots Arguments passed to [fit()].
 #' @return This returns the \code{\link[ggplot2]{ggplot}}
 #' object for the dose-efficacy model fit
 #'
 #' @example examples/Samples-method-plotModelEff.R
+#' @inheritParams plot,Samples,GeneralModel-method
 #' @export
 #' @keywords methods
 setMethod(
   "plot",
-  signature = signature(
-    x = "Samples",
-    y = "ModelEff"
-  ),
+  signature = signature(x = "Samples", y = "ModelEff"),
   def = function(
     x,
     y,
@@ -1463,73 +1183,32 @@ setMethod(
     ...,
     xlab = "Dose level",
     ylab = "Expected Efficacy",
-    showLegend = TRUE
+    showLegend = TRUE,
+    statistic = c("mean", "median"),
+    style = c("line", "ribbon"),
+    ribbon_colour = "blue",
+    level = 0.95
   ) {
-    ## check args
-    assert_logical(showLegend)
-
-    ## get the fit
+    statistic <- match.arg(statistic)
     plotData <- fit(
       x,
-      model = y,
-      data = data,
-      quantiles = c(0.025, 0.975),
-      middle = mean
+      y,
+      data,
+      quantiles = h_sample_intervals(level),
+      middle = match.fun(statistic),
+      ...
     )
-
-    ## make the plot
-    gdata <-
-      with(
-        plotData,
-        data.frame(
-          x = rep(dose, 3),
-          y = c(middle, lower, upper),
-          group = rep(c("mean", "lower", "upper"), each = nrow(plotData)),
-          Type = factor(
-            c(
-              rep(
-                "Estimate",
-                nrow(plotData)
-              ),
-              rep(
-                "95% Credible Interval",
-                nrow(plotData) * 2
-              )
-            ),
-            levels = c(
-              "Estimate",
-              "95% Credible Interval"
-            )
-          )
-        )
-      )
-
-    ret <- gdata %>%
-      ggplot() +
-      geom_line(
-        aes(
-          x = x,
-          y = y,
-          group = group,
-          linetype = Type
-        ),
-        colour = I("blue")
-      ) +
-      labs(
-        x = xlab,
-        y = ylab
-      ) +
-      coord_cartesian(xlim = c(0, max(data@doseGrid)))
-
-    ret +
-      scale_linetype_manual(
-        breaks = c(
-          "Estimate",
-          "95% Credible Interval"
-        ),
-        values = c(1, 2),
-        guide = ifelse(showLegend, "legend", "none")
-      )
+    ret <- h_sample_plot(
+      plotData,
+      level,
+      style,
+      ribbon_colour,
+      showLegend,
+      multiplier = 1,
+      colour = "blue"
+    ) +
+      labs(x = xlab, y = ylab)
+    ret + coord_cartesian(xlim = c(0, max(data@doseGrid)))
   }
 )
 
@@ -2043,6 +1722,7 @@ setMethod(
 #'
 #' @example examples/Samples-method-plotDualResponses.R
 #'
+#' @inheritParams plot,Samples,GeneralModel-method
 #' @export
 #' @keywords methods
 setGeneric(
@@ -2069,160 +1749,44 @@ setMethod(
     data,
     extrapolate = TRUE,
     showLegend = FALSE,
-    ...
+    ...,
+    statistic = c("mean", "median"),
+    style = c("line", "ribbon"),
+    ribbon_colour = "blue",
+    level = 0.95
   ) {
     assert_logical(extrapolate)
-    assert_logical(showLegend)
-    ## Get Toxicity plot
-    ## get the fit
-
-    plotDLEData <- fit(
+    statistic <- match.arg(statistic)
+    plot1 <- plot(
       DLEsamples,
-      model = DLEmodel,
+      DLEmodel,
       data = data,
-      quantiles = c(0.025, 0.975),
-      middle = mean
+      showLegend = showLegend,
+      xlab = "Dose Levels",
+      ylab = "Probability of DLE [%]",
+      statistic = statistic,
+      style = style,
+      ribbon_colour = ribbon_colour,
+      level = level,
+      ...
     )
-
-    ## make the plot
-    gdata <-
-      with(
-        plotDLEData,
-        data.frame(
-          x = rep(dose, 3),
-          y = c(middle, lower, upper) * 100,
-          group = rep(c("mean", "lower", "upper"), each = nrow(plotDLEData)),
-          Type = factor(
-            c(
-              rep(
-                "Estimate",
-                nrow(plotDLEData)
-              ),
-              rep(
-                "95% Credible Interval",
-                nrow(plotDLEData) * 2
-              )
-            ),
-            levels = c(
-              "Estimate",
-              "95% Credible Interval"
-            )
-          )
-        )
-      )
-
-    ret1 <- gdata %>%
-      ggplot() +
-      geom_line(
-        aes(
-          x = x,
-          y = y,
-          group = group,
-          linetype = Type
-        ),
-        colour = I("red"),
-      ) +
-      labs(
-        x = "Dose Levels",
-        y = "Probability of DLE [%]"
-      ) +
-      coord_cartesian(ylim = c(0, 100)) +
-      scale_linetype_manual(
-        breaks = c(
-          "Estimate",
-          "95% Credible Interval"
-        ),
-        values = c(1, 2),
-        guide = ifelse(showLegend, "legend", "none")
-      )
-    ## only look at these dose levels for the plot:
-
     xLevels <- if (extrapolate) {
       seq_along(data@doseGrid)
     } else {
-      1:max(data@xLevel)
+      seq_len(max(data@xLevel))
     }
-
-    ## get the plot data for the efficacy
-    functionSamples <- matrix(
-      nrow = size(Effsamples),
-      ncol = length(xLevels)
+    plotData <- fit(
+      Effsamples,
+      Effmodel,
+      data,
+      points = data@doseGrid[xLevels],
+      quantiles = h_sample_intervals(level),
+      middle = match.fun(statistic),
+      ...
     )
-    ## evaluate the efficacy for all samples
-    for (i in seq_along(xLevels)) {
-      ## Now we want to evaluate for the following dose
-      functionSamples[, i] <- efficacy(
-        dose = data@doseGrid[xLevels[i]],
-        model = Effmodel,
-        samples = Effsamples
-      )
-    }
-    ## extract mean curve
-    meanCurve <- colMeans(functionSamples)
-
-    ## extract quantiles
-    quantiles <- c(0.025, 0.975)
-    quantCurve <- apply(functionSamples, 2L, quantile, prob = quantiles)
-
-    ## now create the data frame
-    plotEffData <- data.frame(
-      dose = data@doseGrid[xLevels],
-      mean = meanCurve,
-      lower = quantCurve[1, ],
-      upper = quantCurve[2, ]
-    )
-    ## make the second plot
-    ggdata <- with(
-      plotEffData,
-      data.frame(
-        x = rep(dose, 3),
-        y = c(mean, lower, upper),
-        group = rep(c("mean", "lower", "upper"), each = nrow(plotEffData)),
-        Type = factor(
-          c(
-            rep(
-              "Estimate",
-              nrow(plotEffData)
-            ),
-            rep(
-              "95% Credible Interval",
-              nrow(plotEffData) * 2
-            )
-          ),
-          levels = c(
-            "Estimate",
-            "95% Credible Interval"
-          )
-        )
-      )
-    )
-
-    plot2 <- ggdata %>%
-      ggplot() +
-      geom_line(
-        aes(
-          x = x,
-          y = y,
-          group = group,
-          linetype = Type
-        ),
-        colour = I("blue"),
-      ) +
-      labs(
-        x = "Dose level",
-        y = "Expected Efficacy"
-      ) +
-      scale_linetype_manual(
-        breaks = c(
-          "Estimate",
-          "95% Credible Interval"
-        ),
-        values = c(1, 2),
-        guide = ifelse(showLegend, "legend", "none")
-      )
-
-    ## arrange both plots side by side
-    gridExtra::arrangeGrob(ret1, plot2, ncol = 2)
+    plot2 <- h_sample_plot(plotData, level, style, ribbon_colour, showLegend) +
+      labs(x = "Dose level", y = "Expected Efficacy")
+    gridExtra::arrangeGrob(plot1, plot2, ncol = 2)
   }
 )
 
@@ -2333,8 +1897,8 @@ setMethod(
 #' @param object mcmc samples
 #' @param model the mDA-CRM model
 #' @param data the data input, a [DataDA] class object
-#' @param quantiles the quantiles to be calculated (default: 0.025 and
-#' 0.975)
+#' @param quantiles Quantile probabilities; see [fit()] for the numeric pair
+#'   and named two-column matrix formats.
 #' @param middle the function for computing the middle point. Default:
 #' \code{\link{mean}}
 #' @param hazard should the the hazard over time be plotted based on the `PEM`? (not default)
@@ -2440,7 +2004,6 @@ setMethod(
     ...
   ) {
     ## some checks
-    assert_probability_range(quantiles)
     assert_logical(hazard)
     ## Plot points
     points <- seq(0, data@Tmax, length = model@npiece + 1)
@@ -2470,19 +2033,7 @@ setMethod(
       }
     }
 
-    ## extract middle curve
-    middleCurve <- apply(PEMSamples, 2L, FUN = middle)
-
-    ## extract quantiles
-    quantCurve <- apply(PEMSamples, 2L, quantile, prob = quantiles)
-
-    ## now create the data frame
-    data.frame(
-      time = points,
-      middle = middleCurve,
-      lower = quantCurve[1, ],
-      upper = quantCurve[2, ]
-    )
+    h_sample_summary(PEMSamples, points, quantiles, middle, point_name = "time")
   }
 )
 
@@ -2495,11 +2046,12 @@ setMethod(
 #' @param y the [DALogisticLogNormal] object
 #' @param data the [DataDA] object
 #' @param hazard see \code{\link{fitPEM}} for the explanation
-#' @param \dots not used
+#' @param \dots Arguments passed to the parent dose-toxicity plot method.
 #' @param showLegend should the legend be shown? (default)
 #' @return This returns the \code{\link[ggplot2]{ggplot}}
 #' object for the dose-toxicity model fit
 #'
+#' @inheritParams plot,Samples,GeneralModel-method
 #' @export
 setMethod(
   "plot",
@@ -2507,70 +2059,56 @@ setMethod(
     x = "Samples",
     y = "DALogisticLogNormal"
   ),
-  def = function(x, y, data, hazard = FALSE, ..., showLegend = TRUE) {
-    ## check args
-    assert_logical(showLegend)
+  def = function(
+    x,
+    y,
+    data,
+    hazard = FALSE,
+    ...,
+    showLegend = TRUE,
+    statistic = c("mean", "median"),
+    style = c("line", "ribbon"),
+    ribbon_colour = "blue",
+    level = 0.95
+  ) {
     assert_logical(hazard)
-
-    ## call the superclass method, to get the toxicity plot
-    plot1 <- callNextMethod(x, y, data, showLegend = showLegend, ...)
-
-    ## get the fit
-    fitData <- fitPEM(
+    statistic <- match.arg(statistic)
+    plot1 <- callNextMethod(
       x,
-      model = y,
-      data = data,
-      quantiles = c(0.025, 0.975),
-      middle = mean,
+      y,
+      data,
+      showLegend = showLegend,
+      statistic = statistic,
+      style = style,
+      ribbon_colour = ribbon_colour,
+      level = level,
+      ...
+    )
+    plotData <- fitPEM(
+      x,
+      y,
+      data,
+      quantiles = h_sample_intervals(level),
+      middle = match.fun(statistic),
       hazard = hazard
     )
-
-    ## make the plot
-    Tpoints <- seq(0, data@Tmax, length = y@npiece + 1)
-    plotData <-
-      with(
-        fitData,
-        data.frame(
-          x = rep(Tpoints, 3),
-          y = c(middle, lower, upper) * 100,
-          group = rep(c("mean", "lower", "upper"), each = nrow(fitData)),
-          Type = factor(
-            c(
-              rep(
-                "Estimate",
-                nrow(fitData)
-              ),
-              rep(
-                "95% Credible Interval",
-                nrow(fitData) * 2
-              )
-            ),
-            levels = c(
-              "Estimate",
-              "95% Credible Interval"
-            )
-          )
-        )
-      )
-    plot2 <- plotData %>%
-      ggplot() +
-      geom_step(
-        aes(
-          x = x,
-          y = y,
-          group = group,
-          linetype = Type
-        ),
-        colour = I("blue")
-      ) +
+    names(plotData)[1L] <- "dose"
+    plot2 <- h_sample_plot(
+      plotData,
+      level,
+      style,
+      ribbon_colour,
+      showLegend,
+      multiplier = 100,
+      step = TRUE
+    ) +
       labs(
         x = "Time",
         y = if (hazard) "Hazard rate*100" else "Probability of DLT [%]"
-      ) +
-      coord_cartesian(
-        ylim = if (hazard) range(plotData$y) else c(0, 100)
       )
-
+    if (!hazard) {
+      plot2 <- plot2 + coord_cartesian(ylim = c(0, 100))
+    }
     gridExtra::arrangeGrob(plot1, plot2, ncol = 2)
   }
 )
