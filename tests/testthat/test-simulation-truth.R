@@ -165,3 +165,51 @@ test_that("tidy GeneralSimulations omits truth metadata consistently", {
   attr(sims, "truth") <- NULL
   expect_identical(tidy(sims), expected)
 })
+
+test_that("shared truth arguments survive simulation and serialization", {
+  truth <- function(dose, shift) plogis(dose / 100 + shift)
+  sims <- simulate(
+    .DefaultRuleDesign(),
+    nsim = 2L,
+    seed = 123,
+    truth = truth,
+    args = data.frame(shift = c(-2, -2))
+  )
+  sims <- unserialize(serialize(sims, NULL))
+  reference <- function(dose) truth(dose, shift = -2)
+  expect_equal(get_simulation_truth(sims)(c(5, 10)), reference(c(5, 10)))
+  expect_equal(summary(sims), summary(sims, truth = reference))
+  expect_s4_class(SimulationsSummaryList(A = sims), "SimulationsSummaryList")
+})
+
+test_that("trial-specific truth arguments retain their recycling order", {
+  truth <- function(dose, shift = 0) plogis(dose / 100 + shift)
+  sims <- simulate(
+    .DefaultRuleDesign(),
+    nsim = 3L,
+    seed = 123,
+    truth = truth,
+    args = data.frame(shift = c(-2, -1))
+  )
+  expect_equal(get_simulation_truth(sims, trial = 1)(5), truth(5, -2))
+  expect_equal(get_simulation_truth(sims, trial = 2)(5), truth(5, -1))
+  expect_equal(get_simulation_truth(sims, trial = 3)(5), truth(5, -2))
+  expect_error(get_simulation_truth(sims, trial = 4), "trial")
+  expect_error(summary(sims), "vary across trials")
+  expect_error(SimulationsSummaryList(A = sims), "vary across trials")
+  expect_s4_class(summary(sims, truth = truth), "GeneralSimulationsSummary")
+})
+
+test_that("stored truth supports two dose arguments and named arms", {
+  truth <- function(drug1, drug2, intercept) plogis(drug1 + drug2 + intercept)
+  stored <- h_store_simulation_truth(truth, data.frame(intercept = -4))
+  combo <- .DefaultComboSimulations()
+  combo@truth <- stored
+  expect_equal(get_simulation_truth(combo)(1, 2), truth(1, 2, -4))
+  hierarchical <- .DefaultHierarchicalSimulations()
+  hierarchical@truth <- list(combination = stored)
+  expect_equal(
+    get_simulation_truth(hierarchical)$combination(1, 2),
+    truth(1, 2, -4)
+  )
+})

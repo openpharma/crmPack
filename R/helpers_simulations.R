@@ -151,21 +151,71 @@ h_summarize_add_stats <- function(stats_list) {
 }
 
 
+#' Store the Arguments Used by Simulation Truth
+#'
+#' @param truth A toxicity function.
+#' @param args Argument rows recycled across trials.
+#' @param arg_names Names of arguments used by this function.
+#' @return The truth function with argument rows attached when supplied.
+#' @keywords internal
+#' @noRd
+h_store_simulation_truth <- function(truth, args, arg_names = names(args)) {
+  if (nrow(args) && length(arg_names)) {
+    attr(truth, "simulation_truth_args") <- lapply(
+      seq_len(nrow(args)),
+      function(i) {
+        as.list(args[i, , drop = FALSE])[arg_names]
+      }
+    )
+  }
+  truth
+}
+
+#' Bind Stored Truth Arguments
+#'
+#' @param truth A stored toxicity function.
+#' @param trial Trial index, or NULL to require a common truth.
+#' @param nsim Number of simulated trials.
+#' @return A function with the corresponding truth arguments bound.
+#' @keywords internal
+#' @noRd
+h_bind_simulation_truth <- function(truth, trial, nsim) {
+  rows <- attr(truth, "simulation_truth_args", exact = TRUE)
+  if (is.null(rows)) {
+    return(truth)
+  }
+  if (is.null(trial) && length(unique(head(rows, nsim))) > 1L) {
+    stop(
+      "Stored truth arguments vary across trials. Specify 'trial' in get_simulation_truth(), or supply an explicit common truth to summary().",
+      call. = FALSE
+    )
+  }
+  args <- rows[[if (is.null(trial)) 1L else (trial - 1L) %% length(rows) + 1L]]
+  force(truth)
+  function(...) do.call(truth, c(list(...), args))
+}
+
 #' Retrieve the Truth Stored on a Simulation Object
 #'
-#' Returns the toxicity truth supplied to `simulate()`. For hierarchical
-#' simulations, this can be a named list with one function per arm.
+#' Returns the toxicity truth supplied to `simulate()`, with its simulation
+#' arguments bound. For hierarchical simulations, this can be a named list with
+#' one function per arm. When the arguments vary across trials, use `trial` to
+#' retrieve a particular trial's truth. Default summaries and reporting
+#' collections require a common truth across trials. For summaries, you can
+#' also supply an explicit common reference curve.
 #' Objects without a stored truth, including objects saved with older package
 #' versions, cause an error; supply truth explicitly when summarizing these objects.
 #'
 #' @param object a [`GeneralSimulations`], [`ComboSimulations`], or
 #'   [`HierarchicalSimulations`] object.
+#' @param trial Optional one-based trial index. By default, all trials must
+#'   share the same truth arguments.
 #' @return The stored truth function or named list of arm-specific functions.
 #' @examples
 #' sims <- GeneralSimulations(list(), numeric(), seed = 1L, truth = plogis)
 #' get_simulation_truth(sims)(c(0, 1))
 #' @export
-get_simulation_truth <- function(object) {
+get_simulation_truth <- function(object, trial = NULL) {
   assert_multi_class(
     object,
     c("GeneralSimulations", "ComboSimulations", "HierarchicalSimulations")
@@ -176,5 +226,13 @@ get_simulation_truth <- function(object) {
       "No truth is stored on this simulation object. Supply the truth explicitly to summary()."
     )
   }
-  truth
+  nsim <- length(object@data)
+  if (!is.null(trial)) {
+    assert_int(trial, lower = 1L, upper = nsim)
+  }
+  if (is.list(truth)) {
+    lapply(truth, h_bind_simulation_truth, trial = trial, nsim = nsim)
+  } else {
+    h_bind_simulation_truth(truth, trial, nsim)
+  }
 }

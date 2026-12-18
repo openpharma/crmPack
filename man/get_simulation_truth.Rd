@@ -4,18 +4,25 @@
 \alias{get_simulation_truth}
 \title{Retrieve the Truth Stored on a Simulation Object}
 \usage{
-get_simulation_truth(object)
+get_simulation_truth(object, trial = NULL)
 }
 \arguments{
 \item{object}{a \code{\link{GeneralSimulations}}, \code{\link{ComboSimulations}}, or
 \code{\link{HierarchicalSimulations}} object.}
+
+\item{trial}{Optional one-based trial index. By default, all trials must
+share the same truth arguments.}
 }
 \value{
 The stored truth function or named list of arm-specific functions.
 }
 \description{
-Returns the toxicity truth supplied to \code{simulate()}. For hierarchical
-simulations, this can be a named list with one function per arm.
+Returns the toxicity truth supplied to \code{simulate()}, with its simulation
+arguments bound. For hierarchical simulations, this can be a named list with
+one function per arm. When the arguments vary across trials, use \code{trial} to
+retrieve a particular trial's truth. Default summaries and reporting
+collections require a common truth across trials. For summaries, you can
+also supply an explicit common reference curve.
 Objects without a stored truth, including objects saved with older package
 versions, cause an error; supply truth explicitly when summarizing these objects.
 }

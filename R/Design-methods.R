@@ -309,7 +309,7 @@ setMethod(
       additional_stats = simulations_output$additional_stats,
       overdose_prob = as.numeric(sapply(result_list, "[[", "overdose_prob")),
       seed = rng_state,
-      truth = truth
+      truth = h_store_simulation_truth(truth, args)
     )
   }
 )
@@ -552,7 +552,7 @@ setMethod(
       stop_reasons = stop_reasons,
       additional_stats = additional_stats,
       seed = rng_state,
-      truth = truth
+      truth = h_store_simulation_truth(truth, args)
     )
   }
 )
@@ -664,7 +664,7 @@ setMethod(
       data = data_list,
       doses = recommended_doses,
       seed = rng_state,
-      truth = truth
+      truth = h_store_simulation_truth(truth, args)
     )
   }
 )
@@ -1011,7 +1011,7 @@ setMethod(
       additional_stats = additional_stats,
       overdose_prob = as.numeric(sapply(result_list, "[[", "overdose_prob")),
       seed = rng_state,
-      truth = trueTox
+      truth = h_store_simulation_truth(trueTox, args, tox_arg_names)
     )
   }
 )
@@ -1300,7 +1300,7 @@ setMethod(
       stop_reasons = stop_reasons,
       stop_report = stop_report,
       seed = rng_state,
-      truth = truth
+      truth = h_store_simulation_truth(truth, args)
     )
   }
 )
@@ -1587,7 +1587,7 @@ setMethod(
       stop_reasons = stop_reasons,
       stop_report = stop_report,
       seed = rng_state,
-      truth = truth
+      truth = h_store_simulation_truth(truth, args)
     )
   }
 )
@@ -2019,7 +2019,7 @@ setMethod(
       stop_reasons = stop_reasons,
       stop_report = stop_report,
       seed = rng_state,
-      truth = trueDLE
+      truth = h_store_simulation_truth(trueDLE, args, dle_arg_names)
     )
   }
 )
@@ -2500,7 +2500,7 @@ h_simulate_flexi <- function(
     stop_reasons = stop_reasons,
     stop_report = stop_report,
     seed = rng_state,
-    truth = trueDLE
+    truth = h_store_simulation_truth(trueDLE, args)
   )
 }
 
@@ -2980,7 +2980,7 @@ h_simulate_nonflexi <- function(
     stop_reasons = stop_reasons,
     stop_report = stop_report,
     seed = rng_state,
-    truth = trueDLE
+    truth = h_store_simulation_truth(trueDLE, args, dle_arg_names)
   )
 }
 
@@ -3786,7 +3786,7 @@ setMethod(
       additional_stats = additional_stats,
       overdose_prob = overdose_prob,
       seed = rng_state,
-      truth = truthTox
+      truth = h_store_simulation_truth(truthTox, args)
     )
   }
 )
@@ -4083,7 +4083,10 @@ setMethod(
           additional_stats = additional_stats,
           overdose_prob = overdose_prob,
           seed = rng_state,
-          truth = if (arm_name == "mono") truth else combo_truth
+          truth = h_store_simulation_truth(
+            if (arm_name == "mono") truth else combo_truth,
+            args
+          )
         )
       }),
       names(result_list)

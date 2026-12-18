@@ -815,7 +815,7 @@ setMethod(
       stop_reasons = lapply(result_list, "[[", "stop"),
       additional_stats = lapply(result_list, "[[", "additional_stats"),
       seed = rng_state,
-      truth = truth
+      truth = lapply(truth, h_store_simulation_truth, args = args)
     )
   }
 )
