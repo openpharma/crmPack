@@ -128,6 +128,7 @@ setMethod(
 #' @param ... Unused.
 #' @return A `tbl_SimulationsSummaryList` with scenario, statistic, label,
 #'   numeric value, and formatted value columns.
+#' @rdname tidy
 #' @export
 setMethod("tidy", "SimulationsSummaryList", function(x, ...) {
   result <- report_oc_overview(x, stats = c("n_pat_mean", "n_dlt_mean"))
