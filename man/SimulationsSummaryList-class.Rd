@@ -15,10 +15,11 @@ SimulationsSummaryList(..., target = c(0.2, 0.35), stop_categories = NULL)
 \item{target}{Shared target toxicity probability or increasing length-two interval.
 See \code{\link[=report_mtd_classification]{report_mtd_classification()}} for scalar-target classification.}
 
-\item{stop_categories}{Named list mapping categories to report labels, shared
+\item{stop_categories}{Named list mapping categories to report labels or
+one-based stop-report column positions, shared
 across scenarios. \code{NULL} keeps provided report labels, falling back to
 class-based defaults only when no labels are available. Explicit mappings
-must reference labels present in every scenario.}
+must reference labels or positions present in every scenario.}
 }
 \value{
 A \code{SimulationsSummaryList} object.

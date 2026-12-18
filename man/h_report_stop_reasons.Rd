@@ -9,7 +9,7 @@ h_report_stop_reasons(report, categories = NULL)
 \arguments{
 \item{report}{Matrix of stopping outcomes.}
 
-\item{categories}{Optional named list mapping categories to labels.}
+\item{categories}{Optional named list mapping categories to labels or positions.}
 }
 \value{
 A tibble of rule or category activation percentages.

@@ -47,9 +47,9 @@ test_that("summary collections resolve labels independently for each scenario", 
   expect_equal(x@stop_categories$Labeled, list())
   expect_equal(x@stop_categories$Partial, list())
   defaults <- list(
-    Toxicity = rep("StoppingLowestDoseHSRBeta", 2),
-    `Max patients` = "StoppingMinPatients",
-    Other = "StoppingTDCIRatio"
+    Toxicity = 1:2,
+    `Max patients` = 3L,
+    Other = 4L
   )
   expect_equal(x@stop_categories$Unlabeled, defaults)
   expect_equal(x@stop_categories$Missing, defaults)
@@ -199,15 +199,14 @@ test_that("duration uses recorded units and absent derived values remain unavail
   )
 })
 
-test_that("legacy or unlabeled reports do not imply zero stopping percentages", {
+test_that("unlabeled rules can be grouped when their classes are known", {
   sims <- oc_test_sims()
   colnames(sims@stop_report)[1:2] <- NA_character_
   x <- SimulationsSummaryList(A = sims)
-  expect_true(is.na(oc_stat_registry(x)$prop_stop_tox$fun(
-    sims,
-    x@summaries$A,
-    "A"
-  )))
+  expect_equal(
+    oc_stat_registry(x)$prop_stop_tox$fun(sims, x@summaries$A, "A"),
+    200 / 3
+  )
   expect_equal(
     h_calc_report_label_percentage(oc_test_sims()@stop_report),
     c(unsafe = 200 / 3, unsafe2 = 100 / 3, size = 200 / 3, precision = 100 / 3)

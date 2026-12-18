@@ -194,3 +194,38 @@ test_that("scalar MTD classifications agree with cached summaries", {
     )
   }
 })
+
+test_that("repeated stop labels retain positional rule identity", {
+  sims <- oc_test_sims()
+  report <- cbind(
+    Repeated = c(FALSE, FALSE, FALSE),
+    Repeated = c(TRUE, FALSE, TRUE)
+  )
+  attr(report, "stopping_classes") <- c(
+    Repeated = "StoppingAny",
+    Repeated = "StoppingMinPatients"
+  )
+  sims@stop_report <- report
+
+  individual <- report_stop_reasons(sims, list())
+  expect_equal(individual$label, c("Repeated", "Repeated.1"))
+  expect_equal(individual$rule_class, c("StoppingAny", "StoppingMinPatients"))
+  expect_equal(individual$n, c(0, 2))
+
+  grouped <- report_stop_reasons(sims)
+  expect_equal(grouped$label, c("Max patients", "Other"))
+  expect_equal(grouped$n, c(2, 0))
+  expect_equal(
+    report_stop_reasons(sims, list(Combined = "Repeated"))$n,
+    2
+  )
+  expect_equal(
+    report_stop_reasons(sims, list(First = 1L))$n,
+    c(0, 2)
+  )
+  expect_error(report_stop_reasons(sims, list(Invalid = 3L)), "category")
+
+  x <- SimulationsSummaryList(A = sims)
+  out <- report_oc_overview(x, stats = "prop_stop_by_label")
+  expect_equal(unlist(out$value), c(0, 200 / 3))
+})

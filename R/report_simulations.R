@@ -17,7 +17,8 @@
 #'   target, every dose is overestimated and no recommendation is correct.
 #'   If all qualify, the highest grid dose is correct.
 #' @param stop_categories Optional named list mapping category names to stopping
-#'   rule report labels. Categories count trials where any mapped rule fired,
+#'   rule report labels or one-based column positions. A label matches every
+#'   column with that label. Categories count trials where any mapped rule fired,
 #'   rather than adding percentages. Unmapped labels remain as individual rows.
 #'   With `NULL`, use class-based PMDA-style defaults: `Toxicity` for
 #'   `StoppingLowestDoseHSRBeta`, `Max patients` for `StoppingMinPatients` and
@@ -28,7 +29,8 @@
 #'   fallback labels. `list()` requests individual rules. These are rule activations,
 #'   not mutually exclusive causes of termination; minimum-size rules may also
 #'   be gates inside composite rules.
-#'   Set stopping rules' `report_label`s to obtain readable output.
+#'   Set stopping rules' `report_label`s to obtain readable output. Repeated
+#'   individual labels receive unique display names in column order.
 #'
 #' @return A tibble, depending on the accessor called:
 #'
@@ -264,7 +266,7 @@ report_stop_reasons <- function(sims, stop_categories = NULL) {
 
 #' Summarize Stopping Outcomes
 #' @param report Matrix of stopping outcomes.
-#' @param categories Optional named list mapping categories to labels.
+#' @param categories Optional named list mapping categories to labels or positions.
 #' @return A tibble of rule or category activation percentages.
 #' @keywords internal
 h_report_stop_reasons <- function(report, categories = NULL) {
@@ -272,27 +274,34 @@ h_report_stop_reasons <- function(report, categories = NULL) {
   keep <- which(!is.na(labels))
   labels <- labels[keep]
   classes <- attr(report, "stopping_classes")
-  if (any(!is.na(colnames(report)))) {
-    classes <- classes[colnames(report)]
-  }
-  groups <- as.list(keep)
-  names(groups) <- labels
+  groups <- stats::setNames(as.list(keep), labels)
   if (!is.null(categories)) {
     assert_list(categories, names = "unique")
     if (any(!nzchar(names(categories)))) {
       stop("Category names must be nonempty.")
     }
-    for (category in categories) {
+    mapped_groups <- lapply(categories, function(category) {
+      if (is.numeric(category)) {
+        assert_integerish(
+          category,
+          lower = 1L,
+          upper = ncol(report),
+          min.len = 1L,
+          any.missing = FALSE
+        )
+        return(unique(as.integer(category)))
+      }
       assert_character(category, min.len = 1L, any.missing = FALSE)
       if (!all(category %in% labels)) {
         stop("Unknown stop report label in stop_categories.")
       }
-    }
-    mapped <- unique(unlist(categories, use.names = FALSE))
-    groups <- c(
-      lapply(categories, function(x) keep[labels %in% x]),
-      groups[!labels %in% mapped]
-    )
+      keep[labels %in% category]
+    })
+    mapped <- unlist(mapped_groups, use.names = FALSE)
+    groups <- c(mapped_groups, groups[!keep %in% mapped])
+  }
+  if (length(groups)) {
+    names(groups) <- make.unique(names(groups))
   }
   n <- vapply(
     groups,
@@ -336,15 +345,11 @@ h_stop_report_labels <- function(report) {
 
 #' Resolve Default Stopping Categories from Rule Classes
 #' @param report Logical stop report matrix with optional class metadata.
-#' @return Named list mapping default categories to report labels.
+#' @return Named list mapping default categories to column positions.
 #' @keywords internal
 #' @noRd
 h_default_stop_categories <- function(report) {
-  classes <- attr(report, "stopping_classes")
-  labels <- h_stop_report_labels(report)
-  if (any(!is.na(colnames(report)))) {
-    classes <- classes[labels]
-  }
+  classes <- unname(attr(report, "stopping_classes"))
   # Explicitly enumerate bundled classes; unknown/custom classes stay unmapped.
   other <- c(
     "StoppingMissingDose",
@@ -366,13 +371,11 @@ h_default_stop_categories <- function(report) {
     "StoppingExternal"
   )
   groups <- list(
-    Toxicity = labels[!is.na(classes) & classes == "StoppingLowestDoseHSRBeta"],
-    `Max patients` = labels[
-      !is.na(classes) &
-        classes %in% c("StoppingMinPatients", "StoppingMinCohorts")
-    ],
-    Other = labels[!is.na(classes) & classes %in% other]
+    Toxicity = which(classes == "StoppingLowestDoseHSRBeta"),
+    `Max patients` = which(
+      classes %in% c("StoppingMinPatients", "StoppingMinCohorts")
+    ),
+    Other = which(classes %in% other)
   )
-  groups <- lapply(groups, function(x) x[!is.na(x)])
   groups[lengths(groups) > 0L]
 }

@@ -95,10 +95,11 @@ v_simulations_summary_list <- function(object) {
 #' @param ... Uniquely named simulation objects, or one named list of objects.
 #' @param target Shared target toxicity probability or increasing length-two interval.
 #'   See [report_mtd_classification()] for scalar-target classification.
-#' @param stop_categories Named list mapping categories to report labels, shared
+#' @param stop_categories Named list mapping categories to report labels or
+#'   one-based stop-report column positions, shared
 #'   across scenarios. `NULL` keeps provided report labels, falling back to
 #'   class-based defaults only when no labels are available. Explicit mappings
-#'   must reference labels present in every scenario.
+#'   must reference labels or positions present in every scenario.
 #' @return A `SimulationsSummaryList` object.
 #' @examples
 #' sims <- GeneralSimulations(

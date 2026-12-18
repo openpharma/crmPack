@@ -37,7 +37,8 @@ target, every dose is overestimated and no recommendation is correct.
 If all qualify, the highest grid dose is correct.}
 
 \item{stop_categories}{Optional named list mapping category names to stopping
-rule report labels. Categories count trials where any mapped rule fired,
+rule report labels or one-based column positions. A label matches every
+column with that label. Categories count trials where any mapped rule fired,
 rather than adding percentages. Unmapped labels remain as individual rows.
 With \code{NULL}, use class-based PMDA-style defaults: \code{Toxicity} for
 \code{StoppingLowestDoseHSRBeta}, \verb{Max patients} for \code{StoppingMinPatients} and
@@ -48,7 +49,8 @@ labels. When no report labels are available, rule class names are used as
 fallback labels. \code{list()} requests individual rules. These are rule activations,
 not mutually exclusive causes of termination; minimum-size rules may also
 be gates inside composite rules.
-Set stopping rules' \code{report_label}s to obtain readable output.}
+Set stopping rules' \code{report_label}s to obtain readable output. Repeated
+individual labels receive unique display names in column order.}
 }
 \value{
 A tibble, depending on the accessor called:
