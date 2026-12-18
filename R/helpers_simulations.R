@@ -186,7 +186,10 @@ h_bind_simulation_truth <- function(truth, trial, nsim) {
   }
   if (is.null(trial) && length(unique(head(rows, nsim))) > 1L) {
     stop(
-      "Stored truth arguments vary across trials. Specify 'trial' in get_simulation_truth(), or supply an explicit common truth to summary().",
+      paste(
+        "Stored truth arguments vary across trials. Specify 'trial'",
+        "in get_simulation_truth(), or supply an explicit common truth to summary()."
+      ),
       call. = FALSE
     )
   }
