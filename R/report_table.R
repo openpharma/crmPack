@@ -206,15 +206,21 @@ knit_print.report_tables <- function(x, ..., options = NULL) {
 
 #' Render a Single Reporting Table as Pipe Markdown for Knitr
 #' @param x A reporting object or classed reporting tibble.
+#' @param asis Whether to wrap the result for knitr.
 #' @param ... Arguments passed to [report_table()].
-#' @return Markdown wrapped in `knitr::asis_output()`.
+#' @return Markdown, optionally wrapped in `knitr::asis_output()`.
 #' @keywords internal
 #' @noRd
-h_knit_report_table <- function(x, ...) {
-  knitr::asis_output(paste(
-    report_table(x, format = "kable", ...),
-    collapse = "\n"
-  ))
+h_knit_report_table <- function(x, ..., asis = TRUE) {
+  assert_flag(asis)
+  result <- paste0(
+    paste(
+      report_table(x, format = "kable", ...),
+      collapse = "\n"
+    ),
+    "\n\n"
+  )
+  if (asis) knitr::asis_output(result) else result
 }
 
 
