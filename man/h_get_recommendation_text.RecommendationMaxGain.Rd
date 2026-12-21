@@ -4,13 +4,25 @@
 \alias{h_get_recommendation_text.RecommendationMaxGain}
 \title{Describe a dose recommendation from a \code{RecommendationMaxGain} Object}
 \usage{
-\method{h_get_recommendation_text}{RecommendationMaxGain}(x, unit, ...)
+\method{h_get_recommendation_text}{RecommendationMaxGain}(
+  x,
+  unit,
+  formatter = function(x, digits = 2, ...) {
+     ifelse(x == round(x), sprintf("\%.0f",
+    x), sprintf(paste0("\%.", digits, "f"), x))
+ },
+  ...
+)
 }
 \arguments{
 \item{x}{(\code{RecommendationMaxGain}) The \code{RecommendationMaxGain} object}
 
 \item{unit}{(\code{character}) a scalar character giving the units in which the dose
 is expressed}
+
+\item{formatter}{(\code{function}) a function used to format a vector of doses.  The
+default value prints integerish values as integers and reals to a specified
+number of decimal places.  Pass \code{digits} in \code{...} to control precision.}
 }
 \value{
 a character scalar containing a representation of the current dose

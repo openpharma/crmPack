@@ -36,12 +36,10 @@ NULL
 #' @param data (`Data` or `DataCombo`)\cr data that was used to generate the samples.
 #' @param ... additional arguments without method dispatch.
 #'
-#' @return A list with the next best dose recommendation  (element named `value`)
-#'   from the grid defined in `data`, and a plot depicting this recommendation
-#'   (element named `plot`). In case of multiple plots also an element
-#'   named `singlePlots` is included. The `singlePlots` is itself a list with
-#'   single plots. An additional list with elements describing the outcome
-#'   of the rule can be contained too.
+#' @return An object of class `Recommendation` (or one of its subclasses) with
+#' slots `value` (containing the recommended dose) and `details` (containing
+#' additional information about the recommended dose, whose contents varies
+#' between subclasses).
 #'
 #' @export
 #'
@@ -351,7 +349,10 @@ setMethod(
         Dose2 = all_dose_matrix[, 2L],
         Target = all_target_prob,
         Overdose = all_overdose_prob,
-        Eligible = !all_not_eligible
+        Eligible = c(
+          is_dose_eligible,
+          rep(FALSE, nrow(all_dose_matrix) - length(is_dose_eligible))
+        )
       )
     )
   }
@@ -1023,13 +1024,15 @@ setMethod(
 
     RecommendationMaxGain(
       value = c(
-        nb_doses_at_grid$next_dose_drt,
-        nb_doses_at_grid$next_dose_eot,
-        dose_mg
+        "Recommendation" = nb_doses_at_grid$next_dose,
+        "During trial" = nb_doses_at_grid$next_dose_drt,
+        "End of trial" = nb_doses_at_grid$next_dose_eot,
+        "Unrestricted" = dose_mg
       ),
       details = tibble::tibble(
-        EstimateType = c("During trial", "End of trial", "Max gain"),
-        TargetDose = c(dose_target_drt, dose_target_eot, dose_mg),
+        EstimateType = c("Recommendation", "During trial", "End of trial"),
+        TargetToxicity = c(NA, prob_target_drt, prob_target_eot),
+        TargetDose = c(nb_doses_at_grid$next_dose, dose_target_drt, dose_target_eot),
         LowerCI = c(NA, ci$ci_dose_target[1], ci$ci_dose_mg[1]),
         UpperCI = c(NA, ci$ci_dose_target[2], ci$ci_dose_mg[2]),
         CIRatio = c(NA, ci$ci_ratio_dose_target, ci$ci_ratio_dose_mg)
@@ -1179,7 +1182,7 @@ setMethod(
     cir_dose_mg <- ci_dose_mg[2] / ci_dose_mg[1]
 
     ci_dose_target_eot <- as.numeric(quantile(
-      dose_target_eot,
+      dose_target_eot_samples,
       probs = c(0.025, 0.975)
     ))
     cir_dose_target_eot <- ci_dose_target_eot[2] / ci_dose_target_eot[1]

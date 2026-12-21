@@ -157,7 +157,7 @@ RecommendationDetails <- function(
     details = tibble::tibble(),
     ...
 ) {
-  Recommendation(value = value, ...)
+  RecommendationDetails(value = value, details = details, ...)
 }
 
 # RecommendationTD ----
@@ -263,13 +263,14 @@ RecommendationMaxGain <- function(
 #' @export
 .DefaultRecommendationMaxGain <- function() {
   RecommendationMaxGain(
-    value = c(25, NA, 125),
+    value = c(75, 75, 94.94197),
     details = tibble::tibble(
-      EstimateType = c("During trial", "End of trial", "Max gain"),
-      TargetDose = c(30.5, 19.3, 36.2),
-      LowerCI = c(NA, 19.3, 19.3),
-      UpperCI = c(NA, 36.2, 219),
-      CIRatio = c(NA, 1, 6.05)
+      EstimateType = c("Recommendation", "During trial", "End of trial"),
+      TargetToxicity = c(NA, 0.35, 0.3),
+      TargetDose = c(75, 99.8, 24.3),
+      LowerCI = c(NA, 24.3, 16.8),
+      UpperCI = c(NA, 273, 537),
+      CIRatio = c(NA, 11.2, 32.0)
     )
   )
 }

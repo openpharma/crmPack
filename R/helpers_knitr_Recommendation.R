@@ -46,9 +46,6 @@ knit_print.Recommendation <- function(
   rv
 }
 
-# Delete after running devtools::document()
-registerS3method("knit_print", "Recommendation", knit_print.Recommendation)
-
 # RecommendationProbs ----
 
 #' Render a `RecommendationProbs` Object
@@ -101,9 +98,6 @@ knit_print.RecommendationProbs <- function(
   rv
 }
 
-# Delete after running devtools::document()
-registerS3method("knit_print", "RecommendationProbs", knit_print.RecommendationProbs)
-
 # RecommendationThreePlusThree ----
 
 #' Render a `RecommendationThreePlusThree` Object
@@ -152,13 +146,6 @@ knit_print.RecommendationThreePlusThree <- function(
   }
   rv
 }
-
-# Delete after running devtools::document()
-registerS3method(
-  "knit_print",
-  "RecommendationThreePlusThree",
-  knit_print.RecommendationThreePlusThree
-)
 
 #' Internal Helper Method to Describe a Dose Recommendation
 #'
@@ -236,26 +223,48 @@ h_get_recommendation_text.RecommendationTD <- function(x, unit, ...) {
 #' @param x (`RecommendationMaxGain`) The `RecommendationMaxGain` object
 #' @param unit (`character`) a scalar character giving the units in which the dose
 #' is expressed
+#' @param formatter (`function`) a function used to format a vector of doses.  The
+#' default value prints integerish values as integers and reals to a specified
+#' number of decimal places.  Pass `digits` in `...` to control precision.
 #'
 #' @returns a character scalar containing a representation of the current dose
 #' recommendation
 #' @keywords internal
 #' @export
-h_get_recommendation_text.RecommendationMaxGain <- function(x, unit, ...) {
+h_get_recommendation_text.RecommendationMaxGain <- function(
+    x,
+    unit,
+    formatter = function(x, digits = 2, ...) {
+      ifelse(
+        x == round(x),
+        sprintf("%.0f", x),
+        sprintf(paste0("%.", digits, "f"), x)
+      )
+    },
+    ...
+) {
+
+  if (!("digits" %in% names(list(...)))) {
+    digits <- 2
+  }
   paste0(
+    # "* * Digits is ", digits, " * * \n\n",
     "The recommended dose for the next cohort is ",
-    x@value[1],
+    formatter(x@value[1], ...),
     ifelse(stringr::str_length(unit) > 0, " ", ""),
     unit,
     ", current estimate of the MTD is ",
-    x@value[2],
+    formatter(x@value[2], ...),
     ifelse(stringr::str_length(unit) > 0, " ", ""),
     unit,
     " and the dose which, if used in the next cohort, maximises the information gain is ",
-    x@value[3],
+    formatter(x@value[3], ...),
     ifelse(stringr::str_length(unit) > 0, " ", ""),
     unit,
-    ".\n\n"
+    ".  In all cases, the dose indicated is the element of the dose grid that is ",
+    "closest to the exact dose with the corresponding characteristic.  The ",
+    "exact doses are given in the table below.",
+    "\n\n"
   )
 }
 
@@ -268,28 +277,6 @@ h_get_recommendation_text.RecommendationMaxGain <- function(x, unit, ...) {
 #' @keywords internal
 h_get_table_intro <- function(x, ...) {
   UseMethod("h_get_table_intro")
-}
-
-#' Obtain the Introductory Text for a Details Table in a `RecommendationDetails` Object
-#'
-#' @param x (`RecommendationDetails`) The `RecommendationDetails` object
-#' @param ... Not used at present
-#'
-#' @returns a character scalar containing the introductory Markdown
-#' @keywords internal
-h_get_table_intro.RecommendationDetails <- function(x, ...) {
-  "Default introduction text.\n\n"
-}
-
-#' Obtain the Introductory Text for a Details Table in a `RecommendationDetails` Object
-#'
-#' @param x (`RecommendationDetails`) The `RecommendationDetails` object
-#' @param ... Not used at present
-#'
-#' @returns a character scalar containing the introductory Markdown
-#' @keywords internal
-h_get_table_intro.RecommendationDetails <- function(x, ...) {
-  "Default introduction text.\n\n"
 }
 
 #' Obtain the Introductory Text for a Details Table in a `RecommendationDetails` Object
@@ -541,10 +528,126 @@ knit_print.RecommendationDetails <- function(
   rv
 }
 
-# Delete after running devtools::document()
-registerS3method(
-  "knit_print",
-  "RecommendationDetails",
-  knit_print.RecommendationDetails
-)
+# RecommendationTD ----
 
+#' Render a `RecommendationTD` Object
+#'
+#' @description `r lifecycle::badge("experimental")`
+#' @param x (`RecommendationTD`)\cr The object to knit_print.
+#' @param asis (`flag`)\cr Should the return value be wrapped in a call to `knitr::asis_output`?
+#' @param caption (`character`)\cr The caption for the table.
+#' @param unit (`character`)\cr The dose unit.
+#' @param ... Not used at present
+#'
+#' @return The markdown representation of the object, as a character string
+#' @seealso [`knit_print`] for more details.
+#'
+#' @export
+#' @method knit_print RecommendationTD
+#' @rdname knit_print
+knit_print.RecommendationTD <- function(
+    x,
+    ...,
+    asis = TRUE,
+    unit = "",
+    caption = h_get_table_caption(x)
+) {
+  assert_flag(asis)
+  assert_character(caption, len = 1, any.missing = FALSE)
+  assert_character(unit, len = 1, any.missing = FALSE)
+
+  param <- h_kable_param_default(
+    list(...),
+    caption = caption
+  )
+  if (stringr::str_length(unit) > 0) {
+    tbl <- x@details %>%
+      dplyr::mutate(
+        dplyr::across(-EstimateType, \(x) paste0(x, " ", unit))
+      )
+  } else {
+    tbl <- x@details
+  }
+  param[["x"]] <- tbl
+  rv <- paste0(
+    h_get_recommendation_text(x, unit),
+    h_get_table_intro(x),
+    paste0(do.call(knitr::kable, param), collapse = "\n"),
+    "\n\n"
+  )
+
+  if (asis) {
+    rv <- knitr::asis_output(rv)
+  }
+  rv
+}
+
+# RecommendationMaxGain ----
+
+#' Render a `RecommendationMaxGain` Object
+#'
+#' @description `r lifecycle::badge("experimental")`
+#' @param x (`RecommendationMaxGain`)\cr The object to knit_print.
+#' @param asis (`flag`)\cr Should the return value be wrapped in a call to `knitr::asis_output`?
+#' @param caption (`character`)\cr The caption for the table.
+#' @param unit (`character`)\cr The dose unit.
+#' @param formatter (`function`) a function used to format a vector of doses.  The
+#' default value prints integerish values as integers and reals to a specified
+#' number of decimal places.  Pass `digits` in `...` to control precision.
+#' @param ... Not used at present
+#'
+#' @return The markdown representation of the object, as a character string
+#' @seealso [`knit_print`] for more details.
+#'
+#' @export
+#' @method knit_print RecommendationMaxGain
+#' @rdname knit_print
+knit_print.RecommendationMaxGain <- function(
+    x,
+    ...,
+    asis = TRUE,
+    unit = "",
+    formatter = function(x, ...) {
+      if (!("digits" %in% names(list(...)))) {
+        digits <- 2
+      }
+      ifelse(
+        x == round(x),
+        sprintf("%.0f", x),
+        sprintf(paste0("%.", digits, "f"), x)
+      )
+    },
+    caption = h_get_table_caption(x)
+) {
+  assert_flag(asis)
+  assert_character(caption, len = 1, any.missing = FALSE)
+  assert_character(unit, len = 1, any.missing = FALSE)
+
+  param <- h_kable_param_default(
+    list(...),
+    caption = caption
+  )
+  if (stringr::str_length(unit) > 0) {
+    tbl <- x@details %>%
+      dplyr::mutate(
+        dplyr::across(
+          c(-EstimateType, -TargetToxicity),
+          \(x) dplyr::if_else(is.na(x), " ", paste0(formatter(x, ...), " ", unit))
+        )
+      )
+  } else {
+    tbl <- x@details
+  }
+  param[["x"]] <- tbl
+  rv <- paste0(
+    h_get_recommendation_text(x, unit = unit, formatter = formatter, ...),
+    h_get_table_intro(x),
+    paste0(do.call(knitr::kable, param), collapse = "\n"),
+    "\n\n"
+  )
+
+  if (asis) {
+    rv <- knitr::asis_output(rv)
+  }
+  rv
+}

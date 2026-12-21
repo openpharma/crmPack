@@ -153,19 +153,21 @@ test_that("RecommendationMaxGain works as expected", {
       value = c(75, 125, 75),
       details = tibble::tibble(
         EstimateType = c("During trial", "End of trial", "Max gain"),
+        TargetToxicity = c(NA, 0.40, 0.35),
         TargetDose = c(30.5, 19.3, 36.2),
         BadCol = c(NA, 19.3, 19.3),
         UpperCI = c(NA, 36.2, 219),
         CIRatio = c(NA, 1, 6.05)
       )
     ),
-    "details must be a tibble with columns EstimateType, TargetDose, LowerCI, UpperCI and CIRatio"
+    "details must be a tibble with columns EstimateType, TargetDose, TargetToxicity, LowerCI, UpperCI and CIRatio"
   )
   testthat::expect_error(
     RecommendationMaxGain(
       value = 75,
       details = tibble::tibble(
         EstimateType = c("During trial", "End of trial", "Max gain"),
+        TargetToxicity = c(NA, 0.40, 0.35),
         TargetDose = c(30.5, 19.3, 36.2),
         LowerCI = c(NA, 19.3, 19.3),
         UpperCI = c(NA, 36.2, 219),

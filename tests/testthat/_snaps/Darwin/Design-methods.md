@@ -1,35 +1,3 @@
-# simulate produces consistent results with placebo data
-
-    Code
-      result
-    Output
-      An object of class 'Simulations' containing 1 simulated trials.
-      Please use 'summary()' to obtain more information.
-
-# simulate produces consistent results with sentinel patients
-
-    Code
-      result
-    Output
-      An object of class 'Simulations' containing 1 simulated trials.
-      Please use 'summary()' to obtain more information.
-
-# Test if simulate generate the expected output.
-
-    Code
-      sim
-    Output
-      An object of class 'Simulations' containing 1 simulated trials.
-      Please use 'summary()' to obtain more information.
-
-# Backfilling works in a simple design
-
-    Code
-      result
-    Output
-      An object of class 'Simulations' containing 10 simulated trials.
-      Please use 'summary()' to obtain more information.
-
 # NextBestInfTheory produces consistent results for empty data
 
     Code

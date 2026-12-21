@@ -126,26 +126,6 @@ v_recommendationdetails <- function(object) {
 #' Validation Helpers for Recommendation Objects
 #'
 #' @describeIn v_recommendation validates that the tibble in the `details` slot
-#' has columns named `Time`, `TargetDose`, `LowerCI`, `UpperCi` and `CIRatio`,
-#' the last three of which have `NULL`s in the first row and positive values in
-#' the second.  The tibble should contain only two rows.
-v_recommendationtd <- function(object) {
-  v <- Validate()
-
-  v$check(
-    test_set_equal(names(object@pdetails), c("Time", "TargetDose", "LowerCI", "UpperCI", "CIRatio")),
-    "incorrect column names"
-  )
-  v$check(
-    test_true(details %>% nrow() == 2),
-    "details must be a tibble with two rows"
-  )
-  v$result()
-}
-
-#' Validation Helpers for Recommendation Objects
-#'
-#' @describeIn v_recommendation validates that the tibble in the `details` slot
 #' has columns named `EstimateType`, `TargetDose`, `LowerCI`, `UpperCI` and `CIRatio`,
 #' the last three of which have `NULL`s in the first row and positive values in
 #' the second.  The tibble should contain only two rows.
@@ -153,8 +133,11 @@ v_recommendationmaxgain <- function(object) {
   v <- Validate()
 
   v$check(
-    test_set_equal(names(object@details), c("EstimateType", "TargetDose", "LowerCI", "UpperCI", "CIRatio")),
-    "details must be a tibble with columns EstimateType, TargetDose, LowerCI, UpperCI and CIRatio"
+    test_set_equal(
+      names(object@details),
+      c("EstimateType", "TargetToxicity", "TargetDose", "LowerCI", "UpperCI", "CIRatio")
+    ),
+    "details must be a tibble with columns EstimateType, TargetDose, TargetToxicity, LowerCI, UpperCI and CIRatio"
   )
   v$check(
     test_true(object@details %>% nrow() == 3),

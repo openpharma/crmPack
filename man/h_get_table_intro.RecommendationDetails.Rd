@@ -5,10 +5,6 @@
 \title{Obtain the Introductory Text for a Details Table in a \code{RecommendationDetails} Object}
 \usage{
 \method{h_get_table_intro}{RecommendationDetails}(x, ...)
-
-\method{h_get_table_intro}{RecommendationDetails}(x, ...)
-
-\method{h_get_table_intro}{RecommendationDetails}(x, ...)
 }
 \arguments{
 \item{x}{(\code{RecommendationDetails}) The \code{RecommendationDetails} object}
@@ -17,16 +13,8 @@
 }
 \value{
 a character scalar containing the introductory Markdown
-
-a character scalar containing the introductory Markdown
-
-a character scalar containing the introductory Markdown
 }
 \description{
-Obtain the Introductory Text for a Details Table in a \code{RecommendationDetails} Object
-
-Obtain the Introductory Text for a Details Table in a \code{RecommendationDetails} Object
-
 Obtain the Introductory Text for a Details Table in a \code{RecommendationDetails} Object
 }
 \keyword{internal}

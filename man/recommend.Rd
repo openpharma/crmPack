@@ -122,12 +122,10 @@ this method.}
 given \code{data}.}
 }
 \value{
-A list with the next best dose recommendation  (element named \code{value})
-from the grid defined in \code{data}, and a plot depicting this recommendation
-(element named \code{plot}). In case of multiple plots also an element
-named \code{singlePlots} is included. The \code{singlePlots} is itself a list with
-single plots. An additional list with elements describing the outcome
-of the rule can be contained too.
+An object of class \code{Recommendation} (or one of its subclasses) with
+slots \code{value} (containing the recommended dose) and \code{details} (containing
+additional information about the recommended dose, whose contents varies
+between subclasses).
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}

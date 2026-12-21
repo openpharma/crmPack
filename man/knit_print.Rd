@@ -86,6 +86,8 @@
 \alias{knit_print.RecommendationProbs}
 \alias{knit_print.RecommendationThreePlusThree}
 \alias{knit_print.RecommendationDetails}
+\alias{knit_print.RecommendationTD}
+\alias{knit_print.RecommendationMaxGain}
 \alias{knit_print.RecruitmentUnlimited}
 \alias{knit_print.RecruitmentRatio}
 \alias{knit_print.SafetyWindow}
@@ -439,6 +441,24 @@
 
 \method{knit_print}{RecommendationDetails}(x, ..., asis = TRUE, unit = "", caption = h_get_table_caption(x))
 
+\method{knit_print}{RecommendationTD}(x, ..., asis = TRUE, unit = "", caption = h_get_table_caption(x))
+
+\method{knit_print}{RecommendationMaxGain}(
+  x,
+  ...,
+  asis = TRUE,
+  unit = "",
+  formatter = function(x, ...) {
+     if (!("digits" \%in\% names(list(...)))) {
+        
+    digits <- 2
+     }
+     ifelse(x == round(x), sprintf("\%.0f", x),
+    sprintf(paste0("\%.", digits, "f"), x))
+ },
+  caption = h_get_table_caption(x)
+)
+
 \method{knit_print}{RecruitmentUnlimited}(x, ..., asis = TRUE)
 
 \method{knit_print}{RecruitmentRatio}(x, ..., asis = TRUE)
@@ -567,7 +587,7 @@
 \method{knit_print}{StoppingMissingDose}(x, ..., asis = TRUE)
 }
 \arguments{
-\item{x}{(\code{RecommendationDetails})\cr The object to knit_print.}
+\item{x}{(\code{RecommendationMaxGain})\cr The object to knit_print.}
 
 \item{...}{Not used at present}
 
@@ -636,6 +656,10 @@ the rendered stopping rule list.}
 
 \item{caption}{(\code{character})\cr The caption for the table.}
 
+\item{formatter}{(\code{function}) a function used to format a vector of doses.  The
+default value prints integerish values as integers and reals to a specified
+number of decimal places.  Pass \code{digits} in \code{...} to control precision.}
+
 \item{time_unit}{(\code{character})\cr the word used to describe units of time.
 See Usage Notes below.}
 
@@ -657,6 +681,10 @@ a character string that represents the object in markdown.
 A character string containing a LaTeX rendition of the object.
 
 a character string that represents the object in markdown.
+
+The markdown representation of the object, as a character string
+
+The markdown representation of the object, as a character string
 
 The markdown representation of the object, as a character string
 
@@ -816,6 +844,10 @@ all design classes, not just those that are direct descendants of \code{Design}.
 
 We provide additional utility functions to allow human-friendly rendition of
 crmPack objects in Markdown and Quarto files
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 
