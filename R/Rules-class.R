@@ -1508,8 +1508,13 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
 #' `u >= Tmax`. Pending DLT-free patients determine the current dose but do not
 #' enter either count. With no evaluable outcomes this rule is unrestricted;
 #' enforce minimum follow-up and enrollment requirements separately.
-#' Ordinal, grouped-arm, and combination data are not supported.
+#' For [DataOrdinal()], explicitly select DLT category names with
+#' `dlt_categories`; all recorded outcomes enter the denominator. There is no
+#' backfill metadata in this class, so `include_backfill` has no effect.
+#' Grouped-arm and combination data are not supported.
 #'
+#' @slot dlt_categories (`character`)\cr category names counted as DLTs for
+#'   ordinal data. Empty for other data classes.
 #' @slot escalation_threshold (`number`)\cr threshold in `(0, 1]` at which
 #'   escalation above a checked dose is prohibited.
 #' @slot maintenance_threshold (`numeric`)\cr threshold in
@@ -1530,13 +1535,15 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
     escalation_threshold = "numeric",
     maintenance_threshold = "numeric",
     check_lower_doses = "logical",
-    include_backfill = "logical"
+    include_backfill = "logical",
+    dlt_categories = "character"
   ),
   prototype = prototype(
     escalation_threshold = 1 / 3,
     maintenance_threshold = numeric(),
     check_lower_doses = FALSE,
-    include_backfill = TRUE
+    include_backfill = TRUE,
+    dlt_categories = character()
   ),
   contains = "Increments",
   validity = v_increments_dlt_rate
@@ -1550,14 +1557,23 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
 #'   Use `NULL` (default) to disable forced de-escalation.
 #' @param check_lower_doses (`flag`)\cr see slot definition.
 #' @param include_backfill (`flag`)\cr see slot definition.
+#' @param dlt_categories (`character` or `NULL`)\cr see slot definition.
 #' @example examples/Rules-class-IncrementsDLTRate.R
 #' @export
 IncrementsDLTRate <- function(
   escalation_threshold = 1 / 3,
   maintenance_threshold = NULL,
   check_lower_doses = FALSE,
-  include_backfill = TRUE
+  include_backfill = TRUE,
+  dlt_categories = NULL
 ) {
+  assert_character(
+    dlt_categories,
+    any.missing = FALSE,
+    unique = TRUE,
+    min.len = 1L,
+    null.ok = TRUE
+  )
   assert_number(maintenance_threshold, null.ok = TRUE)
   .IncrementsDLTRate(
     escalation_threshold = escalation_threshold,
@@ -1567,7 +1583,12 @@ IncrementsDLTRate <- function(
       maintenance_threshold
     },
     check_lower_doses = check_lower_doses,
-    include_backfill = include_backfill
+    include_backfill = include_backfill,
+    dlt_categories = if (is.null(dlt_categories)) {
+      character()
+    } else {
+      dlt_categories
+    }
   )
 }
 

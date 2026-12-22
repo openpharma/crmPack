@@ -1704,3 +1704,11 @@ test_that("Use of .DefaultCohortSize throws an exception", {
     "Class CohortSize should not be instantiated directly.  Please use one of its subclasses instead."
   )
 })
+
+
+test_that("IncrementsDLTRate validates ordinal category configuration", {
+  expect_error(IncrementsDLTRate(dlt_categories = character()), "length")
+  expect_error(IncrementsDLTRate(dlt_categories = c("a", "a")), "duplicated")
+  expect_error(IncrementsDLTRate(dlt_categories = NA_character_), "missing")
+  expect_true(validObject(IncrementsDLTRate(dlt_categories = "DLT")))
+})

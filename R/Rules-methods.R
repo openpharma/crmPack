@@ -2451,6 +2451,9 @@ setMethod(
 #' @return A scalar dose cap.
 #' @keywords internal
 h_dlt_rate_cap <- function(increments, data, evaluable = rep(TRUE, data@nObs)) {
+  if (length(increments@dlt_categories)) {
+    stop("dlt_categories is only supported for DataOrdinal.")
+  }
   assert_numeric(data@doseGrid, min.len = 1L)
   active_levels <- seq_len(data@nGrid)
   if (data@placebo) {
@@ -2498,6 +2501,36 @@ setMethod(
   signature(increments = "IncrementsDLTRate", data = "DataDA"),
   function(increments, data, ...) {
     h_dlt_rate_cap(increments, data, data@y == 1L | data@u >= data@Tmax)
+  }
+)
+
+#' @describeIn maxDose count the explicitly selected ordinal DLT categories.
+#' @export
+setMethod(
+  "maxDose",
+  signature(increments = "IncrementsDLTRate", data = "DataOrdinal"),
+  function(increments, data, ...) {
+    categories <- increments@dlt_categories
+    assert_character(
+      categories,
+      min.len = 1L,
+      any.missing = FALSE,
+      unique = TRUE
+    )
+    assert_subset(categories, names(data@yCategories))
+    if (length(categories) == length(data@yCategories)) {
+      stop("dlt_categories must not select all outcome categories.")
+    }
+    binary <- Data(
+      x = data@x,
+      y = as.integer(data@y %in% data@yCategories[categories]),
+      ID = data@ID,
+      cohort = data@cohort,
+      doseGrid = data@doseGrid,
+      placebo = data@placebo
+    )
+    increments@dlt_categories <- character()
+    h_dlt_rate_cap(increments, binary)
   }
 )
 
@@ -5190,7 +5223,8 @@ setMethod(
         NA_real_
       },
       check_lower_doses = x@check_lower_doses,
-      include_backfill = x@include_backfill
+      include_backfill = x@include_backfill,
+      dlt_categories = list(x@dlt_categories)
     ) %>%
       h_tidy_class(x)
   }

@@ -383,6 +383,10 @@ v_increments_dlt_rate <- function(object) {
     "check_lower_doses must be a flag"
   )
   v$check(test_flag(object@include_backfill), "include_backfill must be a flag")
+  v$check(
+    test_character(object@dlt_categories, any.missing = FALSE, unique = TRUE),
+    "dlt_categories must contain unique non-missing category names"
+  )
   v$result()
 }
 

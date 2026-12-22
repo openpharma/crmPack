@@ -12,7 +12,8 @@ IncrementsDLTRate(
   escalation_threshold = 1/3,
   maintenance_threshold = NULL,
   check_lower_doses = FALSE,
-  include_backfill = TRUE
+  include_backfill = TRUE,
+  dlt_categories = NULL
 )
 
 .DefaultIncrementsDLTRate()
@@ -26,6 +27,8 @@ Use \code{NULL} (default) to disable forced de-escalation.}
 \item{check_lower_doses}{(\code{flag})\cr see slot definition.}
 
 \item{include_backfill}{(\code{flag})\cr see slot definition.}
+
+\item{dlt_categories}{(\code{character} or \code{NULL})\cr see slot definition.}
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
@@ -57,11 +60,17 @@ For \code{\link[=DataDA]{DataDA()}}, count observed DLTs immediately and non-DLT
 \code{u >= Tmax}. Pending DLT-free patients determine the current dose but do not
 enter either count. With no evaluable outcomes this rule is unrestricted;
 enforce minimum follow-up and enrollment requirements separately.
-Ordinal, grouped-arm, and combination data are not supported.
+For \code{\link[=DataOrdinal]{DataOrdinal()}}, explicitly select DLT category names with
+\code{dlt_categories}; all recorded outcomes enter the denominator. There is no
+backfill metadata in this class, so \code{include_backfill} has no effect.
+Grouped-arm and combination data are not supported.
 }
 \section{Slots}{
 
 \describe{
+\item{\code{dlt_categories}}{(\code{character})\cr category names counted as DLTs for
+ordinal data. Empty for other data classes.}
+
 \item{\code{escalation_threshold}}{(\code{number})\cr threshold in \verb{(0, 1]} at which
 escalation above a checked dose is prohibited.}
 

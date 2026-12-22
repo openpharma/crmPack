@@ -17,6 +17,7 @@
 \alias{maxDose,IncrementsDLTRate,Data-method}
 \alias{maxDose-IncrementsDLTRate}
 \alias{maxDose,IncrementsDLTRate,DataDA-method}
+\alias{maxDose,IncrementsDLTRate,DataOrdinal-method}
 \alias{maxDose,IncrementsDoseLevels,Data-method}
 \alias{maxDose-IncrementsDoseLevels}
 \alias{maxDose,IncrementsHSRBeta,Data-method}
@@ -49,6 +50,8 @@ maxDose(increments, data, ...)
 \S4method{maxDose}{IncrementsDLTRate,Data}(increments, data, ...)
 
 \S4method{maxDose}{IncrementsDLTRate,DataDA}(increments, data, ...)
+
+\S4method{maxDose}{IncrementsDLTRate,DataOrdinal}(increments, data, ...)
 
 \S4method{maxDose}{IncrementsDoseLevels,Data}(increments, data, ...)
 
@@ -113,6 +116,8 @@ DLT rates at the current dose and, optionally, previously treated lower doses.
 
 \item \code{maxDose(increments = IncrementsDLTRate, data = DataDA)}: use observed DLTs and completed DLT-free follow-up only;
 pending patients still determine the current dose.
+
+\item \code{maxDose(increments = IncrementsDLTRate, data = DataOrdinal)}: count the explicitly selected ordinal DLT categories.
 
 \item \code{maxDose(increments = IncrementsDoseLevels, data = Data)}: determine the maximum possible next dose based on
 the number of dose grid levels. That is, the max dose is determined as

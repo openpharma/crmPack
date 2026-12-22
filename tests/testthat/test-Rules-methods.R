@@ -6512,3 +6512,42 @@ test_that("IncrementsDLTRate counts only evaluable pending outcomes", {
   expect_equal(maxDose(IncrementsDLTRate(), data), 6)
   expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 3)
 })
+
+
+test_that("IncrementsDLTRate collapses explicit ordinal categories", {
+  data <- DataOrdinal(
+    x = rep(3, 3),
+    y = 0:2,
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6),
+    yCategories = c(none = 0L, mild = 1L, severe = 2L)
+  )
+  rule <- IncrementsDLTRate(
+    dlt_categories = c("mild", "severe"),
+    maintenance_threshold = 2 / 3
+  )
+  expect_equal(maxDose(rule, data), 1)
+  expect_equal(tidy(rule)$dlt_categories, list(c("mild", "severe")))
+  expect_error(maxDose(IncrementsDLTRate(), data), "length")
+  expect_error(
+    maxDose(IncrementsDLTRate(dlt_categories = "unknown"), data),
+    "subset"
+  )
+  expect_error(
+    maxDose(IncrementsDLTRate(dlt_categories = names(data@yCategories)), data),
+    "all outcome"
+  )
+  expect_error(maxDose(rule, .DefaultData()), "only supported")
+  binary <- Data(
+    x = data@x,
+    y = c(0, 1, 1),
+    ID = data@ID,
+    cohort = data@cohort,
+    doseGrid = data@doseGrid
+  )
+  expect_equal(
+    maxDose(rule, data),
+    maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), binary)
+  )
+})
