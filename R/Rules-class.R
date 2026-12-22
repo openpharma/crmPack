@@ -1511,8 +1511,13 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
 #' For [DataOrdinal()], explicitly select DLT category names with
 #' `dlt_categories`; all recorded outcomes enter the denominator. There is no
 #' backfill metadata in this class, so `include_backfill` has no effect.
-#' Grouped-arm and combination data are not supported.
+#' For [DataGrouped()], set `group` to `"mono"` or `"combo"`. Only that
+#' arm determines the current dose and rates; the scalar cap applies to that arm.
+#' When a design already passes separate arm `Data` objects (as in a dual-design
+#' simulation), leave `group = NULL` on each arm's rule.
+#' Combination data are not supported.
 #'
+#' @slot group (`character`)\cr selected grouped-data arm, or empty for other data.
 #' @slot dlt_categories (`character`)\cr category names counted as DLTs for
 #'   ordinal data. Empty for other data classes.
 #' @slot escalation_threshold (`number`)\cr threshold in `(0, 1]` at which
@@ -1536,14 +1541,16 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
     maintenance_threshold = "numeric",
     check_lower_doses = "logical",
     include_backfill = "logical",
-    dlt_categories = "character"
+    dlt_categories = "character",
+    group = "character"
   ),
   prototype = prototype(
     escalation_threshold = 1 / 3,
     maintenance_threshold = numeric(),
     check_lower_doses = FALSE,
     include_backfill = TRUE,
-    dlt_categories = character()
+    dlt_categories = character(),
+    group = character()
   ),
   contains = "Increments",
   validity = v_increments_dlt_rate
@@ -1557,6 +1564,7 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
 #'   Use `NULL` (default) to disable forced de-escalation.
 #' @param check_lower_doses (`flag`)\cr see slot definition.
 #' @param include_backfill (`flag`)\cr see slot definition.
+#' @param group (`character` or `NULL`)\cr see slot definition.
 #' @param dlt_categories (`character` or `NULL`)\cr see slot definition.
 #' @example examples/Rules-class-IncrementsDLTRate.R
 #' @export
@@ -1565,8 +1573,12 @@ IncrementsDLTRate <- function(
   maintenance_threshold = NULL,
   check_lower_doses = FALSE,
   include_backfill = TRUE,
-  dlt_categories = NULL
+  dlt_categories = NULL,
+  group = NULL
 ) {
+  if (!is.null(group)) {
+    assert_choice(group, c("mono", "combo"))
+  }
   assert_character(
     dlt_categories,
     any.missing = FALSE,
@@ -1584,6 +1596,7 @@ IncrementsDLTRate <- function(
     },
     check_lower_doses = check_lower_doses,
     include_backfill = include_backfill,
+    group = if (is.null(group)) character() else group,
     dlt_categories = if (is.null(dlt_categories)) {
       character()
     } else {

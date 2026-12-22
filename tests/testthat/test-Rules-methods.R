@@ -129,7 +129,7 @@ test_that("IncrementsDLTRate does not constrain data without a main active dose"
   expect_equal(maxDose(IncrementsDLTRate(), data), 6)
   expect_error(
     maxDose(IncrementsDLTRate(), .DefaultDataGrouped()),
-    "DataGrouped"
+    "group"
   )
   expect_error(maxDose(IncrementsDLTRate(), Data()), "doseGrid")
 })
@@ -6550,4 +6550,30 @@ test_that("IncrementsDLTRate collapses explicit ordinal categories", {
     maxDose(rule, data),
     maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), binary)
   )
+})
+
+
+test_that("IncrementsDLTRate isolates grouped arms and their reference doses", {
+  data <- DataGrouped(
+    x = c(3, 3, 6),
+    y = c(1, 0, 0),
+    group = c("mono", "combo", "combo"),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6, 10)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(group = "mono"), data), 3)
+  expect_equal(maxDose(IncrementsDLTRate(group = "combo"), data), 10)
+  expect_equal(
+    maxDose(IncrementsDLTRate(group = "mono", maintenance_threshold = 1), data),
+    1
+  )
+  data@group[] <- "combo"
+  expect_equal(maxDose(IncrementsDLTRate(group = "mono"), data), 10)
+  expect_error(
+    maxDose(IncrementsDLTRate(group = "mono"), .DefaultData()),
+    "only supported"
+  )
+  expect_equal(tidy(IncrementsDLTRate(group = "mono"))$group, "mono")
+  expect_error(IncrementsDLTRate(group = "other"), "group")
 })

@@ -387,6 +387,10 @@ v_increments_dlt_rate <- function(object) {
     test_character(object@dlt_categories, any.missing = FALSE, unique = TRUE),
     "dlt_categories must contain unique non-missing category names"
   )
+  v$check(
+    length(object@group) == 0L || test_choice(object@group, c("mono", "combo")),
+    "group must be empty, mono, or combo"
+  )
   v$result()
 }
 

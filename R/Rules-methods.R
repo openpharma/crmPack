@@ -2436,9 +2436,6 @@ setMethod(
   f = "maxDose",
   signature = signature(increments = "IncrementsDLTRate", data = "Data"),
   definition = function(increments, data, ...) {
-    if (is(data, "DataGrouped")) {
-      stop("IncrementsDLTRate requires an arm for DataGrouped objects.")
-    }
     h_dlt_rate_cap(increments, data)
   }
 )
@@ -2451,6 +2448,9 @@ setMethod(
 #' @return A scalar dose cap.
 #' @keywords internal
 h_dlt_rate_cap <- function(increments, data, evaluable = rep(TRUE, data@nObs)) {
+  if (length(increments@group)) {
+    stop("group is only supported for DataGrouped.")
+  }
   if (length(increments@dlt_categories)) {
     stop("dlt_categories is only supported for DataOrdinal.")
   }
@@ -2531,6 +2531,19 @@ setMethod(
     )
     increments@dlt_categories <- character()
     h_dlt_rate_cap(increments, binary)
+  }
+)
+
+#' @describeIn maxDose calculate a scalar cap using only the selected arm.
+#' @export
+setMethod(
+  "maxDose",
+  signature(increments = "IncrementsDLTRate", data = "DataGrouped"),
+  function(increments, data, ...) {
+    assert_choice(increments@group, c("mono", "combo"))
+    selected <- data[which(data@group == increments@group)]
+    increments@group <- character()
+    h_dlt_rate_cap(increments, selected)
   }
 )
 
@@ -5224,7 +5237,8 @@ setMethod(
       },
       check_lower_doses = x@check_lower_doses,
       include_backfill = x@include_backfill,
-      dlt_categories = list(x@dlt_categories)
+      dlt_categories = list(x@dlt_categories),
+      group = if (length(x@group)) x@group else NA_character_
     ) %>%
       h_tidy_class(x)
   }

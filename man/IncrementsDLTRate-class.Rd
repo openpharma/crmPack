@@ -13,7 +13,8 @@ IncrementsDLTRate(
   maintenance_threshold = NULL,
   check_lower_doses = FALSE,
   include_backfill = TRUE,
-  dlt_categories = NULL
+  dlt_categories = NULL,
+  group = NULL
 )
 
 .DefaultIncrementsDLTRate()
@@ -29,6 +30,8 @@ Use \code{NULL} (default) to disable forced de-escalation.}
 \item{include_backfill}{(\code{flag})\cr see slot definition.}
 
 \item{dlt_categories}{(\code{character} or \code{NULL})\cr see slot definition.}
+
+\item{group}{(\code{character} or \code{NULL})\cr see slot definition.}
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
@@ -63,11 +66,17 @@ enforce minimum follow-up and enrollment requirements separately.
 For \code{\link[=DataOrdinal]{DataOrdinal()}}, explicitly select DLT category names with
 \code{dlt_categories}; all recorded outcomes enter the denominator. There is no
 backfill metadata in this class, so \code{include_backfill} has no effect.
-Grouped-arm and combination data are not supported.
+For \code{\link[=DataGrouped]{DataGrouped()}}, set \code{group} to \code{"mono"} or \code{"combo"}. Only that
+arm determines the current dose and rates; the scalar cap applies to that arm.
+When a design already passes separate arm \code{Data} objects (as in a dual-design
+simulation), leave \code{group = NULL} on each arm's rule.
+Combination data are not supported.
 }
 \section{Slots}{
 
 \describe{
+\item{\code{group}}{(\code{character})\cr selected grouped-data arm, or empty for other data.}
+
 \item{\code{dlt_categories}}{(\code{character})\cr category names counted as DLTs for
 ordinal data. Empty for other data classes.}
 
