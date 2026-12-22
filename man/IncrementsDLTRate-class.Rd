@@ -51,7 +51,13 @@ returns the maximum grid dose. It does not constrain the starting dose or
 backfill enrollment. Combine it with other increment limits using
 \code{\link[=IncrementsMin]{IncrementsMin()}} and with \code{\link[=StoppingMissingDose]{StoppingMissingDose()}} to stop when dose selection
 finds no admissible active dose. Placebo is never checked or used as the lower
-active dose. Pending-outcome, ordinal, grouped-arm, and combination data are not supported.
+active dose.
+
+For \code{\link[=DataDA]{DataDA()}}, count observed DLTs immediately and non-DLTs only when
+\code{u >= Tmax}. Pending DLT-free patients determine the current dose but do not
+enter either count. With no evaluable outcomes this rule is unrestricted;
+enforce minimum follow-up and enrollment requirements separately.
+Ordinal, grouped-arm, and combination data are not supported.
 }
 \section{Slots}{
 

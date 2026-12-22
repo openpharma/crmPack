@@ -2436,49 +2436,68 @@ setMethod(
   f = "maxDose",
   signature = signature(increments = "IncrementsDLTRate", data = "Data"),
   definition = function(increments, data, ...) {
-    if (is(data, "DataDA")) {
-      stop("IncrementsDLTRate does not support pending-outcome DataDA objects.")
-    }
     if (is(data, "DataGrouped")) {
-      stop(
-        "IncrementsDLTRate does not support pooling arms of DataGrouped objects."
-      )
+      stop("IncrementsDLTRate requires an arm for DataGrouped objects.")
     }
-    assert_numeric(data@doseGrid, min.len = 1L)
-    active_levels <- seq_len(data@nGrid)
-    if (data@placebo) {
-      active_levels <- active_levels[-1L]
+    h_dlt_rate_cap(increments, data)
+  }
+)
+
+#' Calculate an observed-rate cap from prepared binary single-agent data
+#'
+#' @param increments An `IncrementsDLTRate` rule.
+#' @param data Binary single-agent data, including the reference-dose patients.
+#' @param evaluable Logical vector indicating outcomes eligible for counting.
+#' @return A scalar dose cap.
+#' @keywords internal
+h_dlt_rate_cap <- function(increments, data, evaluable = rep(TRUE, data@nObs)) {
+  assert_numeric(data@doseGrid, min.len = 1L)
+  active_levels <- seq_len(data@nGrid)
+  if (data@placebo) {
+    active_levels <- active_levels[-1L]
+  }
+  active <- data@xLevel %in% active_levels
+  main_patients <- which(active & !data@backfilled)
+  cap <- max(data@doseGrid)
+  if (!length(main_patients)) {
+    return(cap)
+  }
+  current_level <- data@xLevel[tail(main_patients, 1L)]
+  eligible <- evaluable &
+    active &
+    (increments@include_backfill | !data@backfilled)
+  eligible <- eligible &
+    if (increments@check_lower_doses) {
+      data@xLevel <= current_level
+    } else {
+      data@xLevel == current_level
     }
-    active <- data@xLevel %in% active_levels
-    main_patients <- which(active & !data@backfilled)
-    cap <- max(data@doseGrid)
-    if (!length(main_patients)) {
-      return(cap)
+  for (level in unique(data@xLevel[eligible])) {
+    rate <- mean(data@y[eligible & data@xLevel == level])
+    dose_cap <- if (
+      length(increments@maintenance_threshold) &&
+        rate >= increments@maintenance_threshold
+    ) {
+      lower_levels <- active_levels[active_levels < level]
+      if (length(lower_levels)) data@doseGrid[max(lower_levels)] else -Inf
+    } else if (rate >= increments@escalation_threshold) {
+      data@doseGrid[level]
+    } else {
+      cap
     }
-    current_level <- data@xLevel[tail(main_patients, 1L)]
-    eligible <- active & (increments@include_backfill | !data@backfilled)
-    eligible <- eligible &
-      if (increments@check_lower_doses) {
-        data@xLevel <= current_level
-      } else {
-        data@xLevel == current_level
-      }
-    for (level in unique(data@xLevel[eligible])) {
-      rate <- mean(data@y[eligible & data@xLevel == level])
-      dose_cap <- if (
-        length(increments@maintenance_threshold) &&
-          rate >= increments@maintenance_threshold
-      ) {
-        lower_levels <- active_levels[active_levels < level]
-        if (length(lower_levels)) data@doseGrid[max(lower_levels)] else -Inf
-      } else if (rate >= increments@escalation_threshold) {
-        data@doseGrid[level]
-      } else {
-        cap
-      }
-      cap <- min(cap, dose_cap)
-    }
-    cap
+    cap <- min(cap, dose_cap)
+  }
+  cap
+}
+
+#' @describeIn maxDose use observed DLTs and completed DLT-free follow-up only;
+#'   pending patients still determine the current dose.
+#' @export
+setMethod(
+  "maxDose",
+  signature(increments = "IncrementsDLTRate", data = "DataDA"),
+  function(increments, data, ...) {
+    h_dlt_rate_cap(increments, data, data@y == 1L | data@u >= data@Tmax)
   }
 )
 

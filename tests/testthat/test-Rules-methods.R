@@ -132,10 +132,6 @@ test_that("IncrementsDLTRate does not constrain data without a main active dose"
     "DataGrouped"
   )
   expect_error(maxDose(IncrementsDLTRate(), Data()), "doseGrid")
-  expect_error(
-    maxDose(IncrementsDLTRate(), .DefaultDataDA()),
-    "pending-outcome"
-  )
 })
 
 test_that("IncrementsDLTRate excludes placebo from rates and the reference dose", {
@@ -6492,4 +6488,27 @@ test_that("NCRM underdose probabilities use posterior draws and exclude the targ
   gap <- nextBest(gap_rule, Inf, samples, model, data)$probs
   expect_equal(unname(gap[1, "underdosing"]), 0)
   expect_lt(sum(gap[1, c("underdosing", "target", "overdose")]), 1)
+})
+
+
+test_that("IncrementsDLTRate counts only evaluable pending outcomes", {
+  data <- DataDA(
+    x = c(3, 3, 3),
+    y = c(1, 0, 0),
+    u = c(1, 28, 7),
+    Tmax = 28,
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(0.5), data), 3)
+  expect_equal(maxDose(IncrementsDLTRate(0.5, 0.5), data), 1)
+  data@y[] <- 0L
+  data@u[] <- 7
+  expect_equal(maxDose(IncrementsDLTRate(), data), 6)
+  data@x[3] <- 6
+  data@xLevel[3] <- 3L
+  data@y[1] <- 1L
+  expect_equal(maxDose(IncrementsDLTRate(), data), 6)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 3)
 })

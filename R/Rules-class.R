@@ -1502,7 +1502,13 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
 #' backfill enrollment. Combine it with other increment limits using
 #' [IncrementsMin()] and with [StoppingMissingDose()] to stop when dose selection
 #' finds no admissible active dose. Placebo is never checked or used as the lower
-#' active dose. Pending-outcome, ordinal, grouped-arm, and combination data are not supported.
+#' active dose.
+#'
+#' For [DataDA()], count observed DLTs immediately and non-DLTs only when
+#' `u >= Tmax`. Pending DLT-free patients determine the current dose but do not
+#' enter either count. With no evaluable outcomes this rule is unrestricted;
+#' enforce minimum follow-up and enrollment requirements separately.
+#' Ordinal, grouped-arm, and combination data are not supported.
 #'
 #' @slot escalation_threshold (`number`)\cr threshold in `(0, 1]` at which
 #'   escalation above a checked dose is prohibited.
