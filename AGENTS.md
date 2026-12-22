@@ -5,6 +5,14 @@
 - Please always run the Air formatter after creating or editing R, Rmd or Quarto files.
 - If `air` is not on the PATH, check for the VS Code extension's bundled executable at `~/.vscode/extensions/posit.air-vscode-*/bundled/bin/air`.
 
+## Documentation
+
+- Document each function, also internal functions. Add documentation to those internal functions previously without documentation when you edit them.
+
+## Tests
+
+- Put tests only in the corresponding test files (one source file corresponds to one test file), and don't just start new test files without corresponding source files.
+
 ## Review guidelines
 
 ### What to ignore
