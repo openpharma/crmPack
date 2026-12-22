@@ -20,5 +20,6 @@ Typically, end users will not use the \code{.DefaultIncrements()} function.
 }
 \seealso{
 \code{\link{IncrementsRelative}}, \code{\link{IncrementsRelativeDLT}},
-\code{\link{IncrementsDoseLevels}}, \code{\link{IncrementsHSRBeta}}, \code{\link{IncrementsMin}}.
+\code{\link{IncrementsDLTRate}}, \code{\link{IncrementsDoseLevels}}, \code{\link{IncrementsHSRBeta}},
+\code{\link{IncrementsMin}}.
 }

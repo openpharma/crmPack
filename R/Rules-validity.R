@@ -350,6 +350,42 @@ v_increments_relative_dlt <- function(object) {
   v$result()
 }
 
+#' @describeIn v_increments validates the thresholds and flags of an
+#'   [`IncrementsDLTRate`] object.
+v_increments_dlt_rate <- function(object) {
+  v <- Validate()
+  escalation_ok <- test_number(
+    object@escalation_threshold,
+    lower = .Machine$double.xmin,
+    upper = 1,
+    finite = TRUE
+  )
+  v$check(escalation_ok, "escalation_threshold must be a number in (0, 1]")
+  maintenance_ok <- length(object@maintenance_threshold) == 0L ||
+    test_number(
+      object@maintenance_threshold,
+      lower = .Machine$double.xmin,
+      upper = 1,
+      finite = TRUE
+    )
+  v$check(
+    maintenance_ok,
+    "maintenance_threshold must be empty or a number in (0, 1]"
+  )
+  if (escalation_ok && maintenance_ok && length(object@maintenance_threshold)) {
+    v$check(
+      object@maintenance_threshold >= object@escalation_threshold,
+      "maintenance_threshold must be >= escalation_threshold"
+    )
+  }
+  v$check(
+    test_flag(object@check_lower_doses),
+    "check_lower_doses must be a flag"
+  )
+  v$check(test_flag(object@include_backfill), "include_backfill must be a flag")
+  v$result()
+}
+
 #' @describeIn v_increments validates that the [`IncrementsDoseLevels`] object
 #'   contains valid `levels` and `basis_level` option.
 v_increments_dose_levels <- function(object) {

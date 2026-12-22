@@ -1,5 +1,211 @@
 skip_on_cran_but_not_ci()
 
+## IncrementsDLTRate ----
+
+test_that("IncrementsDLTRate applies inclusive rate thresholds", {
+  for (n in c(3L, 6L)) {
+    for (dlts in 0:n) {
+      data <- Data(
+        x = rep(3, n),
+        y = c(rep(1L, dlts), rep(0L, n - dlts)),
+        ID = seq_len(n),
+        cohort = rep(1L, n),
+        doseGrid = c(1, 3, 6, 10)
+      )
+      expect_equal(
+        maxDose(IncrementsDLTRate(), data),
+        if (dlts / n >= 1 / 3) 3 else 10
+      )
+      expect_equal(
+        maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), data),
+        if (dlts / n >= 2 / 3) {
+          1
+        } else if (dlts / n >= 1 / 3) {
+          3
+        } else {
+          10
+        }
+      )
+    }
+  }
+  expect_equal(maxDose(IncrementsDLTRate(1, 1), data), 1)
+})
+
+test_that("IncrementsDLTRate accumulates revisits and ignores higher past doses", {
+  data <- Data(
+    x = rep(c(3, 6, 3), each = 3),
+    y = c(1, 1, 0, 1, 1, 1, 0, 0, 0),
+    ID = 1:9,
+    cohort = rep(1:3, each = 3),
+    doseGrid = c(1, 3, 6, 10)
+  )
+  rule <- IncrementsDLTRate(maintenance_threshold = 2 / 3)
+  expect_equal(maxDose(rule, data), 3)
+  rule@check_lower_doses <- TRUE
+  expect_equal(maxDose(rule, data), 3)
+})
+
+test_that("IncrementsDLTRate checks lower doses separately and uses the grid", {
+  data <- Data(
+    x = rep(c(3, 6), each = 3),
+    y = c(1, 0, 0, 0, 0, 0),
+    ID = 1:6,
+    cohort = rep(1:2, each = 3),
+    doseGrid = c(1, 3, 6, 10)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data), 10)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 3)
+  # Equal thresholds give priority to forced de-escalation, even to an untried dose.
+  expect_equal(
+    maxDose(IncrementsDLTRate(1 / 3, 1 / 3, check_lower_doses = TRUE), data),
+    1
+  )
+  data@y <- c(1L, 0L, 0L, 1L, 1L, 1L)
+  expect_equal(
+    maxDose(
+      IncrementsDLTRate(
+        maintenance_threshold = 2 / 3,
+        check_lower_doses = TRUE
+      ),
+      data
+    ),
+    3
+  )
+})
+
+test_that("IncrementsDLTRate separates the reference dose from backfill inclusion", {
+  data <- Data(
+    x = rep(c(1, 6, 3), each = 3),
+    y = c(0, 0, 0, 1, 0, 0, 0, 0, 0),
+    ID = 1:9,
+    cohort = rep(1:3, each = 3),
+    doseGrid = c(1, 3, 6, 10),
+    backfilled = rep(c(FALSE, FALSE, TRUE), each = 3)
+  )
+  for (include in c(TRUE, FALSE)) {
+    expect_equal(
+      maxDose(IncrementsDLTRate(include_backfill = include), data),
+      6
+    )
+  }
+  # Backfill at a checked dose changes both the numerator and denominator.
+  data <- Data(
+    x = rep(c(1, 3, 1, 3), each = 3),
+    y = rep(c(0, 0, 1, 1), each = 3),
+    ID = 1:12,
+    cohort = rep(1:4, each = 3),
+    doseGrid = c(1, 3, 6, 10),
+    backfilled = rep(c(FALSE, FALSE, TRUE, TRUE), each = 3)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data), 3)
+  expect_equal(
+    maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), data),
+    3
+  )
+  expect_equal(maxDose(IncrementsDLTRate(include_backfill = FALSE), data), 10)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 1)
+  expect_equal(
+    maxDose(
+      IncrementsDLTRate(check_lower_doses = TRUE, include_backfill = FALSE),
+      data
+    ),
+    10
+  )
+})
+
+test_that("IncrementsDLTRate does not constrain data without a main active dose", {
+  expect_equal(maxDose(IncrementsDLTRate(), Data(doseGrid = c(1, 3, 6))), 6)
+  data <- Data(
+    x = rep(1, 3),
+    y = rep(1L, 3),
+    ID = 1:3,
+    cohort = rep(1L, 3),
+    doseGrid = c(1, 3, 6),
+    backfilled = rep(TRUE, 3)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data), 6)
+  data@placebo <- TRUE
+  data@backfilled <- rep(FALSE, 3)
+  expect_equal(maxDose(IncrementsDLTRate(), data), 6)
+  expect_error(maxDose(IncrementsDLTRate(), Data()), "doseGrid")
+  expect_error(
+    maxDose(IncrementsDLTRate(), .DefaultDataDA()),
+    "pending-outcome"
+  )
+})
+
+test_that("IncrementsDLTRate excludes placebo from rates and the reference dose", {
+  data <- Data(
+    x = c(3, 3, 3, 0.1),
+    y = c(1, 0, 0, 1),
+    ID = 1:4,
+    cohort = rep(1L, 4),
+    doseGrid = c(0.1, 1, 3, 6),
+    placebo = TRUE
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data), 3)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 3)
+  expect_equal(maxDose(IncrementsDLTRate(1 / 3, 1 / 3), data), 1)
+})
+
+test_that("IncrementsDLTRate composes with other limits", {
+  data <- Data(
+    x = rep(3, 3),
+    y = c(1, 0, 0),
+    ID = 1:3,
+    cohort = rep(1L, 3),
+    doseGrid = c(1, 3, 6, 10)
+  )
+  rule <- IncrementsMin(list(IncrementsDLTRate(), IncrementsDoseLevels()))
+  expect_equal(maxDose(rule, data), 3)
+  rule <- IncrementsMin(list(IncrementsDLTRate(), IncrementsRelative(0, -0.5)))
+  expect_equal(maxDose(rule, data), 1.5)
+})
+
+test_that("IncrementsDLTRate below the first active dose leads to stopping", {
+  for (placebo in c(FALSE, TRUE)) {
+    data <- Data(
+      x = rep(1, 3),
+      y = c(1, 1, 0),
+      ID = 1:3,
+      cohort = rep(1L, 3),
+      doseGrid = if (placebo) c(0.1, 1, 3) else c(1, 3),
+      placebo = placebo
+    )
+    limit <- maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), data)
+    expect_equal(limit, 0)
+    result <- nextBest(
+      NextBestNCRM(c(0.2, 0.35), c(0.35, 1), 0.25),
+      doselimit = limit,
+      samples = h_as_samples(list(alpha0 = rep(-4, 4), alpha1 = rep(0, 4))),
+      model = LogisticLogNormal(c(-4, 0), diag(2), ref_dose = 1),
+      data = data
+    )
+    expect_true(is.na(result$value))
+    expect_true(as.logical(stopTrial(
+      StoppingMissingDose(),
+      result$value,
+      data = data
+    )))
+  }
+})
+
+test_that("tidy-IncrementsDLTRate represents disabled maintenance as missing", {
+  result <- tidy(IncrementsDLTRate())
+  expect_s3_class(result, "tbl_IncrementsDLTRate")
+  expect_equal(nrow(result), 1)
+  expect_identical(result$escalation_threshold, 1 / 3)
+  expect_identical(result$maintenance_threshold, NA_real_)
+  expect_false(result$check_lower_doses)
+  expect_true(result$include_backfill)
+  expect_identical(
+    tidy(IncrementsDLTRate(
+      maintenance_threshold = 2 / 3
+    ))$maintenance_threshold,
+    2 / 3
+  )
+})
+
 # nextBest ----
 
 ## NextBestEWOC ----

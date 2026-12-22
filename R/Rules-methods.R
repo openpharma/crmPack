@@ -2414,6 +2414,58 @@ setMethod(
   }
 )
 
+## IncrementsDLTRate ----
+
+#' @describeIn maxDose determine the maximum next dose from cumulative observed
+#'   DLT rates at the current dose and, optionally, previously treated lower doses.
+#' @aliases maxDose-IncrementsDLTRate
+#' @example examples/Rules-method-maxDose-IncrementsDLTRate.R
+#' @export
+setMethod(
+  f = "maxDose",
+  signature = signature(increments = "IncrementsDLTRate", data = "Data"),
+  definition = function(increments, data, ...) {
+    if (is(data, "DataDA")) {
+      stop("IncrementsDLTRate does not support pending-outcome DataDA objects.")
+    }
+    assert_numeric(data@doseGrid, min.len = 1L)
+    active_levels <- seq_len(data@nGrid)
+    if (data@placebo) {
+      active_levels <- active_levels[-1L]
+    }
+    active <- data@xLevel %in% active_levels
+    main_patients <- which(active & !data@backfilled)
+    cap <- max(data@doseGrid)
+    if (!length(main_patients)) {
+      return(cap)
+    }
+    current_level <- data@xLevel[tail(main_patients, 1L)]
+    eligible <- active & (increments@include_backfill | !data@backfilled)
+    eligible <- eligible &
+      if (increments@check_lower_doses) {
+        data@xLevel <= current_level
+      } else {
+        data@xLevel == current_level
+      }
+    for (level in unique(data@xLevel[eligible])) {
+      rate <- mean(data@y[eligible & data@xLevel == level])
+      dose_cap <- if (
+        length(increments@maintenance_threshold) &&
+          rate >= increments@maintenance_threshold
+      ) {
+        lower_levels <- active_levels[active_levels < level]
+        if (length(lower_levels)) data@doseGrid[max(lower_levels)] else 0
+      } else if (rate >= increments@escalation_threshold) {
+        data@doseGrid[level]
+      } else {
+        cap
+      }
+      cap <- min(cap, dose_cap)
+    }
+    cap
+  }
+)
+
 ## IncrementsDoseLevels ----
 
 #' @describeIn maxDose determine the maximum possible next dose based on
@@ -5081,6 +5133,30 @@ setMethod(
       h_range_to_minmax(.data$intervals) %>%
       dplyr::filter(dplyr::row_number() > 1) %>%
       tibble::add_column(increment = x@increments) %>%
+      h_tidy_class(x)
+  }
+)
+
+## tidy-IncrementsDLTRate ----
+
+#' @rdname tidy
+#' @aliases tidy-IncrementsDLTRate
+#' @example examples/Rules-method-tidyIncrementsDLTRate.R
+#' @export
+setMethod(
+  f = "tidy",
+  signature = signature(x = "IncrementsDLTRate"),
+  definition = function(x, ...) {
+    tibble::tibble(
+      escalation_threshold = x@escalation_threshold,
+      maintenance_threshold = if (length(x@maintenance_threshold)) {
+        x@maintenance_threshold
+      } else {
+        NA_real_
+      },
+      check_lower_doses = x@check_lower_doses,
+      include_backfill = x@include_backfill
+    ) %>%
       h_tidy_class(x)
   }
 )
