@@ -6728,3 +6728,22 @@ test_that("IncrementsDLTRate ignores mixture-shared patients through inheritance
   empty <- DataMixture(doseGrid = c(1, 3, 6), xshare = 3, yshare = 1)
   expect_equal(maxDose(rule, empty), 6)
 })
+
+
+test_that("IncrementsDLTRate ignores dual biomarkers through inheritance", {
+  data <- DataDual(
+    x = c(3, 3, 3),
+    y = c(1, 0, 0),
+    w = c(1, 2, 3),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6)
+  )
+  rule <- IncrementsDLTRate()
+  expect_equal(maxDose(rule, data), 3)
+  expect_equal(maxDose(rule, data), maxDose(rule, data[seq_len(data@nObs)]))
+  data@w <- c(100, -100, 0)
+  expect_equal(maxDose(rule, data), 3)
+  method <- selectMethod("maxDose", c("IncrementsDLTRate", "DataDual"))
+  expect_equal(unname(method@defined[["data"]]), "Data")
+})

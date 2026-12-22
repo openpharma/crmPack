@@ -1504,6 +1504,9 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
 #' finds no admissible active dose. Placebo is never checked or used as the lower
 #' active dose.
 #'
+#' [DataDual()] inherits the binary method: toxicity `y` determines rates and
+#' biomarker `w` is ignored.
+#'
 #' [DataMixture()] inherits the binary method: only trial patients in `x`/`y`
 #' contribute; shared observations in `xshare`/`yshare` are excluded.
 #'

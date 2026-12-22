@@ -59,6 +59,9 @@ backfill enrollment. Combine it with other increment limits using
 finds no admissible active dose. Placebo is never checked or used as the lower
 active dose.
 
+\code{\link[=DataDual]{DataDual()}} inherits the binary method: toxicity \code{y} determines rates and
+biomarker \code{w} is ignored.
+
 \code{\link[=DataMixture]{DataMixture()}} inherits the binary method: only trial patients in \code{x}/\code{y}
 contribute; shared observations in \code{xshare}/\code{yshare} are excluded.
 
