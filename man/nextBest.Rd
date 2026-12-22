@@ -271,7 +271,9 @@ derivation of the next best dose.
   model = GeneralModel,
   data = DataParts
 )}: find the next best dose based on the NCRM method when
-two parts trial is used.
+two parts trial is used. When continuing part one before part two has
+started, select the highest active ladder dose at or below the limit, or
+return a missing dose when no ladder dose qualifies.
 
 \item \code{nextBest(
   nextBest = NextBestNCRMLoss,

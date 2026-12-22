@@ -495,14 +495,18 @@ setMethod(
     dose_matrix <- all_dose_matrix[is_below_limit, , drop = FALSE]
 
     # Matrix with samples from the dose-tox curve at the dose grid points (rows: samples, cols: doses).
-    prob_samples <- apply(
-      dose_matrix,
-      MARGIN = 1L,
-      prob,
-      model = model,
-      samples = samples,
-      ...
-    )
+    prob_samples <- if (nrow(dose_matrix) == 0L) {
+      matrix(numeric(), nrow = 0L, ncol = 0L)
+    } else {
+      apply(
+        dose_matrix,
+        MARGIN = 1L,
+        prob,
+        model = model,
+        samples = samples,
+        ...
+      )
+    }
 
     # Estimates of posterior probabilities that are based on the prob. samples
     # which are within overdose/target interval.
@@ -650,7 +654,9 @@ setMethod(
 ## NextBestNCRM-DataParts ----
 
 #' @describeIn nextBest find the next best dose based on the NCRM method when
-#'   two parts trial is used.
+#'   two parts trial is used. When continuing part one before part two has
+#'   started, select the highest active ladder dose at or below the limit, or
+#'   return a missing dose when no ladder dose qualifies.
 #'
 #' @aliases nextBest-NextBestNCRM-DataParts
 #'
@@ -686,10 +692,16 @@ setMethod(
     assert_number(axis_text_angle, finite = TRUE)
     # Exception when we are in part I or about to start part II!
     if (all(data@part == 1L)) {
-      # Propose the highest possible dose (assuming that the dose limit came
-      # from reasonable increments rule, i.e. incrementsRelativeParts).
       if (is.infinite(doselimit)) {
         stop("A finite doselimit needs to be specified for Part I.")
+      }
+      if (data@nextPart == 1L) {
+        ladder <- data@part1Ladder
+        if (data@placebo) {
+          ladder <- setdiff(ladder, data@doseGrid[1L])
+        }
+        eligible <- ladder[ladder <= doselimit]
+        doselimit <- if (length(eligible)) max(eligible) else NA_real_
       }
       list(value = doselimit, plot = NULL)
     } else {

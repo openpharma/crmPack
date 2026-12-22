@@ -695,6 +695,30 @@ test_that("nextBest-NextBestNCRM-DataCombo works as expected", {
   expect_s3_class(result$singlePlots$plot2, "ggplot")
 })
 
+test_that("an empty combination frontier yields a missing dose and stops the trial", {
+  data <- h_get_data_combo()
+  rule <- IncrementsDLTRate(
+    maintenance_threshold = 1 / 3,
+    check_lower_doses = TRUE
+  )
+  limit <- maxDose(rule, data)
+  result <- nextBest(
+    .DefaultNextBestNCRM(),
+    limit,
+    .DefaultSamples(),
+    h_get_two_drugs_combo(),
+    data
+  )
+  expect_identical(result$value, NA_real_)
+  expect_equal(nrow(result$probs), prod(data@nGrid))
+  expect_true(all(is.na(result$probs$target_prob)))
+  expect_true(as.logical(stopTrial(
+    StoppingMissingDose(),
+    result$value,
+    data = data
+  )))
+})
+
 test_that("nextBest-NextBestNCRM-DataCombo uses configured drug names in probs", {
   set.seed(123)
   data <- DataCombo(
@@ -820,8 +844,42 @@ test_that("nextBest-NextBestNCRM-DataParts returns expected value for all parts 
   )
 
   result <- nextBest(nb_ncrm, 45, samples, model, data)
-  expect_identical(result$value, 45)
+  expect_identical(result$value, 25)
   expect_null(result$plot)
+})
+
+test_that("part-one de-escalation respects sparse ladders and excludes placebo", {
+  data <- DataParts(
+    x = 3,
+    y = 1L,
+    cohort = 1L,
+    ID = 1L,
+    doseGrid = 0:4,
+    placebo = TRUE,
+    part = 1L,
+    nextPart = 1L,
+    part1Ladder = c(0, 1, 3, 4)
+  )
+  rule <- IncrementsMin(list(
+    IncrementsRelativeParts(0L, 1L),
+    IncrementsDLTRate(1, 1)
+  ))
+  limit <- maxDose(rule, data)
+  expect_equal(limit, 2)
+  recommend <- function() {
+    nextBest(
+      .DefaultNextBestNCRM(),
+      limit,
+      .DefaultSamples(),
+      h_get_logistic_log_normal(),
+      data
+    )$value
+  }
+  expect_identical(recommend(), 1)
+  data@part1Ladder <- c(0, 3, 4)
+  expect_identical(recommend(), NA_real_)
+  data@nextPart <- 2L
+  expect_identical(recommend(), 2)
 })
 
 test_that("nextBest-NextBestNCRM-DataParts throws the error for all parts 1 and no doselimit", {
