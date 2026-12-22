@@ -15,6 +15,8 @@
 
 ## Review guidelines
 
+Use Posit's [critical-code-reviewer skill](https://github.com/posit-dev/skills/blob/main/posit-dev/critical-code-reviewer/SKILL.md) for code reviews, together with the repository-specific guidance below.
+
 ### What to ignore
 
 - Just ignore large snapshot file differences (these would just take up many tokens without delivering value)

@@ -127,6 +127,10 @@ test_that("IncrementsDLTRate does not constrain data without a main active dose"
   data@placebo <- TRUE
   data@backfilled <- rep(FALSE, 3)
   expect_equal(maxDose(IncrementsDLTRate(), data), 6)
+  expect_error(
+    maxDose(IncrementsDLTRate(), .DefaultDataGrouped()),
+    "DataGrouped"
+  )
   expect_error(maxDose(IncrementsDLTRate(), Data()), "doseGrid")
   expect_error(
     maxDose(IncrementsDLTRate(), .DefaultDataDA()),
@@ -169,11 +173,21 @@ test_that("IncrementsDLTRate below the first active dose leads to stopping", {
       y = c(1, 1, 0),
       ID = 1:3,
       cohort = rep(1L, 3),
-      doseGrid = if (placebo) c(0.1, 1, 3) else c(1, 3),
+      doseGrid = if (placebo) c(0, 1, 3) else c(1, 3),
       placebo = placebo
     )
     limit <- maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), data)
-    expect_equal(limit, 0)
+    expect_identical(limit, -Inf)
+    expect_identical(
+      maxDose(
+        IncrementsMin(list(
+          IncrementsDoseLevels(),
+          IncrementsDLTRate(maintenance_threshold = 2 / 3)
+        )),
+        data
+      ),
+      -Inf
+    )
     result <- nextBest(
       NextBestNCRM(c(0.2, 0.35), c(0.35, 1), 0.25),
       doselimit = limit,

@@ -159,7 +159,8 @@ nextBest(nextBest, doselimit, samples, model, data, ...)
 
 \item{doselimit}{(\code{number} or \code{matrix})\cr the maximum allowed next dose. If it is
 infinity (default), then essentially no dose limit will be applied in the
-course of dose recommendation calculation. A \code{matrix} must be
+course of dose recommendation calculation. A limit of \code{-Inf} excludes all
+grid doses. A \code{matrix} must be
 used for two drug combinations.}
 
 \item{samples}{(\code{Samples})\cr posterior samples from \code{model} parameters given
@@ -209,7 +210,10 @@ from the grid defined in \code{data}, and a plot depicting this recommendation
 (element named \code{plot}). In case of multiple plots also an element
 named \code{singlePlots} is included. The \code{singlePlots} is itself a list with
 single plots. An additional list with elements describing the outcome
-of the rule can be contained too.
+of the rule can be contained too. With a dose limit of \code{-Inf}, the
+recommendation is \code{NA_real_}. Rules returning \code{value} skip plotting and
+return \code{plot = NULL}. Target-dose and maximum-gain rules still compute
+their unconstrained estimates.
 For \code{NextBestNCRM}, \code{probs} also includes \code{underdosing}, the posterior
 probability that toxicity is strictly below the lower target boundary.
 Target boundaries are included; overdose probabilities retain the

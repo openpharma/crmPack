@@ -22,7 +22,8 @@ NULL
 #' @param nextBest (`NextBest`)\cr the rule for the next best dose.
 #' @param doselimit (`number` or `matrix`)\cr the maximum allowed next dose. If it is
 #'   infinity (default), then essentially no dose limit will be applied in the
-#'   course of dose recommendation calculation. A `matrix` must be
+#'   course of dose recommendation calculation. A limit of `-Inf` excludes all
+#'   grid doses. A `matrix` must be
 #'   used for two drug combinations.
 #' @param samples (`Samples`)\cr posterior samples from `model` parameters given
 #'   `data`.
@@ -52,7 +53,10 @@ NULL
 #'   (element named `plot`). In case of multiple plots also an element
 #'   named `singlePlots` is included. The `singlePlots` is itself a list with
 #'   single plots. An additional list with elements describing the outcome
-#'   of the rule can be contained too.
+#'   of the rule can be contained too. With a dose limit of `-Inf`, the
+#'   recommendation is `NA_real_`. Rules returning `value` skip plotting and
+#'   return `plot = NULL`. Target-dose and maximum-gain rules still compute
+#'   their unconstrained estimates.
 #'   For `NextBestNCRM`, `probs` also includes `underdosing`, the posterior
 #'   probability that toxicity is strictly below the lower target boundary.
 #'   Target boundaries are included; overdose probabilities retain the
@@ -66,7 +70,14 @@ setGeneric(
   def = function(nextBest, doselimit, samples, model, data, ...) {
     if (!missing(doselimit)) {
       if (is.vector(doselimit)) {
-        assert_number(doselimit, lower = 0, finite = FALSE)
+        if (identical(doselimit, -Inf)) {
+          # TD and maximum-gain rules also estimate unconstrained target doses.
+          if (!is(nextBest, "NextBestTD") && !is(nextBest, "NextBestMaxGain")) {
+            return(list(value = NA_real_, plot = NULL))
+          }
+        } else {
+          assert_number(doselimit, lower = 0, finite = FALSE)
+        }
       } else if (is.matrix(doselimit)) {
         assert_matrix(doselimit, ncols = 2, mode = "numeric")
       } else {
@@ -2428,6 +2439,11 @@ setMethod(
     if (is(data, "DataDA")) {
       stop("IncrementsDLTRate does not support pending-outcome DataDA objects.")
     }
+    if (is(data, "DataGrouped")) {
+      stop(
+        "IncrementsDLTRate does not support pooling arms of DataGrouped objects."
+      )
+    }
     assert_numeric(data@doseGrid, min.len = 1L)
     active_levels <- seq_len(data@nGrid)
     if (data@placebo) {
@@ -2454,7 +2470,7 @@ setMethod(
           rate >= increments@maintenance_threshold
       ) {
         lower_levels <- active_levels[active_levels < level]
-        if (length(lower_levels)) data@doseGrid[max(lower_levels)] else 0
+        if (length(lower_levels)) data@doseGrid[max(lower_levels)] else -Inf
       } else if (rate >= increments@escalation_threshold) {
         data@doseGrid[level]
       } else {

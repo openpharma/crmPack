@@ -47,7 +47,7 @@ For each checked dose `d`, return a cap as follows:
 | Otherwise | Maximum grid dose |
 
 Take the minimum cap across checked doses. Equality triggers the restriction.
-If forced de-escalation leaves no active dose, return `0`; verify that dose
+If forced de-escalation leaves no active dose, return `-Inf`; verify that dose
 selection and stopping handle this as no admissible active dose, including
 designs with placebo. Never select placebo as the lower active dose.
 
