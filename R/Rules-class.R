@@ -1515,7 +1515,12 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
 #' arm determines the current dose and rates; the scalar cap applies to that arm.
 #' When a design already passes separate arm `Data` objects (as in a dual-design
 #' simulation), leave `group = NULL` on each arm's rule.
-#' Combination data are not supported.
+#' For [DataCombo()], rates are calculated at exact dose pairs. A threshold
+#' breach caps both components at the checked pair; a maintenance breach requires
+#' strictly lower doses of both drugs. Lower-pair checks use the componentwise
+#' order and intersect the caps. Incomparable candidates are excluded after a
+#' breach. Return a two-column frontier with first-drug grid values and maximum
+#' second-drug doses, using `NA` for rows with no admissible combination.
 #'
 #' @slot group (`character`)\cr selected grouped-data arm, or empty for other data.
 #' @slot dlt_categories (`character`)\cr category names counted as DLTs for

@@ -2477,13 +2477,11 @@ h_dlt_rate_cap <- function(increments, data, evaluable = rep(TRUE, data@nObs)) {
     }
   for (level in unique(data@xLevel[eligible])) {
     rate <- mean(data@y[eligible & data@xLevel == level])
-    dose_cap <- if (
-      length(increments@maintenance_threshold) &&
-        rate >= increments@maintenance_threshold
-    ) {
+    restriction <- h_dlt_rate_restriction(increments, rate)
+    dose_cap <- if (restriction == 2L) {
       lower_levels <- active_levels[active_levels < level]
       if (length(lower_levels)) data@doseGrid[max(lower_levels)] else -Inf
-    } else if (rate >= increments@escalation_threshold) {
+    } else if (restriction == 1L) {
       data@doseGrid[level]
     } else {
       cap
@@ -2544,6 +2542,71 @@ setMethod(
     selected <- data[which(data@group == increments@group)]
     increments@group <- character()
     h_dlt_rate_cap(increments, selected)
+  }
+)
+
+#' Classify a rate against the observed-DLT thresholds
+#'
+#' @param increments An `IncrementsDLTRate` rule.
+#' @param rate Observed DLT proportion at one dose or dose pair.
+#' @return Integer: 0 for unrestricted, 1 for no escalation, 2 for de-escalation.
+#' @keywords internal
+h_dlt_rate_restriction <- function(increments, rate) {
+  if (
+    length(increments@maintenance_threshold) &&
+      rate >= increments@maintenance_threshold
+  ) {
+    2L
+  } else if (rate >= increments@escalation_threshold) {
+    1L
+  } else {
+    0L
+  }
+}
+
+#' @describeIn maxDose return a combination frontier, capping both components
+#'   at a breached pair and reducing both for forced de-escalation.
+#' @export
+setMethod(
+  "maxDose",
+  signature(increments = "IncrementsDLTRate", data = "DataCombo"),
+  function(increments, data, ...) {
+    if (length(increments@group)) {
+      stop("group is only supported for DataGrouped.")
+    }
+    if (length(increments@dlt_categories)) {
+      stop("dlt_categories is only supported for DataOrdinal.")
+    }
+    assert_numeric(data@doseGrid[[1L]], min.len = 1L)
+    assert_numeric(data@doseGrid[[2L]], min.len = 1L)
+    cap <- data@nGrid
+    main <- which(!data@backfilled)
+    if (length(main)) {
+      current <- data@xLevel[tail(main, 1L), ]
+      eligible <- increments@include_backfill | !data@backfilled
+      eligible <- eligible &
+        if (increments@check_lower_doses) {
+          data@xLevel[, 1L] <= current[1L] & data@xLevel[, 2L] <= current[2L]
+        } else {
+          data@xLevel[, 1L] == current[1L] & data@xLevel[, 2L] == current[2L]
+        }
+      pairs <- unique(data@xLevel[eligible, , drop = FALSE])
+      for (i in seq_len(nrow(pairs))) {
+        pair <- pairs[i, ]
+        at_pair <- eligible &
+          data@xLevel[, 1L] == pair[1L] &
+          data@xLevel[, 2L] == pair[2L]
+        restriction <- h_dlt_rate_restriction(increments, mean(data@y[at_pair]))
+        if (restriction > 0L) {
+          cap <- pmin(cap, pair - as.integer(restriction == 2L))
+        }
+      }
+    }
+    second_cap <- if (cap[2L] > 0L) data@doseGrid[[2L]][cap[2L]] else NA_real_
+    cbind(
+      data@doseGrid[[1L]],
+      ifelse(seq_len(data@nGrid[1L]) <= cap[1L], second_cap, NA_real_)
+    )
   }
 )
 

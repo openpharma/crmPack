@@ -6577,3 +6577,107 @@ test_that("IncrementsDLTRate isolates grouped arms and their reference doses", {
   expect_equal(tidy(IncrementsDLTRate(group = "mono"))$group, "mono")
   expect_error(IncrementsDLTRate(group = "other"), "group")
 })
+
+
+test_that("IncrementsDLTRate restricts combination quadrants at exact pairs", {
+  data <- DataCombo(
+    x = cbind(c(3, 3, 3), c(3, 3, 3)),
+    y = c(1, 0, 0),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = list(a = c(1, 3, 6), b = c(1, 3, 6))
+  )
+  expect_equal(
+    maxDose(IncrementsDLTRate(), data),
+    cbind(c(1, 3, 6), c(3, 3, NA))
+  )
+  expect_equal(
+    maxDose(IncrementsDLTRate(1 / 3, 1 / 3), data),
+    cbind(c(1, 3, 6), c(1, NA, NA))
+  )
+  data@y <- c(1L, 1L, 0L)
+  expect_equal(
+    maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), data),
+    cbind(c(1, 3, 6), c(1, NA, NA))
+  )
+  rule <- IncrementsMin(list(IncrementsDLTRate(), IncrementsComboOneDrugOnly()))
+  expect_equal(unname(maxDose(rule, data)), maxDose(IncrementsDLTRate(), data))
+  data@x[, 1] <- 1
+  data@xLevel[, 1] <- 1L
+  expect_true(all(is.na(maxDose(
+    IncrementsDLTRate(maintenance_threshold = 2 / 3),
+    data
+  )[, 2])))
+})
+
+test_that("IncrementsDLTRate combination rates do not pool drug margins", {
+  data <- DataCombo(
+    x = cbind(c(1, 3, 3), c(3, 1, 3)),
+    y = c(1, 1, 0),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = list(a = c(1, 3, 6), b = c(1, 3, 6))
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data)[, 2], rep(6, 3))
+  expect_equal(
+    maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data)[, 2],
+    c(1, NA, NA)
+  )
+  data@backfilled[3] <- TRUE
+  # The current main pair is (3, 1); (1, 3) is incomparable and is not checked.
+  expect_equal(
+    maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data)[, 2],
+    c(1, 1, NA)
+  )
+  data@backfilled[] <- TRUE
+  expect_equal(maxDose(IncrementsDLTRate(), data)[, 2], rep(6, 3))
+  empty <- DataCombo(doseGrid = data@doseGrid)
+  expect_equal(maxDose(IncrementsDLTRate(), empty)[, 2], rep(6, 3))
+})
+
+test_that("IncrementsDLTRate combination backfill changes rates but not reference", {
+  data <- DataCombo(
+    x = cbind(c(3, 3, 1), c(3, 3, 1)),
+    y = c(1, 0, 1),
+    ID = 1:3,
+    cohort = 1:3,
+    backfilled = c(FALSE, TRUE, TRUE),
+    doseGrid = list(a = c(1, 3, 6), b = c(1, 3, 6))
+  )
+  expect_equal(maxDose(IncrementsDLTRate(0.75), data)[, 2], rep(6, 3))
+  expect_equal(
+    maxDose(IncrementsDLTRate(0.75, include_backfill = FALSE), data)[, 2],
+    c(3, 3, NA)
+  )
+  expect_equal(
+    maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data)[, 2],
+    c(1, NA, NA)
+  )
+})
+
+
+test_that("IncrementsDLTRate combination frontier matches candidate restrictions", {
+  data <- DataCombo(
+    x = cbind(c(1, 3), c(3, 3)),
+    y = c(1, 0),
+    ID = 1:2,
+    cohort = 1:2,
+    doseGrid = list(a = c(1, 3, 6), b = c(1, 3, 6))
+  )
+  candidates <- expand.grid(a = data@doseGrid[[1]], b = data@doseGrid[[2]])
+  for (force in c(FALSE, TRUE)) {
+    rule <- IncrementsDLTRate(
+      maintenance_threshold = if (force) 1 else NULL,
+      check_lower_doses = TRUE
+    )
+    frontier <- maxDose(rule, data)
+    represented <- !is.na(frontier[match(candidates$a, frontier[, 1]), 2]) &
+      candidates$b <= frontier[match(candidates$a, frontier[, 1]), 2]
+    direct <- if (force) {
+      candidates$a < 1 & candidates$b < 3
+    } else {
+      candidates$a <= 1 & candidates$b <= 3
+    }
+    expect_equal(represented, direct)
+  }
+})

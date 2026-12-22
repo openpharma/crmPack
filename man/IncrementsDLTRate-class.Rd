@@ -70,7 +70,12 @@ For \code{\link[=DataGrouped]{DataGrouped()}}, set \code{group} to \code{"mono"}
 arm determines the current dose and rates; the scalar cap applies to that arm.
 When a design already passes separate arm \code{Data} objects (as in a dual-design
 simulation), leave \code{group = NULL} on each arm's rule.
-Combination data are not supported.
+For \code{\link[=DataCombo]{DataCombo()}}, rates are calculated at exact dose pairs. A threshold
+breach caps both components at the checked pair; a maintenance breach requires
+strictly lower doses of both drugs. Lower-pair checks use the componentwise
+order and intersect the caps. Incomparable candidates are excluded after a
+breach. Return a two-column frontier with first-drug grid values and maximum
+second-drug doses, using \code{NA} for rows with no admissible combination.
 }
 \section{Slots}{
 
