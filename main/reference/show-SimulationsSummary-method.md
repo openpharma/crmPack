@@ -123,10 +123,10 @@ show(summary(mySims, truth = myTruth))
 #> Dose most often selected as MTD: 20 
 #> Observed toxicity rate at dose most often selected: 0 %
 #> Fitted toxicity rate at dose most often selected : mean 26 % (26 %, 26 %) 
-#> Overdose probability at selected dose : mean 22 % (22 %, 22 %) 
+#> Overdose probability at selected dose : mean 15 % (15 %, 15 %) 
 #> Stop reason triggered:
 #>  ≥ 3 cohorts dosed :  100 %
-#>  P(0.2 ≤ prob(DLE | NBD) ≤ 0.35) ≥ 0.5 :  0 %
+#>  P(0.2 ≤ prob(DLE | NBD) ≤ 0.35) ≥ 0.5 :  100 %
 #>  ≥ 20 patients dosed :  100 %
 #>  Stopped because of missing dose :  0 %
 

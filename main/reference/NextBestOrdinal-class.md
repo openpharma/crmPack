@@ -68,7 +68,7 @@ NextBestOrdinal(
 #> {
 #>     quantile(mtd_samples, probs = 0.25)
 #> }
-#> <environment: 0x55583b78a390>
+#> <environment: 0x55edb002c190>
 #> 
 #> 
 ```

@@ -60,7 +60,7 @@ OCStat("Mean number of patients", function(sims, summary, scenario) {
 #> {
 #>     mean(summary@n_obs)
 #> }
-#> <environment: 0x555839a66fd0>
+#> <environment: 0x55eda8fa81d0>
 #> 
 #> $format
 #> [1] "%.1f"
@@ -81,7 +81,7 @@ OCStat("Patients, mean (SD)", function(sims, summary, scenario) {
 #> {
 #>     c(mean(summary@n_obs), sd(summary@n_obs))
 #> }
-#> <environment: 0x555839a66fd0>
+#> <environment: 0x55eda8fa81d0>
 #> 
 #> $format
 #> [1] "%.1f (%.1f)"
