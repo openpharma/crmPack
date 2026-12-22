@@ -59,6 +59,9 @@ backfill enrollment. Combine it with other increment limits using
 finds no admissible active dose. Placebo is never checked or used as the lower
 active dose.
 
+\code{\link[=DataMixture]{DataMixture()}} inherits the binary method: only trial patients in \code{x}/\code{y}
+contribute; shared observations in \code{xshare}/\code{yshare} are excluded.
+
 For \code{\link[=DataParts]{DataParts()}}, use only observations in \code{nextPart}, including when
 determining the current dose. An empty new part is unrestricted by this rule.
 The study-part escalation ladder must be enforced separately.

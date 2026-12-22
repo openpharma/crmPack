@@ -6704,3 +6704,27 @@ test_that("IncrementsDLTRate isolates the next study part", {
   data@part[] <- 1L
   expect_equal(maxDose(IncrementsDLTRate(), data), 10)
 })
+
+
+test_that("IncrementsDLTRate ignores mixture-shared patients through inheritance", {
+  data <- DataMixture(
+    x = c(3, 3, 3),
+    y = c(1, 0, 0),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6),
+    xshare = c(6, 6),
+    yshare = c(1, 1)
+  )
+  rule <- IncrementsDLTRate()
+  expect_equal(maxDose(rule, data), 3)
+  binary <- data[seq_len(data@nObs)]
+  expect_equal(maxDose(rule, data), maxDose(rule, binary))
+  data@yshare[] <- 0L
+  data@xshare[] <- 1
+  expect_equal(maxDose(rule, data), 3)
+  method <- selectMethod("maxDose", c("IncrementsDLTRate", "DataMixture"))
+  expect_equal(unname(method@defined[["data"]]), "Data")
+  empty <- DataMixture(doseGrid = c(1, 3, 6), xshare = 3, yshare = 1)
+  expect_equal(maxDose(rule, empty), 6)
+})

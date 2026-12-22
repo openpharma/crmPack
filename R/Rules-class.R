@@ -1504,6 +1504,9 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
 #' finds no admissible active dose. Placebo is never checked or used as the lower
 #' active dose.
 #'
+#' [DataMixture()] inherits the binary method: only trial patients in `x`/`y`
+#' contribute; shared observations in `xshare`/`yshare` are excluded.
+#'
 #' For [DataParts()], use only observations in `nextPart`, including when
 #' determining the current dose. An empty new part is unrestricted by this rule.
 #' The study-part escalation ladder must be enforced separately.
