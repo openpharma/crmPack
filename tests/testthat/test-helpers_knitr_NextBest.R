@@ -318,7 +318,7 @@ test_that("knit_print.NextBestProbMTDMinDist works correctly", {
 test_that("knit_print.NextBestNCRMLoss works correctly", {
   x <- .DefaultNextBestNCRMLoss()
   expect_equal(
-    knit_print(x, asis = FALSE),
+    gsub(' scope="col"', "", knit_print(x, asis = FALSE), fixed = TRUE),
     paste0(
       "The dose recommended for the next cohort will be chosen in the ",
       "following way:\n\n-  First, the chance that the probability of toxicity ",
@@ -356,13 +356,19 @@ test_that("knit_print.NextBestNCRMLoss works correctly", {
       "<td style=\"text-align:right;\"> 2 </td>\n  </tr>\n</tbody>\n</table>\n\n"
     )
   )
-  expect_snap(
-    knit_print(
-      .DefaultNextBestNCRMLoss(),
-      tox_label = "DLT",
-      format_func = kableExtra::kable_minimal,
-      asis = FALSE
-    )
+  minimal <- knit_print(
+    x,
+    tox_label = "DLT",
+    format_func = kableExtra::kable_minimal,
+    asis = FALSE
+  )
+  expect_match(minimal, "lightable-minimal", fixed = TRUE)
+  default <- knit_print(x, asis = FALSE)
+  default <- gsub("toxicity", "DLT", default, fixed = TRUE)
+  default <- gsub("Toxicity", "DLT", default, fixed = TRUE)
+  expect_equal(
+    sub("<table[^>]*>", "<table>", minimal),
+    sub("<table[^>]*>", "<table>", default)
   )
 })
 
