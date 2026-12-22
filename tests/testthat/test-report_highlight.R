@@ -160,7 +160,10 @@ test_that("layout, labels, filtering, pagination and transpose preserve highligh
   expect_equal(a$row, c(2L, 3L, 2L, 3L))
   expect_equal(a$column, c(3L, 3L, 4L, 4L))
   expect_equal(
-    attr(report_table(out[nrow(out):1, ], "data.frame"), "cell_annotations"),
+    attr(
+      report_table(out[rev(seq_len(nrow(out))), ], "data.frame"),
+      "cell_annotations"
+    ),
     a
   )
   alternate <- report_table(out, "data.frame", layout = "scenarios")
