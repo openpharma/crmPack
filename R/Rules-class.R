@@ -1504,6 +1504,10 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
 #' finds no admissible active dose. Placebo is never checked or used as the lower
 #' active dose.
 #'
+#' For [DataParts()], use only observations in `nextPart`, including when
+#' determining the current dose. An empty new part is unrestricted by this rule.
+#' The study-part escalation ladder must be enforced separately.
+#'
 #' For [DataDA()], count observed DLTs immediately and non-DLTs only when
 #' `u >= Tmax`. Pending DLT-free patients determine the current dose but do not
 #' enter either count. With no evaluable outcomes this rule is unrestricted;

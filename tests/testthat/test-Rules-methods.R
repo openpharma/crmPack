@@ -6681,3 +6681,26 @@ test_that("IncrementsDLTRate combination frontier matches candidate restrictions
     expect_equal(represented, direct)
   }
 })
+
+
+test_that("IncrementsDLTRate isolates the next study part", {
+  data <- DataParts(
+    x = c(3, 6, 3),
+    y = c(1, 1, 0),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6, 10),
+    part = c(1L, 1L, 2L),
+    nextPart = 2L,
+    part1Ladder = c(1, 3, 6)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data), 10)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 10)
+  # Even when the latest record belongs to part 2, part 1 has its own reference.
+  data@nextPart <- 1L
+  expect_equal(maxDose(IncrementsDLTRate(), data), 6)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 3)
+  data@nextPart <- 2L
+  data@part[] <- 1L
+  expect_equal(maxDose(IncrementsDLTRate(), data), 10)
+})

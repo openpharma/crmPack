@@ -2610,6 +2610,16 @@ setMethod(
   }
 )
 
+#' @describeIn maxDose use only the study part selected by `nextPart`.
+#' @export
+setMethod(
+  "maxDose",
+  signature(increments = "IncrementsDLTRate", data = "DataParts"),
+  function(increments, data, ...) {
+    h_dlt_rate_cap(increments, data[which(data@part == data@nextPart)])
+  }
+)
+
 ## IncrementsDoseLevels ----
 
 #' @describeIn maxDose determine the maximum possible next dose based on

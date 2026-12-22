@@ -59,6 +59,10 @@ backfill enrollment. Combine it with other increment limits using
 finds no admissible active dose. Placebo is never checked or used as the lower
 active dose.
 
+For \code{\link[=DataParts]{DataParts()}}, use only observations in \code{nextPart}, including when
+determining the current dose. An empty new part is unrestricted by this rule.
+The study-part escalation ladder must be enforced separately.
+
 For \code{\link[=DataDA]{DataDA()}}, count observed DLTs immediately and non-DLTs only when
 \code{u >= Tmax}. Pending DLT-free patients determine the current dose but do not
 enter either count. With no evaluable outcomes this rule is unrestricted;

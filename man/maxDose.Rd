@@ -20,6 +20,7 @@
 \alias{maxDose,IncrementsDLTRate,DataOrdinal-method}
 \alias{maxDose,IncrementsDLTRate,DataGrouped-method}
 \alias{maxDose,IncrementsDLTRate,DataCombo-method}
+\alias{maxDose,IncrementsDLTRate,DataParts-method}
 \alias{maxDose,IncrementsDoseLevels,Data-method}
 \alias{maxDose-IncrementsDoseLevels}
 \alias{maxDose,IncrementsHSRBeta,Data-method}
@@ -58,6 +59,8 @@ maxDose(increments, data, ...)
 \S4method{maxDose}{IncrementsDLTRate,DataGrouped}(increments, data, ...)
 
 \S4method{maxDose}{IncrementsDLTRate,DataCombo}(increments, data, ...)
+
+\S4method{maxDose}{IncrementsDLTRate,DataParts}(increments, data, ...)
 
 \S4method{maxDose}{IncrementsDoseLevels,Data}(increments, data, ...)
 
@@ -129,6 +132,8 @@ pending patients still determine the current dose.
 
 \item \code{maxDose(increments = IncrementsDLTRate, data = DataCombo)}: return a combination frontier, capping both components
 at a breached pair and reducing both for forced de-escalation.
+
+\item \code{maxDose(increments = IncrementsDLTRate, data = DataParts)}: use only the study part selected by \code{nextPart}.
 
 \item \code{maxDose(increments = IncrementsDoseLevels, data = Data)}: determine the maximum possible next dose based on
 the number of dose grid levels. That is, the max dose is determined as
