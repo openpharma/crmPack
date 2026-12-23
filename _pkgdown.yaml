@@ -123,6 +123,7 @@ reference:
       - NextBestProbMTDLTE
       - NextBestProbMTDMinDist
       - Increments
+      - IncrementsDLTRate
       - IncrementsRelative
       - IncrementsRelativeParts
       - IncrementsRelativeDLT
