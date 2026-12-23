@@ -57,6 +57,8 @@
 \alias{tidy-CohortSizeParts}
 \alias{tidy,IncrementsMin-method}
 \alias{tidy-IncrementsMin}
+\alias{tidy,IncrementsDLTRate-method}
+\alias{tidy-IncrementsDLTRate}
 \alias{tidy,IncrementsRelativeDLT-method}
 \alias{tidy-IncrementsRelativeDLT}
 \alias{tidy,IncrementsRelativeParts-method}
@@ -137,6 +139,8 @@ tidy(x, ...)
 \S4method{tidy}{IncrementsMin}(x, ...)
 
 \S4method{tidy}{IncrementsRelative}(x, ...)
+
+\S4method{tidy}{IncrementsDLTRate}(x, ...)
 
 \S4method{tidy}{IncrementsRelativeDLT}(x, ...)
 
@@ -330,6 +334,9 @@ CohortSizeRange(intervals = c(0, 20), cohort_size = c(1, 3)) \%>\% tidy()
 CohortSizeParts(cohort_sizes = c(1, 3)) \%>\% tidy()
 .DefaultIncrementsMin() \%>\% tidy()
 CohortSizeRange(intervals = c(0, 20), cohort_size = c(1, 3)) \%>\% tidy()
+# A disabled maintenance threshold is represented by NA in the tidy table.
+tidy(IncrementsDLTRate())
+tidy(IncrementsDLTRate(maintenance_threshold = 2 / 3))
 x <- .DefaultIncrementsRelativeDLT()
 x \%>\% tidy()
 .DefaultIncrementsRelativeParts() \%>\% tidy()

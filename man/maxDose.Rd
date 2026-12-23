@@ -14,6 +14,13 @@
 \alias{maxDose-IncrementsRelativeDLTCurrent}
 \alias{maxDose,IncrementsRelativeParts,DataParts-method}
 \alias{maxDose-IncrementsRelativeParts}
+\alias{maxDose,IncrementsDLTRate,Data-method}
+\alias{maxDose-IncrementsDLTRate}
+\alias{maxDose,IncrementsDLTRate,DataDA-method}
+\alias{maxDose,IncrementsDLTRate,DataOrdinal-method}
+\alias{maxDose,IncrementsDLTRate,DataGrouped-method}
+\alias{maxDose,IncrementsDLTRate,DataCombo-method}
+\alias{maxDose,IncrementsDLTRate,DataParts-method}
 \alias{maxDose,IncrementsDoseLevels,Data-method}
 \alias{maxDose-IncrementsDoseLevels}
 \alias{maxDose,IncrementsHSRBeta,Data-method}
@@ -42,6 +49,18 @@ maxDose(increments, data, ...)
 \S4method{maxDose}{IncrementsRelativeDLTCurrent,Data}(increments, data, ...)
 
 \S4method{maxDose}{IncrementsRelativeParts,DataParts}(increments, data, ...)
+
+\S4method{maxDose}{IncrementsDLTRate,Data}(increments, data, ...)
+
+\S4method{maxDose}{IncrementsDLTRate,DataDA}(increments, data, ...)
+
+\S4method{maxDose}{IncrementsDLTRate,DataOrdinal}(increments, data, ...)
+
+\S4method{maxDose}{IncrementsDLTRate,DataGrouped}(increments, data, ...)
+
+\S4method{maxDose}{IncrementsDLTRate,DataCombo}(increments, data, ...)
+
+\S4method{maxDose}{IncrementsDLTRate,DataParts}(increments, data, ...)
 
 \S4method{maxDose}{IncrementsDoseLevels,Data}(increments, data, ...)
 
@@ -100,6 +119,21 @@ relative increments determined by DLTs in the current cohort.
 
 \item \code{maxDose(increments = IncrementsRelativeParts, data = DataParts)}: determine the maximum possible next dose based on
 relative increments as well as part 1 and beginning of part 2.
+
+\item \code{maxDose(increments = IncrementsDLTRate, data = Data)}: determine the maximum next dose from cumulative observed
+DLT rates at the current dose and, optionally, previously treated lower doses.
+
+\item \code{maxDose(increments = IncrementsDLTRate, data = DataDA)}: use observed DLTs and completed DLT-free follow-up only;
+pending patients still determine the current dose.
+
+\item \code{maxDose(increments = IncrementsDLTRate, data = DataOrdinal)}: count the explicitly selected ordinal DLT categories.
+
+\item \code{maxDose(increments = IncrementsDLTRate, data = DataGrouped)}: calculate a scalar cap using only the selected arm.
+
+\item \code{maxDose(increments = IncrementsDLTRate, data = DataCombo)}: return a combination frontier, capping both components
+at a breached pair and reducing both for forced de-escalation.
+
+\item \code{maxDose(increments = IncrementsDLTRate, data = DataParts)}: use only the study part selected by \code{nextPart}.
 
 \item \code{maxDose(increments = IncrementsDoseLevels, data = Data)}: determine the maximum possible next dose based on
 the number of dose grid levels. That is, the max dose is determined as
@@ -270,6 +304,30 @@ my_increments <- IncrementsRelativeParts(
 )
 
 max_dose <- maxDose(my_increments, data = my_data)
+my_data <- Data(
+  x = c(1, 1, 1, 3, 3, 3, 1, 1, 1),
+  y = c(0, 0, 0, 0, 1, 0, 1, 1, 0),
+  ID = 1:9,
+  cohort = rep(1:3, each = 3),
+  doseGrid = c(1, 3, 6, 10),
+  backfilled = rep(c(FALSE, FALSE, TRUE), each = 3)
+)
+
+# The current main-cohort dose is 3, although the last patients received 1.
+# Its DLT rate is 1/3, so escalation above 3 is prohibited.
+maxDose(IncrementsDLTRate(), my_data)
+
+# Checking lower doses too caps at 1: its rate including backfill is 2/6.
+maxDose(IncrementsDLTRate(check_lower_doses = TRUE), my_data)
+
+# Excluding backfill removes that lower-dose restriction: the cap is 3.
+maxDose(
+  IncrementsDLTRate(check_lower_doses = TRUE, include_backfill = FALSE),
+  my_data
+)
+
+# This rule controls the main-cohort dose cap. Opening and recruitment of
+# backfill cohorts are controlled separately by the design's Backfill rules.
 # Example of usage for `IncrementsDoseLevels` maxDose class.
 
 # Create the data.

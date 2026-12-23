@@ -1,5 +1,221 @@
 skip_on_cran_but_not_ci()
 
+## IncrementsDLTRate ----
+
+test_that("IncrementsDLTRate applies inclusive rate thresholds", {
+  for (n in c(3L, 6L)) {
+    for (dlts in 0:n) {
+      data <- Data(
+        x = rep(3, n),
+        y = c(rep(1L, dlts), rep(0L, n - dlts)),
+        ID = seq_len(n),
+        cohort = rep(1L, n),
+        doseGrid = c(1, 3, 6, 10)
+      )
+      expect_equal(
+        maxDose(IncrementsDLTRate(), data),
+        if (dlts / n >= 1 / 3) 3 else 10
+      )
+      expect_equal(
+        maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), data),
+        if (dlts / n >= 2 / 3) {
+          1
+        } else if (dlts / n >= 1 / 3) {
+          3
+        } else {
+          10
+        }
+      )
+    }
+  }
+  expect_equal(maxDose(IncrementsDLTRate(1, 1), data), 1)
+})
+
+test_that("IncrementsDLTRate accumulates revisits and ignores higher past doses", {
+  data <- Data(
+    x = rep(c(3, 6, 3), each = 3),
+    y = c(1, 1, 0, 1, 1, 1, 0, 0, 0),
+    ID = 1:9,
+    cohort = rep(1:3, each = 3),
+    doseGrid = c(1, 3, 6, 10)
+  )
+  rule <- IncrementsDLTRate(maintenance_threshold = 2 / 3)
+  expect_equal(maxDose(rule, data), 3)
+  rule@check_lower_doses <- TRUE
+  expect_equal(maxDose(rule, data), 3)
+})
+
+test_that("IncrementsDLTRate checks lower doses separately and uses the grid", {
+  data <- Data(
+    x = rep(c(3, 6), each = 3),
+    y = c(1, 0, 0, 0, 0, 0),
+    ID = 1:6,
+    cohort = rep(1:2, each = 3),
+    doseGrid = c(1, 3, 6, 10)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data), 10)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 3)
+  # Equal thresholds give priority to forced de-escalation, even to an untried dose.
+  expect_equal(
+    maxDose(IncrementsDLTRate(1 / 3, 1 / 3, check_lower_doses = TRUE), data),
+    1
+  )
+  data@y <- c(1L, 0L, 0L, 1L, 1L, 1L)
+  expect_equal(
+    maxDose(
+      IncrementsDLTRate(
+        maintenance_threshold = 2 / 3,
+        check_lower_doses = TRUE
+      ),
+      data
+    ),
+    3
+  )
+})
+
+test_that("IncrementsDLTRate separates the reference dose from backfill inclusion", {
+  data <- Data(
+    x = rep(c(1, 6, 3), each = 3),
+    y = c(0, 0, 0, 1, 0, 0, 0, 0, 0),
+    ID = 1:9,
+    cohort = rep(1:3, each = 3),
+    doseGrid = c(1, 3, 6, 10),
+    backfilled = rep(c(FALSE, FALSE, TRUE), each = 3)
+  )
+  for (include in c(TRUE, FALSE)) {
+    expect_equal(
+      maxDose(IncrementsDLTRate(include_backfill = include), data),
+      6
+    )
+  }
+  # Backfill at a checked dose changes both the numerator and denominator.
+  data <- Data(
+    x = rep(c(1, 3, 1, 3), each = 3),
+    y = rep(c(0, 0, 1, 1), each = 3),
+    ID = 1:12,
+    cohort = rep(1:4, each = 3),
+    doseGrid = c(1, 3, 6, 10),
+    backfilled = rep(c(FALSE, FALSE, TRUE, TRUE), each = 3)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data), 3)
+  expect_equal(
+    maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), data),
+    3
+  )
+  expect_equal(maxDose(IncrementsDLTRate(include_backfill = FALSE), data), 10)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 1)
+  expect_equal(
+    maxDose(
+      IncrementsDLTRate(check_lower_doses = TRUE, include_backfill = FALSE),
+      data
+    ),
+    10
+  )
+})
+
+test_that("IncrementsDLTRate does not constrain data without a main active dose", {
+  expect_equal(maxDose(IncrementsDLTRate(), Data(doseGrid = c(1, 3, 6))), 6)
+  data <- Data(
+    x = rep(1, 3),
+    y = rep(1L, 3),
+    ID = 1:3,
+    cohort = rep(1L, 3),
+    doseGrid = c(1, 3, 6),
+    backfilled = rep(TRUE, 3)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data), 6)
+  data@placebo <- TRUE
+  data@backfilled <- rep(FALSE, 3)
+  expect_equal(maxDose(IncrementsDLTRate(), data), 6)
+  expect_error(
+    maxDose(IncrementsDLTRate(), .DefaultDataGrouped()),
+    "group"
+  )
+  expect_error(maxDose(IncrementsDLTRate(), Data()), "doseGrid")
+})
+
+test_that("IncrementsDLTRate excludes placebo from rates and the reference dose", {
+  data <- Data(
+    x = c(3, 3, 3, 0.1),
+    y = c(1, 0, 0, 1),
+    ID = 1:4,
+    cohort = rep(1L, 4),
+    doseGrid = c(0.1, 1, 3, 6),
+    placebo = TRUE
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data), 3)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 3)
+  expect_equal(maxDose(IncrementsDLTRate(1 / 3, 1 / 3), data), 1)
+})
+
+test_that("IncrementsDLTRate composes with other limits", {
+  data <- Data(
+    x = rep(3, 3),
+    y = c(1, 0, 0),
+    ID = 1:3,
+    cohort = rep(1L, 3),
+    doseGrid = c(1, 3, 6, 10)
+  )
+  rule <- IncrementsMin(list(IncrementsDLTRate(), IncrementsDoseLevels()))
+  expect_equal(maxDose(rule, data), 3)
+  rule <- IncrementsMin(list(IncrementsDLTRate(), IncrementsRelative(0, -0.5)))
+  expect_equal(maxDose(rule, data), 1.5)
+})
+
+test_that("IncrementsDLTRate below the first active dose leads to stopping", {
+  for (placebo in c(FALSE, TRUE)) {
+    data <- Data(
+      x = rep(1, 3),
+      y = c(1, 1, 0),
+      ID = 1:3,
+      cohort = rep(1L, 3),
+      doseGrid = if (placebo) c(0, 1, 3) else c(1, 3),
+      placebo = placebo
+    )
+    limit <- maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), data)
+    expect_identical(limit, -Inf)
+    expect_identical(
+      maxDose(
+        IncrementsMin(list(
+          IncrementsDoseLevels(),
+          IncrementsDLTRate(maintenance_threshold = 2 / 3)
+        )),
+        data
+      ),
+      -Inf
+    )
+    result <- nextBest(
+      NextBestNCRM(c(0.2, 0.35), c(0.35, 1), 0.25),
+      doselimit = limit,
+      samples = h_as_samples(list(alpha0 = rep(-4, 4), alpha1 = rep(0, 4))),
+      model = LogisticLogNormal(c(-4, 0), diag(2), ref_dose = 1),
+      data = data
+    )
+    expect_true(is.na(result$value))
+    expect_true(as.logical(stopTrial(
+      StoppingMissingDose(),
+      result$value,
+      data = data
+    )))
+  }
+})
+
+test_that("tidy-IncrementsDLTRate represents disabled maintenance as missing", {
+  result <- tidy(IncrementsDLTRate())
+  expect_s3_class(result, "tbl_IncrementsDLTRate")
+  expect_equal(nrow(result), 1)
+  expect_identical(result$escalation_threshold, 1 / 3)
+  expect_identical(result$maintenance_threshold, NA_real_)
+  expect_false(result$check_lower_doses)
+  expect_true(result$include_backfill)
+  expect_identical(
+    tidy(IncrementsDLTRate(
+      maintenance_threshold = 2 / 3
+    ))$maintenance_threshold,
+    2 / 3
+  )
+})
+
 # nextBest ----
 
 ## NextBestEWOC ----
@@ -479,6 +695,30 @@ test_that("nextBest-NextBestNCRM-DataCombo works as expected", {
   expect_s3_class(result$singlePlots$plot2, "ggplot")
 })
 
+test_that("an empty combination frontier yields a missing dose and stops the trial", {
+  data <- h_get_data_combo()
+  rule <- IncrementsDLTRate(
+    maintenance_threshold = 1 / 3,
+    check_lower_doses = TRUE
+  )
+  limit <- maxDose(rule, data)
+  result <- nextBest(
+    .DefaultNextBestNCRM(),
+    limit,
+    .DefaultSamples(),
+    h_get_two_drugs_combo(),
+    data
+  )
+  expect_identical(result$value, NA_real_)
+  expect_equal(nrow(result$probs), prod(data@nGrid))
+  expect_true(all(is.na(result$probs$target_prob)))
+  expect_true(as.logical(stopTrial(
+    StoppingMissingDose(),
+    result$value,
+    data = data
+  )))
+})
+
 test_that("nextBest-NextBestNCRM-DataCombo uses configured drug names in probs", {
   set.seed(123)
   data <- DataCombo(
@@ -604,8 +844,42 @@ test_that("nextBest-NextBestNCRM-DataParts returns expected value for all parts 
   )
 
   result <- nextBest(nb_ncrm, 45, samples, model, data)
-  expect_identical(result$value, 45)
+  expect_identical(result$value, 25)
   expect_null(result$plot)
+})
+
+test_that("part-one de-escalation respects sparse ladders and excludes placebo", {
+  data <- DataParts(
+    x = 3,
+    y = 1L,
+    cohort = 1L,
+    ID = 1L,
+    doseGrid = 0:4,
+    placebo = TRUE,
+    part = 1L,
+    nextPart = 1L,
+    part1Ladder = c(0, 1, 3, 4)
+  )
+  rule <- IncrementsMin(list(
+    IncrementsRelativeParts(0L, 1L),
+    IncrementsDLTRate(1, 1)
+  ))
+  limit <- maxDose(rule, data)
+  expect_equal(limit, 2)
+  recommend <- function() {
+    nextBest(
+      .DefaultNextBestNCRM(),
+      limit,
+      .DefaultSamples(),
+      h_get_logistic_log_normal(),
+      data
+    )$value
+  }
+  expect_identical(recommend(), 1)
+  data@part1Ladder <- c(0, 3, 4)
+  expect_identical(recommend(), NA_real_)
+  data@nextPart <- 2L
+  expect_identical(recommend(), 2)
 })
 
 test_that("nextBest-NextBestNCRM-DataParts throws the error for all parts 1 and no doselimit", {
@@ -6272,4 +6546,262 @@ test_that("NCRM underdose probabilities use posterior draws and exclude the targ
   gap <- nextBest(gap_rule, Inf, samples, model, data)$probs
   expect_equal(unname(gap[1, "underdosing"]), 0)
   expect_lt(sum(gap[1, c("underdosing", "target", "overdose")]), 1)
+})
+
+
+test_that("IncrementsDLTRate counts only evaluable pending outcomes", {
+  data <- DataDA(
+    x = c(3, 3, 3),
+    y = c(1, 0, 0),
+    u = c(1, 28, 7),
+    Tmax = 28,
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(0.5), data), 3)
+  expect_equal(maxDose(IncrementsDLTRate(0.5, 0.5), data), 1)
+  data@y[] <- 0L
+  data@u[] <- 7
+  expect_equal(maxDose(IncrementsDLTRate(), data), 6)
+  data@x[3] <- 6
+  data@xLevel[3] <- 3L
+  data@y[1] <- 1L
+  expect_equal(maxDose(IncrementsDLTRate(), data), 6)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 3)
+})
+
+
+test_that("IncrementsDLTRate collapses explicit ordinal categories", {
+  data <- DataOrdinal(
+    x = rep(3, 3),
+    y = 0:2,
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6),
+    yCategories = c(none = 0L, mild = 1L, severe = 2L)
+  )
+  rule <- IncrementsDLTRate(
+    dlt_categories = c("mild", "severe"),
+    maintenance_threshold = 2 / 3
+  )
+  expect_equal(maxDose(rule, data), 1)
+  expect_equal(tidy(rule)$dlt_categories, list(c("mild", "severe")))
+  expect_error(maxDose(IncrementsDLTRate(), data), "length")
+  expect_error(
+    maxDose(IncrementsDLTRate(dlt_categories = "unknown"), data),
+    "subset"
+  )
+  expect_error(
+    maxDose(IncrementsDLTRate(dlt_categories = names(data@yCategories)), data),
+    "all outcome"
+  )
+  expect_error(maxDose(rule, .DefaultData()), "only supported")
+  binary <- Data(
+    x = data@x,
+    y = c(0, 1, 1),
+    ID = data@ID,
+    cohort = data@cohort,
+    doseGrid = data@doseGrid
+  )
+  expect_equal(
+    maxDose(rule, data),
+    maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), binary)
+  )
+})
+
+
+test_that("IncrementsDLTRate isolates grouped arms and their reference doses", {
+  data <- DataGrouped(
+    x = c(3, 3, 6),
+    y = c(1, 0, 0),
+    group = c("mono", "combo", "combo"),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6, 10)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(group = "mono"), data), 3)
+  expect_equal(maxDose(IncrementsDLTRate(group = "combo"), data), 10)
+  expect_equal(
+    maxDose(IncrementsDLTRate(group = "mono", maintenance_threshold = 1), data),
+    1
+  )
+  data@group[] <- "combo"
+  expect_equal(maxDose(IncrementsDLTRate(group = "mono"), data), 10)
+  expect_error(
+    maxDose(IncrementsDLTRate(group = "mono"), .DefaultData()),
+    "only supported"
+  )
+  expect_equal(tidy(IncrementsDLTRate(group = "mono"))$group, "mono")
+  expect_error(IncrementsDLTRate(group = "other"), "group")
+})
+
+
+test_that("IncrementsDLTRate restricts combination quadrants at exact pairs", {
+  data <- DataCombo(
+    x = cbind(c(3, 3, 3), c(3, 3, 3)),
+    y = c(1, 0, 0),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = list(a = c(1, 3, 6), b = c(1, 3, 6))
+  )
+  expect_equal(
+    maxDose(IncrementsDLTRate(), data),
+    cbind(c(1, 3, 6), c(3, 3, NA))
+  )
+  expect_equal(
+    maxDose(IncrementsDLTRate(1 / 3, 1 / 3), data),
+    cbind(c(1, 3, 6), c(1, NA, NA))
+  )
+  data@y <- c(1L, 1L, 0L)
+  expect_equal(
+    maxDose(IncrementsDLTRate(maintenance_threshold = 2 / 3), data),
+    cbind(c(1, 3, 6), c(1, NA, NA))
+  )
+  rule <- IncrementsMin(list(IncrementsDLTRate(), IncrementsComboOneDrugOnly()))
+  expect_equal(unname(maxDose(rule, data)), maxDose(IncrementsDLTRate(), data))
+  data@x[, 1] <- 1
+  data@xLevel[, 1] <- 1L
+  expect_true(all(is.na(maxDose(
+    IncrementsDLTRate(maintenance_threshold = 2 / 3),
+    data
+  )[, 2])))
+})
+
+test_that("IncrementsDLTRate combination rates do not pool drug margins", {
+  data <- DataCombo(
+    x = cbind(c(1, 3, 3), c(3, 1, 3)),
+    y = c(1, 1, 0),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = list(a = c(1, 3, 6), b = c(1, 3, 6))
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data)[, 2], rep(6, 3))
+  expect_equal(
+    maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data)[, 2],
+    c(1, NA, NA)
+  )
+  data@backfilled[3] <- TRUE
+  # The current main pair is (3, 1); (1, 3) is incomparable and is not checked.
+  expect_equal(
+    maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data)[, 2],
+    c(1, 1, NA)
+  )
+  data@backfilled[] <- TRUE
+  expect_equal(maxDose(IncrementsDLTRate(), data)[, 2], rep(6, 3))
+  empty <- DataCombo(doseGrid = data@doseGrid)
+  expect_equal(maxDose(IncrementsDLTRate(), empty)[, 2], rep(6, 3))
+})
+
+test_that("IncrementsDLTRate combination backfill changes rates but not reference", {
+  data <- DataCombo(
+    x = cbind(c(3, 3, 1), c(3, 3, 1)),
+    y = c(1, 0, 1),
+    ID = 1:3,
+    cohort = 1:3,
+    backfilled = c(FALSE, TRUE, TRUE),
+    doseGrid = list(a = c(1, 3, 6), b = c(1, 3, 6))
+  )
+  expect_equal(maxDose(IncrementsDLTRate(0.75), data)[, 2], rep(6, 3))
+  expect_equal(
+    maxDose(IncrementsDLTRate(0.75, include_backfill = FALSE), data)[, 2],
+    c(3, 3, NA)
+  )
+  expect_equal(
+    maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data)[, 2],
+    c(1, NA, NA)
+  )
+})
+
+
+test_that("IncrementsDLTRate combination frontier matches candidate restrictions", {
+  data <- DataCombo(
+    x = cbind(c(1, 3), c(3, 3)),
+    y = c(1, 0),
+    ID = 1:2,
+    cohort = 1:2,
+    doseGrid = list(a = c(1, 3, 6), b = c(1, 3, 6))
+  )
+  candidates <- expand.grid(a = data@doseGrid[[1]], b = data@doseGrid[[2]])
+  for (force in c(FALSE, TRUE)) {
+    rule <- IncrementsDLTRate(
+      maintenance_threshold = if (force) 1 else NULL,
+      check_lower_doses = TRUE
+    )
+    frontier <- maxDose(rule, data)
+    represented <- !is.na(frontier[match(candidates$a, frontier[, 1]), 2]) &
+      candidates$b <= frontier[match(candidates$a, frontier[, 1]), 2]
+    direct <- if (force) {
+      candidates$a < 1 & candidates$b < 3
+    } else {
+      candidates$a <= 1 & candidates$b <= 3
+    }
+    expect_equal(represented, direct)
+  }
+})
+
+
+test_that("IncrementsDLTRate isolates the next study part", {
+  data <- DataParts(
+    x = c(3, 6, 3),
+    y = c(1, 1, 0),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6, 10),
+    part = c(1L, 1L, 2L),
+    nextPart = 2L,
+    part1Ladder = c(1, 3, 6)
+  )
+  expect_equal(maxDose(IncrementsDLTRate(), data), 10)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 10)
+  # Even when the latest record belongs to part 2, part 1 has its own reference.
+  data@nextPart <- 1L
+  expect_equal(maxDose(IncrementsDLTRate(), data), 6)
+  expect_equal(maxDose(IncrementsDLTRate(check_lower_doses = TRUE), data), 3)
+  data@nextPart <- 2L
+  data@part[] <- 1L
+  expect_equal(maxDose(IncrementsDLTRate(), data), 10)
+})
+
+
+test_that("IncrementsDLTRate ignores mixture-shared patients through inheritance", {
+  data <- DataMixture(
+    x = c(3, 3, 3),
+    y = c(1, 0, 0),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6),
+    xshare = c(6, 6),
+    yshare = c(1, 1)
+  )
+  rule <- IncrementsDLTRate()
+  expect_equal(maxDose(rule, data), 3)
+  binary <- data[seq_len(data@nObs)]
+  expect_equal(maxDose(rule, data), maxDose(rule, binary))
+  data@yshare[] <- 0L
+  data@xshare[] <- 1
+  expect_equal(maxDose(rule, data), 3)
+  method <- selectMethod("maxDose", c("IncrementsDLTRate", "DataMixture"))
+  expect_equal(unname(method@defined[["data"]]), "Data")
+  empty <- DataMixture(doseGrid = c(1, 3, 6), xshare = 3, yshare = 1)
+  expect_equal(maxDose(rule, empty), 6)
+})
+
+
+test_that("IncrementsDLTRate ignores dual biomarkers through inheritance", {
+  data <- DataDual(
+    x = c(3, 3, 3),
+    y = c(1, 0, 0),
+    w = c(1, 2, 3),
+    ID = 1:3,
+    cohort = 1:3,
+    doseGrid = c(1, 3, 6)
+  )
+  rule <- IncrementsDLTRate()
+  expect_equal(maxDose(rule, data), 3)
+  expect_equal(maxDose(rule, data), maxDose(rule, data[seq_len(data@nObs)]))
+  data@w <- c(100, -100, 0)
+  expect_equal(maxDose(rule, data), 3)
+  method <- selectMethod("maxDose", c("IncrementsDLTRate", "DataDual"))
+  expect_equal(unname(method@defined[["data"]]), "Data")
 })

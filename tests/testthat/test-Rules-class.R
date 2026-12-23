@@ -502,6 +502,27 @@ test_that(".DefaultIncrementsRelativeDLTCurrent works as expected", {
   )
 })
 
+## IncrementsDLTRate ----
+
+test_that("IncrementsDLTRate constructors provide valid defaults and options", {
+  expect_valid(.IncrementsDLTRate(), "IncrementsDLTRate")
+  expect_identical(.DefaultIncrementsDLTRate(), IncrementsDLTRate())
+  rule <- IncrementsDLTRate()
+  expect_identical(rule@escalation_threshold, 1 / 3)
+  expect_identical(rule@maintenance_threshold, numeric())
+  expect_false(rule@check_lower_doses)
+  expect_true(rule@include_backfill)
+
+  rule <- IncrementsDLTRate(0.25, 0.5, TRUE, FALSE)
+  expect_valid(rule, "IncrementsDLTRate")
+  expect_identical(rule@escalation_threshold, 0.25)
+  expect_identical(rule@maintenance_threshold, 0.5)
+  expect_true(rule@check_lower_doses)
+  expect_false(rule@include_backfill)
+  expect_valid(IncrementsDLTRate(1, 1), "IncrementsDLTRate")
+  expect_error(IncrementsDLTRate(maintenance_threshold = numeric()))
+})
+
 ## IncrementsDoseLevels ----
 
 test_that(".IncrementsDoseLevels works as expected", {
@@ -1682,4 +1703,12 @@ test_that("Use of .DefaultCohortSize throws an exception", {
     .DefaultCohortSize(),
     "Class CohortSize should not be instantiated directly.  Please use one of its subclasses instead."
   )
+})
+
+
+test_that("IncrementsDLTRate validates ordinal category configuration", {
+  expect_error(IncrementsDLTRate(dlt_categories = character()), "length")
+  expect_error(IncrementsDLTRate(dlt_categories = c("a", "a")), "duplicated")
+  expect_error(IncrementsDLTRate(dlt_categories = NA_character_), "missing")
+  expect_true(validObject(IncrementsDLTRate(dlt_categories = "DLT")))
 })

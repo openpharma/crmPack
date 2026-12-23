@@ -22,7 +22,8 @@ NULL
 #' @param nextBest (`NextBest`)\cr the rule for the next best dose.
 #' @param doselimit (`number` or `matrix`)\cr the maximum allowed next dose. If it is
 #'   infinity (default), then essentially no dose limit will be applied in the
-#'   course of dose recommendation calculation. A `matrix` must be
+#'   course of dose recommendation calculation. A limit of `-Inf` excludes all
+#'   grid doses. A `matrix` must be
 #'   used for two drug combinations.
 #' @param samples (`Samples`)\cr posterior samples from `model` parameters given
 #'   `data`.
@@ -52,7 +53,10 @@ NULL
 #'   (element named `plot`). In case of multiple plots also an element
 #'   named `singlePlots` is included. The `singlePlots` is itself a list with
 #'   single plots. An additional list with elements describing the outcome
-#'   of the rule can be contained too.
+#'   of the rule can be contained too. With a dose limit of `-Inf`, the
+#'   recommendation is `NA_real_`. Rules returning `value` skip plotting and
+#'   return `plot = NULL`. Target-dose and maximum-gain rules still compute
+#'   their unconstrained estimates.
 #'   For `NextBestNCRM`, `probs` also includes `underdosing`, the posterior
 #'   probability that toxicity is strictly below the lower target boundary.
 #'   Target boundaries are included; overdose probabilities retain the
@@ -66,7 +70,14 @@ setGeneric(
   def = function(nextBest, doselimit, samples, model, data, ...) {
     if (!missing(doselimit)) {
       if (is.vector(doselimit)) {
-        assert_number(doselimit, lower = 0, finite = FALSE)
+        if (identical(doselimit, -Inf)) {
+          # TD and maximum-gain rules also estimate unconstrained target doses.
+          if (!is(nextBest, "NextBestTD") && !is(nextBest, "NextBestMaxGain")) {
+            return(list(value = NA_real_, plot = NULL))
+          }
+        } else {
+          assert_number(doselimit, lower = 0, finite = FALSE)
+        }
       } else if (is.matrix(doselimit)) {
         assert_matrix(doselimit, ncols = 2, mode = "numeric")
       } else {
@@ -484,14 +495,18 @@ setMethod(
     dose_matrix <- all_dose_matrix[is_below_limit, , drop = FALSE]
 
     # Matrix with samples from the dose-tox curve at the dose grid points (rows: samples, cols: doses).
-    prob_samples <- apply(
-      dose_matrix,
-      MARGIN = 1L,
-      prob,
-      model = model,
-      samples = samples,
-      ...
-    )
+    prob_samples <- if (nrow(dose_matrix) == 0L) {
+      matrix(numeric(), nrow = 0L, ncol = 0L)
+    } else {
+      apply(
+        dose_matrix,
+        MARGIN = 1L,
+        prob,
+        model = model,
+        samples = samples,
+        ...
+      )
+    }
 
     # Estimates of posterior probabilities that are based on the prob. samples
     # which are within overdose/target interval.
@@ -639,7 +654,9 @@ setMethod(
 ## NextBestNCRM-DataParts ----
 
 #' @describeIn nextBest find the next best dose based on the NCRM method when
-#'   two parts trial is used.
+#'   two parts trial is used. When continuing part one before part two has
+#'   started, select the highest active ladder dose at or below the limit, or
+#'   return a missing dose when no ladder dose qualifies.
 #'
 #' @aliases nextBest-NextBestNCRM-DataParts
 #'
@@ -675,10 +692,16 @@ setMethod(
     assert_number(axis_text_angle, finite = TRUE)
     # Exception when we are in part I or about to start part II!
     if (all(data@part == 1L)) {
-      # Propose the highest possible dose (assuming that the dose limit came
-      # from reasonable increments rule, i.e. incrementsRelativeParts).
       if (is.infinite(doselimit)) {
         stop("A finite doselimit needs to be specified for Part I.")
+      }
+      if (data@nextPart == 1L) {
+        ladder <- data@part1Ladder
+        if (data@placebo) {
+          ladder <- setdiff(ladder, data@doseGrid[1L])
+        }
+        eligible <- ladder[ladder <= doselimit]
+        doselimit <- if (length(eligible)) max(eligible) else NA_real_
       }
       list(value = doselimit, plot = NULL)
     } else {
@@ -2411,6 +2434,201 @@ setMethod(
       assert_true(new_max_dose_level <= length(data@part1Ladder))
       data@part1Ladder[new_max_dose_level]
     }
+  }
+)
+
+## IncrementsDLTRate ----
+
+#' @describeIn maxDose determine the maximum next dose from cumulative observed
+#'   DLT rates at the current dose and, optionally, previously treated lower doses.
+#' @aliases maxDose-IncrementsDLTRate
+#' @example examples/Rules-method-maxDose-IncrementsDLTRate.R
+#' @export
+setMethod(
+  f = "maxDose",
+  signature = signature(increments = "IncrementsDLTRate", data = "Data"),
+  definition = function(increments, data, ...) {
+    h_dlt_rate_cap(increments, data)
+  }
+)
+
+#' Calculate an observed-rate cap from prepared binary single-agent data
+#'
+#' @param increments An `IncrementsDLTRate` rule.
+#' @param data Binary single-agent data, including the reference-dose patients.
+#' @param evaluable Logical vector indicating outcomes eligible for counting.
+#' @return A scalar dose cap.
+#' @keywords internal
+h_dlt_rate_cap <- function(increments, data, evaluable = rep(TRUE, data@nObs)) {
+  if (length(increments@group)) {
+    stop("group is only supported for DataGrouped.")
+  }
+  if (length(increments@dlt_categories)) {
+    stop("dlt_categories is only supported for DataOrdinal.")
+  }
+  assert_numeric(data@doseGrid, min.len = 1L)
+  active_levels <- seq_len(data@nGrid)
+  if (data@placebo) {
+    active_levels <- active_levels[-1L]
+  }
+  active <- data@xLevel %in% active_levels
+  main_patients <- which(active & !data@backfilled)
+  cap <- max(data@doseGrid)
+  if (!length(main_patients)) {
+    return(cap)
+  }
+  current_level <- data@xLevel[tail(main_patients, 1L)]
+  eligible <- evaluable &
+    active &
+    (increments@include_backfill | !data@backfilled)
+  eligible <- eligible &
+    if (increments@check_lower_doses) {
+      data@xLevel <= current_level
+    } else {
+      data@xLevel == current_level
+    }
+  for (level in unique(data@xLevel[eligible])) {
+    rate <- mean(data@y[eligible & data@xLevel == level])
+    restriction <- h_dlt_rate_restriction(increments, rate)
+    dose_cap <- if (restriction == 2L) {
+      lower_levels <- active_levels[active_levels < level]
+      if (length(lower_levels)) data@doseGrid[max(lower_levels)] else -Inf
+    } else if (restriction == 1L) {
+      data@doseGrid[level]
+    } else {
+      cap
+    }
+    cap <- min(cap, dose_cap)
+  }
+  cap
+}
+
+#' @describeIn maxDose use observed DLTs and completed DLT-free follow-up only;
+#'   pending patients still determine the current dose.
+#' @export
+setMethod(
+  "maxDose",
+  signature(increments = "IncrementsDLTRate", data = "DataDA"),
+  function(increments, data, ...) {
+    h_dlt_rate_cap(increments, data, data@y == 1L | data@u >= data@Tmax)
+  }
+)
+
+#' @describeIn maxDose count the explicitly selected ordinal DLT categories.
+#' @export
+setMethod(
+  "maxDose",
+  signature(increments = "IncrementsDLTRate", data = "DataOrdinal"),
+  function(increments, data, ...) {
+    categories <- increments@dlt_categories
+    assert_character(
+      categories,
+      min.len = 1L,
+      any.missing = FALSE,
+      unique = TRUE
+    )
+    assert_subset(categories, names(data@yCategories))
+    if (length(categories) == length(data@yCategories)) {
+      stop("dlt_categories must not select all outcome categories.")
+    }
+    binary <- Data(
+      x = data@x,
+      y = as.integer(data@y %in% data@yCategories[categories]),
+      ID = data@ID,
+      cohort = data@cohort,
+      doseGrid = data@doseGrid,
+      placebo = data@placebo
+    )
+    increments@dlt_categories <- character()
+    h_dlt_rate_cap(increments, binary)
+  }
+)
+
+#' @describeIn maxDose calculate a scalar cap using only the selected arm.
+#' @export
+setMethod(
+  "maxDose",
+  signature(increments = "IncrementsDLTRate", data = "DataGrouped"),
+  function(increments, data, ...) {
+    assert_choice(increments@group, c("mono", "combo"))
+    selected <- data[which(data@group == increments@group)]
+    increments@group <- character()
+    h_dlt_rate_cap(increments, selected)
+  }
+)
+
+#' Classify a rate against the observed-DLT thresholds
+#'
+#' @param increments An `IncrementsDLTRate` rule.
+#' @param rate Observed DLT proportion at one dose or dose pair.
+#' @return Integer: 0 for unrestricted, 1 for no escalation, 2 for de-escalation.
+#' @keywords internal
+h_dlt_rate_restriction <- function(increments, rate) {
+  if (
+    length(increments@maintenance_threshold) &&
+      rate >= increments@maintenance_threshold
+  ) {
+    2L
+  } else if (rate >= increments@escalation_threshold) {
+    1L
+  } else {
+    0L
+  }
+}
+
+#' @describeIn maxDose return a combination frontier, capping both components
+#'   at a breached pair and reducing both for forced de-escalation.
+#' @export
+setMethod(
+  "maxDose",
+  signature(increments = "IncrementsDLTRate", data = "DataCombo"),
+  function(increments, data, ...) {
+    if (length(increments@group)) {
+      stop("group is only supported for DataGrouped.")
+    }
+    if (length(increments@dlt_categories)) {
+      stop("dlt_categories is only supported for DataOrdinal.")
+    }
+    assert_numeric(data@doseGrid[[1L]], min.len = 1L)
+    assert_numeric(data@doseGrid[[2L]], min.len = 1L)
+    cap <- data@nGrid
+    main <- which(!data@backfilled)
+    if (length(main)) {
+      current <- data@xLevel[tail(main, 1L), ]
+      eligible <- increments@include_backfill | !data@backfilled
+      eligible <- eligible &
+        if (increments@check_lower_doses) {
+          data@xLevel[, 1L] <= current[1L] & data@xLevel[, 2L] <= current[2L]
+        } else {
+          data@xLevel[, 1L] == current[1L] & data@xLevel[, 2L] == current[2L]
+        }
+      pairs <- unique(data@xLevel[eligible, , drop = FALSE])
+      for (i in seq_len(nrow(pairs))) {
+        pair <- pairs[i, ]
+        at_pair <- eligible &
+          data@xLevel[, 1L] == pair[1L] &
+          data@xLevel[, 2L] == pair[2L]
+        restriction <- h_dlt_rate_restriction(increments, mean(data@y[at_pair]))
+        if (restriction > 0L) {
+          cap <- pmin(cap, pair - as.integer(restriction == 2L))
+        }
+      }
+    }
+    second_cap <- if (cap[2L] > 0L) data@doseGrid[[2L]][cap[2L]] else NA_real_
+    cbind(
+      data@doseGrid[[1L]],
+      ifelse(seq_len(data@nGrid[1L]) <= cap[1L], second_cap, NA_real_)
+    )
+  }
+)
+
+#' @describeIn maxDose use only the study part selected by `nextPart`.
+#' @export
+setMethod(
+  "maxDose",
+  signature(increments = "IncrementsDLTRate", data = "DataParts"),
+  function(increments, data, ...) {
+    h_dlt_rate_cap(increments, data[which(data@part == data@nextPart)])
   }
 )
 
@@ -5081,6 +5299,32 @@ setMethod(
       h_range_to_minmax(.data$intervals) %>%
       dplyr::filter(dplyr::row_number() > 1) %>%
       tibble::add_column(increment = x@increments) %>%
+      h_tidy_class(x)
+  }
+)
+
+## tidy-IncrementsDLTRate ----
+
+#' @rdname tidy
+#' @aliases tidy-IncrementsDLTRate
+#' @example examples/Rules-method-tidyIncrementsDLTRate.R
+#' @export
+setMethod(
+  f = "tidy",
+  signature = signature(x = "IncrementsDLTRate"),
+  definition = function(x, ...) {
+    tibble::tibble(
+      escalation_threshold = x@escalation_threshold,
+      maintenance_threshold = if (length(x@maintenance_threshold)) {
+        x@maintenance_threshold
+      } else {
+        NA_real_
+      },
+      check_lower_doses = x@check_lower_doses,
+      include_backfill = x@include_backfill,
+      dlt_categories = list(x@dlt_categories),
+      group = if (length(x@group)) x@group else NA_character_
+    ) %>%
       h_tidy_class(x)
   }
 )

@@ -2,6 +2,10 @@
 
 ### New Features
 
+* Added `IncrementsDLTRate()` to cap escalation using cumulative observed DLT
+  rates, with optional forced de-escalation, checks at lower doses, and inclusion
+  of backfill patients.
+
 * Sample-based curve plots now share `style = "line"` or `"ribbon"`,
   `ribbon_colour`, `statistic`, and multiple credible interval `level`s across
   toxicity, efficacy, dual endpoint, and time-to-event models, including

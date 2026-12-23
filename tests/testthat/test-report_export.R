@@ -54,10 +54,10 @@ test_that("Excel exports contain native fill and font styles at the selected add
   styles <- read_report_xml(file, "xl/styles.xml")
   expect_match(styles, 'rgb="FFE2F0D9"', fixed = TRUE)
   expect_match(styles, '<b val="1"/>', fixed = TRUE)
-  cells <- regmatches(sheet, gregexpr('<c .*?</c>', sheet))[[1L]]
+  cells <- regmatches(sheet, gregexpr("<c .*?</c>", sheet))[[1L]]
   style_at <- function(address) {
     cell <- cells[grepl(paste0('r="', address, '"'), cells, fixed = TRUE)]
-    sub('.* s="([0-9]+)".*', '\\1', cell)
+    sub('.* s="([0-9]+)".*', "\\1", cell)
   }
   expect_equal(style_at("B3"), style_at("B4"))
   expect_false(identical(style_at("B3"), style_at("B5")))

@@ -1070,7 +1070,8 @@ NextBestOrdinal <- function(grade, rule) {
 #' other specific increments classes inherit.
 #'
 #' @seealso [`IncrementsRelative`], [`IncrementsRelativeDLT`],
-#'   [`IncrementsDoseLevels`], [`IncrementsHSRBeta`], [`IncrementsMin`].
+#'   [`IncrementsDLTRate`], [`IncrementsDoseLevels`], [`IncrementsHSRBeta`],
+#'   [`IncrementsMin`].
 #'
 #' @aliases Increments
 #' @export
@@ -1470,6 +1471,162 @@ IncrementsRelativeParts <- function(dlt_start, clean_start, ...) {
 #' @export
 .DefaultIncrementsRelativeParts <- function() {
   IncrementsRelativeParts(dlt_start = 0L, clean_start = 1L)
+}
+
+# IncrementsDLTRate ----
+
+## class ----
+
+#' Increment Limits Based on Observed DLT Rates
+#'
+#' @description `r lifecycle::badge("experimental")`
+#'
+#' Prohibit escalation when the cumulative observed DLT rate at a checked dose
+#' is at least `escalation_threshold`. Optionally prohibit maintaining that dose
+#' when the rate is at least `maintenance_threshold`.
+#'
+#' The current dose is that of the most recently recorded non-backfill,
+#' non-placebo patient, even when backfill patients were recorded afterwards.
+#' Rates use all eligible patients at each checked dose, across cohorts and
+#' revisits. With `check_lower_doses = TRUE`, previously treated lower active
+#' doses are checked separately, without pooling their observations.
+#'
+#' A dose meeting the escalation threshold caps the next dose at that dose.
+#' A dose meeting the maintenance threshold instead caps it at the immediately
+#' lower active grid dose, or `-Inf` if none exists. The most restrictive cap is
+#' returned. Equality triggers either restriction. Use `1 / 3` for an exact
+#' one-third threshold rather than the rounded value `0.33`.
+#'
+#' Without a threshold breach, or without a main-cohort active dose, this rule
+#' returns the maximum grid dose. It does not constrain the starting dose or
+#' backfill enrollment. Combine it with other increment limits using
+#' [IncrementsMin()] and with [StoppingMissingDose()] to stop when dose selection
+#' finds no admissible active dose. Placebo is never checked or used as the lower
+#' active dose.
+#'
+#' [DataDual()] inherits the binary method: toxicity `y` determines rates and
+#' biomarker `w` is ignored.
+#'
+#' [DataMixture()] inherits the binary method: only trial patients in `x`/`y`
+#' contribute; shared observations in `xshare`/`yshare` are excluded.
+#'
+#' For [DataParts()], use only observations in `nextPart`, including when
+#' determining the current dose. An empty new part is unrestricted by this rule.
+#' The study-part escalation ladder must be enforced separately.
+#'
+#' For [DataDA()], count observed DLTs immediately and non-DLTs only when
+#' `u >= Tmax`. Pending DLT-free patients determine the current dose but do not
+#' enter either count. With no evaluable outcomes this rule is unrestricted;
+#' enforce minimum follow-up and enrollment requirements separately.
+#' For [DataOrdinal()], explicitly select DLT category names with
+#' `dlt_categories`; all recorded outcomes enter the denominator. There is no
+#' backfill metadata in this class, so `include_backfill` has no effect.
+#' For [DataGrouped()], set `group` to `"mono"` or `"combo"`. Only that
+#' arm determines the current dose and rates; the scalar cap applies to that arm.
+#' When a design already passes separate arm `Data` objects (as in a dual-design
+#' simulation), leave `group = NULL` on each arm's rule.
+#' For [DataCombo()], rates are calculated at exact dose pairs. A threshold
+#' breach caps both components at the checked pair; a maintenance breach requires
+#' strictly lower doses of both drugs. Lower-pair checks use the componentwise
+#' order and intersect the caps. Incomparable candidates are excluded after a
+#' breach. Return a two-column frontier with first-drug grid values and maximum
+#' second-drug doses, using `NA` for rows with no admissible combination.
+#'
+#' @slot group (`character`)\cr selected grouped-data arm, or empty for other data.
+#' @slot dlt_categories (`character`)\cr category names counted as DLTs for
+#'   ordinal data. Empty for other data classes.
+#' @slot escalation_threshold (`number`)\cr threshold in `(0, 1]` at which
+#'   escalation above a checked dose is prohibited.
+#' @slot maintenance_threshold (`numeric`)\cr threshold in
+#'   `[escalation_threshold, 1]` at which maintaining a checked dose is prohibited.
+#'   An empty numeric vector disables this restriction.
+#' @slot check_lower_doses (`flag`)\cr whether to also check previously treated
+#'   active doses below the current dose.
+#' @slot include_backfill (`flag`)\cr whether backfill patients contribute to
+#'   the DLT rates. Does not change the definition of the current dose.
+#'
+#' @seealso [IncrementsRelativeDLTCurrent()] for a rule based on DLT counts
+#'   in the last cohort rather than cumulative rates at each dose.
+#' @aliases IncrementsDLTRate
+#' @export
+.IncrementsDLTRate <- setClass(
+  Class = "IncrementsDLTRate",
+  slots = c(
+    escalation_threshold = "numeric",
+    maintenance_threshold = "numeric",
+    check_lower_doses = "logical",
+    include_backfill = "logical",
+    dlt_categories = "character",
+    group = "character"
+  ),
+  prototype = prototype(
+    escalation_threshold = 1 / 3,
+    maintenance_threshold = numeric(),
+    check_lower_doses = FALSE,
+    include_backfill = TRUE,
+    dlt_categories = character(),
+    group = character()
+  ),
+  contains = "Increments",
+  validity = v_increments_dlt_rate
+)
+
+## constructor ----
+
+#' @rdname IncrementsDLTRate-class
+#' @param escalation_threshold (`number`)\cr see slot definition.
+#' @param maintenance_threshold (`number` or `NULL`)\cr see slot definition.
+#'   Use `NULL` (default) to disable forced de-escalation.
+#' @param check_lower_doses (`flag`)\cr see slot definition.
+#' @param include_backfill (`flag`)\cr see slot definition.
+#' @param group (`character` or `NULL`)\cr see slot definition.
+#' @param dlt_categories (`character` or `NULL`)\cr see slot definition.
+#' @example examples/Rules-class-IncrementsDLTRate.R
+#' @export
+IncrementsDLTRate <- function(
+  escalation_threshold = 1 / 3,
+  maintenance_threshold = NULL,
+  check_lower_doses = FALSE,
+  include_backfill = TRUE,
+  dlt_categories = NULL,
+  group = NULL
+) {
+  if (!is.null(group)) {
+    assert_choice(group, c("mono", "combo"))
+  }
+  assert_character(
+    dlt_categories,
+    any.missing = FALSE,
+    unique = TRUE,
+    min.len = 1L,
+    null.ok = TRUE
+  )
+  assert_number(maintenance_threshold, null.ok = TRUE)
+  .IncrementsDLTRate(
+    escalation_threshold = escalation_threshold,
+    maintenance_threshold = if (is.null(maintenance_threshold)) {
+      numeric()
+    } else {
+      maintenance_threshold
+    },
+    check_lower_doses = check_lower_doses,
+    include_backfill = include_backfill,
+    group = if (is.null(group)) character() else group,
+    dlt_categories = if (is.null(dlt_categories)) {
+      character()
+    } else {
+      dlt_categories
+    }
+  )
+}
+
+## default constructor ----
+
+#' @rdname IncrementsDLTRate-class
+#' @note Typically, end users will not use `.DefaultIncrementsDLTRate()`.
+#' @export
+.DefaultIncrementsDLTRate <- function() {
+  IncrementsDLTRate()
 }
 
 # IncrementsDoseLevels ----

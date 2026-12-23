@@ -249,6 +249,87 @@ test_that("Backfilling works in a simple design", {
   expect_snap(result)
 })
 
+test_that("IncrementsDLTRate uses enrolled backfill outcomes in a simulation", {
+  data <- Data(
+    x = rep(1, 3),
+    y = rep(0L, 3),
+    ID = 1:3,
+    cohort = rep(1L, 3),
+    doseGrid = c(1, 3, 6, 10)
+  )
+  design <- Design(
+    model = LogisticLogNormal(c(-5, 0), diag(0.001, 2), ref_dose = 1),
+    nextBest = NextBestNCRM(c(0.2, 0.35), c(0.35, 1), 0.99),
+    stopping = StoppingMinPatients(9) | StoppingMissingDose(),
+    increments = IncrementsDLTRate(check_lower_doses = TRUE),
+    cohort_size = CohortSizeConst(3),
+    data = data,
+    startingDose = 3,
+    backfill = Backfill(
+      cohort_size = CohortSizeConst(3),
+      opening = OpeningMinDose(1),
+      recruitment = RecruitmentRatio(1),
+      max_size = 3L
+    )
+  )
+  # The first simulated main cohort has no DLTs, while all new backfill
+  # patients at the lower dose have DLTs. Historical patients there had none.
+  result <- simulate(
+    design,
+    nsim = 1,
+    seed = 991,
+    truth = function(dose) as.numeric(dose == 1),
+    mcmcOptions = h_get_mcmc_options(samples = 20),
+    parallel = FALSE
+  )
+  trial <- result@data[[1]]
+  expect_equal(trial@nObs, 9)
+  expect_equal(sum(trial@backfilled), 3)
+  expect_true(all(trial@x[trial@backfilled] == 1))
+  expect_true(all(trial@y[trial@backfilled] == 1))
+  expect_true(trial@backfilled[which.max(trial@ID)])
+  expect_equal(trial@x[which.max(trial@ID)], 1)
+  expect_equal(maxDose(design@increments, trial), 1)
+  expect_equal(maxDose(IncrementsDLTRate(), trial), 10)
+  expect_equal(
+    maxDose(
+      IncrementsDLTRate(check_lower_doses = TRUE, include_backfill = FALSE),
+      trial
+    ),
+    10
+  )
+  expect_equal(result@doses, 1)
+})
+
+test_that("IncrementsDLTRate forced de-escalation stops simulations at the first dose", {
+  for (placebo in c(FALSE, TRUE)) {
+    design <- Design(
+      model = LogisticLogNormal(c(-5, 0), diag(0.001, 2), ref_dose = 1),
+      nextBest = NextBestNCRM(c(0.2, 0.35), c(0.35, 1), 0.99),
+      stopping = StoppingMissingDose() | StoppingMinPatients(12),
+      increments = IncrementsDLTRate(maintenance_threshold = 2 / 3),
+      cohort_size = CohortSizeConst(3),
+      data = Data(
+        doseGrid = if (placebo) c(0.1, 1, 3) else c(1, 3),
+        placebo = placebo
+      ),
+      startingDose = 1
+    )
+    result <- simulate(
+      design,
+      nsim = 1,
+      seed = 991,
+      truth = function(dose) rep(1, length(dose)),
+      mcmcOptions = h_get_mcmc_options(samples = 20),
+      parallel = FALSE
+    )
+    trial <- result@data[[1]]
+    expect_equal(sum(trial@x == 1), 3)
+    expect_equal(max(trial@cohort), 1)
+    expect_true(is.na(result@doses))
+  }
+})
+
 ## NextBestInfTheory ----
 
 test_that("NextBestInfTheory produces consistent results for empty data", {

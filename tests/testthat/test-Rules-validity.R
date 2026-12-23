@@ -1,3 +1,36 @@
+## v_increments_dlt_rate ----
+
+test_that("v_increments_dlt_rate validates thresholds independently and jointly", {
+  expect_true(v_increments_dlt_rate(IncrementsDLTRate()))
+  expect_true(v_increments_dlt_rate(IncrementsDLTRate(0.5, 0.5)))
+  expect_true(v_increments_dlt_rate(IncrementsDLTRate(1, 1)))
+  invalid <- list(0, -0.1, 1.1, Inf, -Inf, NA_real_, NaN, c(0.2, 0.3))
+  for (value in c(invalid, list(numeric()))) {
+    object <- IncrementsDLTRate()
+    object@escalation_threshold <- value
+    expect_match(v_increments_dlt_rate(object), "escalation_threshold")
+    expect_error(validObject(object), "escalation_threshold")
+  }
+  for (value in invalid) {
+    object <- IncrementsDLTRate()
+    object@maintenance_threshold <- value
+    expect_match(v_increments_dlt_rate(object), "maintenance_threshold")
+    expect_error(validObject(object), "maintenance_threshold")
+  }
+  expect_error(IncrementsDLTRate(0.5, 0.4), ">= escalation_threshold")
+})
+
+test_that("v_increments_dlt_rate validates scalar non-missing logical options", {
+  for (nm in c("check_lower_doses", "include_backfill")) {
+    for (value in list(NA, logical(), c(TRUE, FALSE))) {
+      object <- IncrementsDLTRate()
+      slot(object, nm) <- value
+      expect_match(v_increments_dlt_rate(object), nm)
+      expect_error(validObject(object), nm)
+    }
+  }
+})
+
 # NextBest ----
 
 ## v_next_best_ewoc ----
